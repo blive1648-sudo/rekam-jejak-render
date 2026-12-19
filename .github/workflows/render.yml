@@ -1,0 +1,89 @@
+name: Render episode
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Episode folder under episodes/
+        required: true
+        default: sample
+      scale:
+        description: Internal render scale (1 = true 1080x1920, 0.8 = faster)
+        required: true
+        default: "1"
+      segments:
+        description: Parallel segment jobs
+        required: true
+        default: "12"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: python3 render/plan.py "${{ inputs.episode }}" "${{ inputs.segments }}" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install playwright && playwright install --with-deps chromium
+      - name: Render segment ${{ matrix.seg }} (frames ${{ matrix.from }}-${{ matrix.to }})
+        env:
+          HTML: episodes/${{ inputs.episode }}/index.html
+          SCALE: ${{ inputs.scale }}
+        run: python3 render/render.py ${{ matrix.seg }} ${{ matrix.from }} ${{ matrix.to }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.seg }}
+          path: seg/
+          retention-days: 3
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          path: seg
+          merge-multiple: true
+      - name: Concat segments and mux audio
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls seg/*.mp4 | sort | sed "s/^/file '/;s/$/'/" > concat.txt
+          cat concat.txt
+          AUDIO="episodes/${{ inputs.episode }}/audio/mix.mp3"
+          if [ -f "$AUDIO" ]; then
+            ffmpeg -y -f concat -safe 0 -i concat.txt -i "$AUDIO" \
+              -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest \
+              "${{ inputs.episode }}-final.mp4"
+          else
+            ffmpeg -y -f concat -safe 0 -i concat.txt -c copy \
+              "${{ inputs.episode }}-final.mp4"
+          fi
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            "${{ inputs.episode }}-final.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.episode }}-final
+          path: ${{ inputs.episode }}-final.mp4
+          retention-days: 14
