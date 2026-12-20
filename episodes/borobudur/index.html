@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Borobudur — Tersembunyi Berabad-abad? · Rekam Jejak IDN</title>
+<style>html,body{margin:0;background:#101a14;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const VO_OFFSET=1.0, DURATION=168.7, EV={"s1": 0.0, "s2": 8.28, "s3": 12.2, "s4": 17.7, "s5": 26.99, "s6": 34.11, "s7": 41.3, "s8": 48.37, "s9": 56.13, "s10": 64.53, "s11": 71.39, "s12": 79.5, "s13": 86.77, "s14": 91.49, "s15": 97.03, "s16": 103.35, "s17": 110.58, "s18": 116.05, "s19": 122.64, "s20": 129.55, "s21": 136.69, "s22": 144.33, "s23": 153.6, "s24": 158.32};
+const RAW=`Sebuah,0.0,0.54|monumen,0.54,0.88|batu,0.88,1.3|raksasa,1.3,2.04|berdiri,2.04,2.52|di,2.52,2.66|Jawa,2.66,3.52|lalu,3.52,3.96|selama,3.96,4.42|berabad-abad,4.42,5.22|tertutup,5.22,6.02|oleh,6.02,6.14|waktu,6.14,6.54|dan,6.54,6.92|vegetasi.,6.92,7.6/Bagaimana,8.278,8.818|dunia,8.818,9.518|menemukannya,9.518,10.458|kembali?,10.458,10.958/Jawabannya,12.195,12.715|bermula,12.715,13.295|lebih,13.295,13.815|dari,13.815,14.155|seribu,14.155,14.355|dua,14.355,14.555|ratus,14.555,14.755|tahun,14.755,15.435|lalu,15.435,15.875|di,15.875,16.255|Jawa,16.255,16.615|Tengah.,16.615,17.015/Sekitar,17.704,18.124|tahun,18.124,18.564|tujuh,18.564,18.899|ratus,18.899,19.234|delapan,19.234,19.569|puluh,19.569,19.904|sampai,19.904,20.444|delapan,20.444,20.754|ratus,20.754,21.064|empat,21.064,21.374|puluh,21.374,21.684|Dinasti,21.684,22.664|Sailendra,22.664,23.184|membangun,23.184,23.764|Borobudur,23.764,24.624|monumen,24.844,25.264|Buddha,25.264,25.764|Mahayana.,25.764,26.264/Para,26.994,27.234|pembangun,27.234,27.934|menyusun,27.934,28.614|balok,28.614,29.134|andesit,29.134,29.674|tanpa,29.674,30.094|semen,30.094,30.434|lapis,30.774,31.234|demi,31.234,31.374|lapis,31.374,31.934|menjadi,31.934,32.334|gunung,32.334,33.094|batu.,33.094,33.514/Sembilan,34.112,34.752|tingkatnya,34.752,35.332|enam,35.592,36.072|teras,36.072,36.432|persegi,36.432,36.932|tiga,37.332,37.672|teras,37.672,38.052|melingkar,38.052,38.652|dan,38.652,39.032|stupa,39.032,39.612|utama,39.612,40.072|di,40.072,40.322|puncak.,40.322,40.572/Di,41.302,41.482|atas,41.482,42.022|tujuh,42.302,42.489|puluh,42.489,42.676|dua,42.676,42.862|stupa,42.862,43.582|berlubang,43.582,44.262|menyembunyikan,44.262,45.222|arca,45.222,45.702|Buddha,45.702,46.122|yang,46.122,46.382|duduk,46.382,46.762|tenang,46.762,47.102|di,47.102,47.222|dalamnya.,47.222,47.702/Dindingnya,48.367,48.907|dipenuhi,48.907,49.427|sekitar,49.427,49.947|dua,49.947,50.25|ribu,50.25,50.553|enam,50.553,50.856|ratus,50.856,51.159|tujuh,51.159,51.462|puluh,51.462,51.765|dua,51.765,52.067|panel,52.067,52.527|relief,52.527,53.047|tentang,53.047,53.387|ajaran,53.387,54.327|dan,54.327,54.487|kehidupan,54.487,55.067|zamannya.,55.067,55.487/Para,56.133,56.353|peziarah,56.353,57.093|berjalan,57.093,57.773|mengelilingi,57.773,58.533|tiap,58.533,58.773|tingkat,58.773,59.393|naik,59.393,59.973|perlahan,59.973,60.673|seolah,60.673,61.213|menapaki,61.213,61.893|perjalanan,61.893,62.593|menuju,62.593,62.993|pencerahan.,62.993,63.793/Dari,64.533,64.793|atas,64.793,65.333|ia,65.513,65.733|tampak,65.733,66.193|seperti,66.193,66.413|mandala,66.413,67.273|raksasa,67.273,67.933|peta,67.933,68.593|semesta,68.593,68.993|terukir,68.993,69.633|dalam,69.633,69.813|batu.,69.813,70.293/Namun,71.388,71.868|berabad-abad,72.168,72.768|kemudian,72.768,73.408|Borobudur,73.408,74.408|perlahan,74.408,75.168|ditinggalkan,75.168,75.948|dan,75.948,76.228|alasan,76.228,76.868|pastinya,76.868,77.368|masih,77.368,77.848|diperdebatkan.,77.848,78.588/Abu,79.5,79.74|vulkanik,79.74,80.42|dan,80.42,80.62|hutan,80.62,81.06|tropis,81.06,81.58|menutup,81.58,82.08|teras,82.08,82.72|relief,82.88,83.26|dan,83.26,83.64|stupanya,83.64,84.3|sedikit,84.3,85.12|demi,85.12,85.3|sedikit.,85.3,85.74/Bagi,86.772,87.152|dunia,87.152,87.532|luar,87.532,87.952|monumen,88.252,88.512|sebesar,88.512,89.112|itu,89.112,89.412|seperti,89.412,89.852|hilang.,89.852,90.772/Padahal,91.491,91.971|warga,92.151,92.571|di,92.571,92.691|sekitarnya,92.691,93.211|tidak,93.211,93.771|pernah,93.771,94.271|benar-benar,94.271,95.151|melupakannya.,95.151,95.831/Tahun,97.029,97.429|seribu,97.429,97.737|delapan,97.737,98.045|ratus,98.045,98.353|empat,98.353,98.661|belas,98.661,98.969|kabar,99.409,100.049|itu,100.049,100.209|sampai,100.209,100.569|kepada,100.569,100.869|Thomas,100.869,101.569|Stamford,101.569,102.089|Raffles.,102.089,102.429/Ia,103.346,103.526|mengutus,103.526,104.106|Hermann,104.106,104.386|Cornelius,104.386,105.166|yang,105.366,105.546|bersama,105.546,106.106|sekitar,106.106,106.586|dua,106.586,106.746|ratus,106.746,106.906|pekerja,106.906,107.906|menyingkap,107.906,108.386|vegetasi,108.386,109.026|dan,109.026,109.226|tanahnya.,109.226,109.866/Selama,110.581,110.921|berminggu-minggu,110.921,111.761|teras,112.021,112.401|demi,112.401,112.561|teras,112.561,113.121|muncul,113.121,113.621|kembali,113.621,114.141|dari,114.141,114.421|balik,114.421,114.941|hutan.,114.941,115.301/Dunia,116.051,116.471|pun,116.471,116.611|tercengang,116.611,117.311|mahakarya,117.631,118.151|sebesar,118.151,118.731|ini,118.731,118.991|ternyata,118.991,119.551|selama,119.551,119.991|ini,119.991,120.131|tersembunyi,120.131,120.931|di,120.931,121.071|Jawa.,121.071,121.411/Pemugaran,122.643,123.083|pertama,123.083,123.443|dipimpin,123.443,124.243|Theodoor,124.243,124.843|van,124.843,125.063|Erp,125.063,125.463|tahun,125.463,125.983|seribu,125.983,126.363|sembilan,126.363,126.743|ratus,126.743,127.123|tujuh,127.123,127.503|sampai,127.503,128.063|sebelas.,128.063,128.563/Lalu,129.545,129.845|Indonesia,129.845,130.385|dan,130.385,130.745|UNESCO,130.745,131.305|memugarnya,131.305,132.005|besar-besaran,132.005,132.805|dari,132.805,133.145|seribu,133.145,133.325|sembilan,133.325,133.505|ratus,133.505,133.685|tujuh,133.685,133.865|puluh,133.865,134.045|tiga,134.045,134.225|sampai,134.225,135.065|delapan,135.065,135.259|puluh,135.259,135.452|tiga.,135.452,135.645/Tahun,136.687,137.067|seribu,137.067,137.353|sembilan,137.353,137.64|ratus,137.64,137.927|sembilan,137.927,138.213|puluh,138.213,138.5|satu,138.5,138.787|Borobudur,138.787,140.547|diakui,140.547,141.127|sebagai,141.127,141.427|Warisan,141.427,142.267|Dunia,142.267,142.727|UNESCO.,142.727,143.187/Borobudur,144.334,144.974|kembali,144.974,145.454|dikenal,145.454,145.834|luas,145.834,146.354|tetapi,146.554,146.894|kisah,146.894,147.574|pembangunannya,147.574,148.274|dan,148.274,148.634|perubahan,148.634,149.134|fungsinya,149.134,149.934|masih,149.934,150.374|menyimpan,150.374,150.894|banyak,150.894,151.334|pertanyaan,151.334,151.934|sejarah.,151.934,152.494/Ikuti,153.598,153.958|Rekam,153.958,154.478|Jejak,154.478,154.798|IDN,154.798,155.338|untuk,155.338,155.798|kisah,155.798,156.318|Indonesia,156.318,156.738|berikutnya.,156.738,157.358/Visualisasi,158.321,159.241|ilustratif,159.241,160.161|bukan,160.161,160.721|rekonstruksi,160.721,161.921|berskala.,161.921,162.501`;
+const PHRASES=RAW.split('/').map(p=>{const words=p.split('|').map(x=>{const a=x.split(',');return{w:a[0],s:+a[1],e:+a[2]};});return{words,s:words[0].s,e:words[words.length-1].e};});
+const O=VO_OFFSET,Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1);
+const W=1080,H=1920,RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xd4dfd2,0.0004);
+const camera=new THREE.PerspectiveCamera(46,W/H,0.3,7000);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,f)=>a+(b-a)*f;
+const smooth=(a,b,x)=>{const f=clamp((x-a)/(b-a),0,1);return f*f*(3-2*f);};
+const win=(v,a,b,f=.6)=>smooth(a,a+f,v)*(1-smooth(b-f,b,v));
+const ease=f=>f*f*(3-2*f);
+let seed=780840;const rng=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const C=h=>new THREE.Color(h);
+const sun=new THREE.DirectionalLight(0xffe2b0,3.1);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-340,right:340,top:340,bottom:-340,near:1,far:1800});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xe2eef2,0x55684a,1.35);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xbcd8e8,.5);fill.position.set(320,280,520);scene.add(fill);
+const skyU={top:{value:C(0x4a8ec2)},mid:{value:C(0xc2dcea)},bot:{value:C(0xf8dfae)},sunDir:{value:new THREE.Vector3(-.72,.3,-.55).normalize()},sunCol:{value:C(0xffd9a0)}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(3000,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 top,mid,bot,sunCol;uniform vec3 sunDir;varying vec3 vP;
+void main(){vec3 d=normalize(vP);float h=d.y;
+vec3 c=h>0.04?mix(mid,top,pow(smoothstep(.04,.62,h),.72)):mix(bot,mid,smoothstep(-.18,.04,h));
+float s=max(dot(d,sunDir),0.);
+c+=sunCol*(pow(s,240.)*1.25+pow(s,16.)*.17);
+gl_FragColor=vec4(c,1.);}`}));scene.add(skyDome);
+// ---------- procedural textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function speckle(x,w,h,n,cols,s0,s1){for(let i=0;i<n;i++){x.globalAlpha=.12+rng()*.5;x.fillStyle=cols[(rng()*cols.length)|0];
+const s=s0+rng()*(s1-s0);x.beginPath();x.ellipse(rng()*w,rng()*h,s,s*.62,rng()*3,0,7);x.fill();}x.globalAlpha=1;}
+// andesite block courses
+function stoneFn(moss){return (x,w,h)=>{x.fillStyle='#7d7a72';x.fillRect(0,0,w,h);
+const bh=h/6;for(let r=0;r<6;r++){const off=(r%2)*w/8;
+for(let cx=-1;cx<5;cx++){const bx=cx*w/4+off,sh=112+((rng()*36)|0);
+x.fillStyle=`rgb(${sh},${sh-4},${sh-14})`;x.fillRect(bx+2,r*bh+2,w/4-4,bh-4);
+x.fillStyle='rgba(255,250,235,.13)';x.fillRect(bx+2,r*bh+2,w/4-4,5);
+x.fillStyle='rgba(20,18,14,.28)';x.fillRect(bx+2,(r+1)*bh-7,w/4-4,5);}}
+speckle(x,w,h,5200,['#5d5a52','#96917f','#6e6a5e','#a39c88'],1,5);
+if(moss)speckle(x,w,h,2600,['#4a6a38','#5d8046','#38542c','#71924f'],2,11);};}
+const stoneTex=tex(512,512,stoneFn(false),6,1.4);
+const stoneMossTex=tex(512,512,stoneFn(true),6,1.4);
+const floorTex=tex(512,512,(x,w,h)=>{x.fillStyle='#8a867c';x.fillRect(0,0,w,h);
+for(let r=0;r<4;r++)for(let cx=0;cx<4;cx++){const sh=126+((rng()*30)|0);
+x.fillStyle=`rgb(${sh},${sh-3},${sh-13})`;x.fillRect(cx*w/4+3,r*h/4+3,w/4-6,h/4-6);}
+speckle(x,w,h,7000,['#6a665c','#a09a8a','#7c786c'],1,6);
+speckle(x,w,h,700,['#5d7a46','#4a683a'],2,8);},10,10);
+// relief wall: carved panels with figures, trees, ships, stupas
+function reliefFigure(x,cx,cy,s,flip){x.save();x.translate(cx,cy);x.scale(flip*s,s);
+x.fillStyle='rgba(74,68,58,.78)';
+x.beginPath();x.arc(0,-26,8,0,7);x.fill();                       // head
+x.beginPath();x.moveTo(-9,-18);x.quadraticCurveTo(0,-24,9,-18);x.lineTo(12,16);x.lineTo(-12,16);x.closePath();x.fill(); // torso+skirt
+x.strokeStyle='rgba(74,68,58,.78)';x.lineWidth=6;x.lineCap='round';
+x.beginPath();x.moveTo(-8,-14);x.quadraticCurveTo(-20,-2,-16,10);x.stroke();
+x.beginPath();x.moveTo(8,-14);x.quadraticCurveTo(20,-6,17,-18);x.stroke();
+x.beginPath();x.moveTo(-6,16);x.lineTo(-8,30);x.moveTo(6,16);x.lineTo(9,30);x.stroke();
+x.fillStyle='rgba(240,234,216,.35)';x.beginPath();x.arc(-3,-29,3,0,7);x.fill();
+x.restore();}
+const reliefTex=tex(1024,256,(x,w,h)=>{x.fillStyle='#847f73';x.fillRect(0,0,w,h);
+speckle(x,w,h,6000,['#6a665c','#9a9484','#7c776a'],1,5);
+const pw=w/6;
+for(let p=0;p<6;p++){const px=p*pw;
+x.strokeStyle='rgba(40,36,30,.75)';x.lineWidth=5;x.strokeRect(px+7,10,pw-14,h-20);
+x.strokeStyle='rgba(245,238,220,.28)';x.lineWidth=2;x.strokeRect(px+13,16,pw-26,h-32);
+const kind=p%3;
+if(kind===0){reliefFigure(x,px+pw*.34,h*.56,1.55,1);reliefFigure(x,px+pw*.68,h*.56,1.55,-1);
+ // tree of life between
+ x.strokeStyle='rgba(74,68,58,.72)';x.lineWidth=6;x.beginPath();x.moveTo(px+pw*.51,h*.86);x.quadraticCurveTo(px+pw*.48,h*.55,px+pw*.51,h*.34);x.stroke();
+ for(let i=0;i<9;i++){x.fillStyle='rgba(74,68,58,.68)';x.beginPath();
+  x.ellipse(px+pw*.51+(rng()-.5)*44,h*.26+(rng()-.5)*36,15,9,rng()*3,0,7);x.fill();}}
+else if(kind===1){ // ship with outrigger + waves
+ x.fillStyle='rgba(74,68,58,.8)';x.beginPath();
+ x.moveTo(px+18,h*.62);x.quadraticCurveTo(px+pw*.5,h*.8,px+pw-18,h*.6);x.lineTo(px+pw-30,h*.5);x.lineTo(px+30,h*.5);x.closePath();x.fill();
+ x.strokeStyle='rgba(74,68,58,.8)';x.lineWidth=6;
+ x.beginPath();x.moveTo(px+pw*.5,h*.52);x.lineTo(px+pw*.5,h*.16);x.stroke();
+ x.fillStyle='rgba(74,68,58,.62)';x.beginPath();x.moveTo(px+pw*.5,h*.16);x.lineTo(px+pw*.78,h*.44);x.lineTo(px+pw*.5,h*.44);x.closePath();x.fill();
+ reliefFigure(x,px+pw*.34,h*.4,.95,1);reliefFigure(x,px+pw*.64,h*.4,.95,-1);
+ x.strokeStyle='rgba(74,68,58,.6)';x.lineWidth=4;
+ for(let r2=0;r2<2;r2++){x.beginPath();for(let xx=10;xx<pw-10;xx+=14)x.arc(px+xx,h*(.82+r2*.09),7,Math.PI,0);x.stroke();}}
+else{ // stupa + seated buddha + attendants
+ x.fillStyle='rgba(74,68,58,.8)';
+ x.beginPath();x.moveTo(px+pw*.5,h*.14);x.quadraticCurveTo(px+pw*.72,h*.4,px+pw*.7,h*.62);x.lineTo(px+pw*.3,h*.62);
+ x.quadraticCurveTo(px+pw*.28,h*.4,px+pw*.5,h*.14);x.fill();
+ x.fillRect(px+pw*.24,h*.62,pw*.52,10);
+ reliefFigure(x,px+pw*.16,h*.62,1.05,1);reliefFigure(x,px+pw*.85,h*.62,1.05,-1);}
+x.fillStyle='rgba(30,28,24,.5)';x.fillRect(px,0,3,h);}},4,1);
+// balustrade with buddha niches
+const nicheTex=tex(1024,256,(x,w,h)=>{x.fillStyle='#7e7a6f';x.fillRect(0,0,w,h);
+speckle(x,w,h,5000,['#655f54','#989282','#757065'],1,5);
+x.fillStyle='rgba(245,238,220,.22)';x.fillRect(0,0,w,14);
+const pw=w/8;
+for(let p=0;p<8;p++){const px=p*pw+pw/2;
+x.fillStyle='#5d594f';x.beginPath();x.moveTo(px-34,h-24);x.lineTo(px-34,86);
+x.quadraticCurveTo(px-34,30,px,22);x.quadraticCurveTo(px+34,30,px+34,86);x.lineTo(px+34,h-24);x.closePath();x.fill();
+x.strokeStyle='rgba(245,238,220,.4)';x.lineWidth=4;x.stroke();
+// seated buddha silhouette
+x.fillStyle='#a89f8c';x.beginPath();x.arc(px,84,15,0,7);x.fill();
+x.beginPath();x.arc(px,66,6,0,7);x.fill();
+x.beginPath();x.moveTo(px-24,196);x.quadraticCurveTo(px-26,120,px-12,104);x.quadraticCurveTo(px,96,px+12,104);
+x.quadraticCurveTo(px+26,120,px+24,196);x.closePath();x.fill();
+x.fillStyle='#7a7568';x.beginPath();x.ellipse(px,202,32,13,0,0,7);x.fill();
+x.fillStyle='rgba(30,28,24,.45)';x.fillRect(p*pw,0,3,h);}},4,1);
+// perforated stupa lattice (diamond holes, alpha)
+const latticeTex=tex(256,256,(x,w,h)=>{x.fillStyle='#83806f';x.fillRect(0,0,w,h);
+speckle(x,w,h,2600,['#66625a','#9c978a','#74705f'],1,4);
+x.globalCompositeOperation='destination-out';
+for(let r=0;r<5;r++)for(let cx=0;cx<6;cx++){const px=cx*w/6+(r%2)*w/12,py=26+r*48;
+x.beginPath();x.moveTo(px,py-21);x.lineTo(px+16,py);x.lineTo(px,py+21);x.lineTo(px-16,py);x.closePath();x.fill();}
+x.globalCompositeOperation='source-over';},3,1);
+// kala monster-head gate texture
+const kalaTex=tex(256,256,(x,w,h)=>{x.clearRect(0,0,w,h);
+x.fillStyle='#6e6a5e';x.beginPath();x.moveTo(18,h);x.lineTo(30,110);x.quadraticCurveTo(34,26,128,14);
+x.quadraticCurveTo(222,26,226,110);x.lineTo(238,h);x.lineTo(196,h);x.lineTo(190,150);
+x.quadraticCurveTo(128,118,66,150);x.lineTo(60,h);x.closePath();x.fill();
+speckle(x,w,h,1400,['#57534a','#8a8578'],1,4);
+x.fillStyle='#3e3a33';
+for(const ex of[82,174]){x.beginPath();x.ellipse(ex,96,17,12,0,0,7);x.fill();}
+x.fillStyle='#57534a';for(const ex of[82,174]){x.beginPath();x.arc(ex,96,5,0,7);x.fill();}
+x.strokeStyle='#3e3a33';x.lineWidth=9;x.lineCap='round';
+x.beginPath();x.moveTo(58,72);x.quadraticCurveTo(84,56,106,70);x.stroke();
+x.beginPath();x.moveTo(198,72);x.quadraticCurveTo(172,56,150,70);x.stroke();
+for(let i=0;i<7;i++){const fx=78+i*17;x.fillStyle='#e8e0c8';
+x.beginPath();x.moveTo(fx,138);x.lineTo(fx+8,138);x.lineTo(fx+4,156);x.closePath();x.fill();}
+for(const sx of[30,226])for(let i=0;i<4;i++){x.strokeStyle='#57534a';x.lineWidth=7;
+x.beginPath();x.arc(sx+(sx<128?-4:4),70+i*38,15,0,7);x.stroke();}});
+kalaTex.wrapS=kalaTex.wrapT=THREE.ClampToEdgeWrapping;
+// Kedu plain: rice-field patchwork
+const plainTex=tex(1024,1024,(x,w,h)=>{x.fillStyle='#5d8a48';x.fillRect(0,0,w,h);
+const cols=['#6fa354','#87b45e','#4f7f42','#9cc46e','#7fb069','#a8c686','#5b9a8a','#c2d69a'];
+for(let i=0;i<150;i++){x.fillStyle=cols[(rng()*cols.length)|0];x.globalAlpha=.75+rng()*.25;
+const fw=60+rng()*200,fh=40+rng()*140;x.fillRect(rng()*w,rng()*h,fw,fh);}
+x.globalAlpha=1;x.strokeStyle='rgba(240,238,210,.18)';x.lineWidth=3;
+for(let i=0;i<46;i++){x.beginPath();const y=rng()*h;x.moveTo(0,y);x.lineTo(w,y+(rng()-.5)*80);x.stroke();}
+speckle(x,w,h,9000,['#3f6c34','#8fbc66','#2f5c2c'],1,7);},7,7);
+const grassTex=tex(512,512,(x,w,h)=>{x.fillStyle='#55854a';x.fillRect(0,0,w,h);
+speckle(x,w,h,11000,['#406c38','#6fa05c','#335c30','#84b06a'],1,9);},18,18);
+const roofTex=tex(256,256,(x,w,h)=>{x.fillStyle='#6e4a30';x.fillRect(0,0,w,h);
+for(let y=0;y<h;y+=20){x.fillStyle=y%40?'#7d5638':'#5f3f28';x.fillRect(0,y,w,17);
+x.fillStyle='rgba(30,18,10,.5)';x.fillRect(0,y+16,w,4);}
+speckle(x,w,h,1600,['#8a6a44','#4e3420'],1,5);},3,2);
+const wallTex=tex(256,256,(x,w,h)=>{x.fillStyle='#e6dcc4';x.fillRect(0,0,w,h);
+speckle(x,w,h,1100,['rgba(120,96,64,.25)','rgba(255,252,240,.5)'],1,5);
+x.fillStyle='#5a4630';for(const wx of[36,150]){x.fillRect(wx,64,62,84);
+x.fillStyle='#2c3840';x.fillRect(wx+7,71,48,70);x.fillStyle='rgba(190,220,235,.8)';x.fillRect(wx+11,75,18,30);
+x.fillStyle='#5a4630';}
+x.fillStyle='#4a3423';x.fillRect(104,150,48,106);x.fillStyle='#c9a24d';
+x.beginPath();x.arc(140,206,4,0,7);x.fill();});
+const frondTex=tex(256,128,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#2e6a30';x.lineWidth=5;
+x.beginPath();x.moveTo(0,h/2);x.quadraticCurveTo(w/2,h/2-14,w,h/2+22);x.stroke();
+for(let i=0;i<26;i++){const f=i/26,px=f*w,py=h/2-14*Math.sin(f*Math.PI)+22*f*f,l=44*(1-f*.55);
+x.strokeStyle=i%2?'#3f8a42':'#2c612e';x.lineWidth=3.4;
+x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+16,py-l*.7,px+34,py-l);x.stroke();
+x.beginPath();x.moveTo(px,py);x.quadraticCurveTo(px+16,py+l*.7,px+34,py+l);x.stroke();}});
+frondTex.wrapS=frondTex.wrapT=THREE.ClampToEdgeWrapping;
+const softTex=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.fillRect(0,0,w,h);});
+softTex.wrapS=softTex.wrapT=THREE.ClampToEdgeWrapping;
+const std=o=>new THREE.MeshStandardMaterial(o);
+function shadowed(m){m.castShadow=true;m.receiveShadow=true;return m;}
+const stoneMat=std({map:stoneTex,roughness:.96,color:0xf4ecda});
+const stoneMossMat=std({map:stoneMossTex,roughness:1});
+const floorMat=std({map:floorTex,roughness:.97,color:0xefe6d2});
+const reliefMat=std({map:reliefTex,roughness:.97,color:0xf4ecda});
+const nicheMat=std({map:nicheTex,roughness:.97,color:0xf4ecda});
+const darkStoneMat=std({color:0x55524a,roughness:1});
+// ---------- Borobudur ----------
+const temple=new THREE.Group();scene.add(temple);
+const TERR=[]; // {size,yTop}
+for(let i=0;i<6;i++){const size=238-i*22.5,y=i*7.2;TERR.push({size,yTop:y+7.2});
+ const mats=[reliefMat,reliefMat,floorMat,darkStoneMat,reliefMat,reliefMat];
+ const t=shadowed(new THREE.Mesh(new THREE.BoxGeometry(size,7.2,size),mats));
+ t.position.y=y+3.6;temple.add(t);
+ // balustrade with buddha niches around terrace edge (gap at 4 stair sides)
+ const bs=size-3,bh=4.6,by=y+7.2+bh/2,gap=15,seg=(bs/2-gap);
+ for(let s2=0;s2<4;s2++){const a=s2*Math.PI/2;
+  for(const sgn of[-1,1]){const len=seg;
+   const rail=shadowed(new THREE.Mesh(new THREE.BoxGeometry(len,bh,2.6),
+     [nicheMat,nicheMat,stoneMat,darkStoneMat,nicheMat,nicheMat]));
+   const off=sgn*(gap+len/2);
+   rail.position.set(Math.cos(a)*off-Math.sin(a)*(bs/2),by,Math.sin(a)*off+Math.cos(a)*(bs/2));
+   rail.rotation.y=-a;temple.add(rail);}
+  // corner stupa finials on balustrade corners
+ }
+ for(const[cx,cz]of[[-1,-1],[1,-1],[-1,1],[1,1]]){
+  const fin=shadowed(new THREE.Mesh(new THREE.ConeGeometry(2.4,6,10),stoneMat));
+  fin.position.set(cx*(bs/2),y+7.2+3,cz*(bs/2));temple.add(fin);}
+}
+// circular terraces
+const CIRC=[{r:54,y:43.2},{r:44,y:49.4},{r:34,y:55.6}];
+for(const c of CIRC){const disc=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(c.r,c.r+2.4,6.2,56),
+ [stoneMat,floorMat,darkStoneMat]));disc.position.y=c.y+3.1;temple.add(disc);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(c.r-.6,.85,8,64),stoneMat);
+ rim.rotation.x=Math.PI/2;rim.position.y=c.y+6.2;temple.add(rim);}
+// stairs on 4 sides + kala gates
+const kalaMat=std({map:kalaTex,transparent:true,alphaTest:.4,side:THREE.DoubleSide,roughness:1});
+for(let s2=0;s2<4;s2++){const a=s2*Math.PI/2,dirx=Math.sin(a),dirz=Math.cos(a);
+ for(let i=0;i<6;i++){const size=238-i*22.5,y=i*7.2;
+  // flight from terrace i-1 top (or ground) to terrace i top, protruding
+  const steps=7;for(let st=0;st<steps;st++){const f=st/steps;
+   const step=shadowed(new THREE.Mesh(new THREE.BoxGeometry(17,1.15,3.4),stoneMat));
+   const dist=size/2+ (1-f)*11 -1;
+   step.position.set(dirx*dist,y+f*7.2+.6,dirz*dist);step.rotation.y=a;temple.add(step);}
+  // side cheek walls
+  for(const sgn of[-1,1]){const cheek=shadowed(new THREE.Mesh(new THREE.BoxGeometry(2.2,8.6,13),stoneMossMat));
+   const dist=size/2+4.4;
+   cheek.position.set(dirx*dist+Math.cos(a)*sgn*9.6,y+3.4,dirz*dist-Math.sin(a)*sgn*9.6);
+   cheek.rotation.y=a;cheek.rotation.x=0;temple.add(cheek);}
+  // kala arch over stair entry at terrace top
+  const gate=new THREE.Mesh(new THREE.PlaneGeometry(17.5,15.5),kalaMat);
+  const gd=size/2-3.4;
+  gate.position.set(dirx*gd,y+7.2+8.2,dirz*gd);gate.rotation.y=a;temple.add(gate);
+  for(const sgn of[-1,1]){const pil=shadowed(new THREE.Mesh(new THREE.BoxGeometry(2.6,13,2.6),stoneMat));
+   pil.position.set(dirx*gd+Math.cos(a)*sgn*8.6,y+7.2+6.5,dirz*gd-Math.sin(a)*sgn*8.6);temple.add(pil);}
+ }
+ // ground stair apron
+ const apron=shadowed(new THREE.Mesh(new THREE.BoxGeometry(24,2,26),floorMat));
+ apron.position.set(dirx*(238/2+16),1,dirz*(238/2+16));apron.rotation.y=a;temple.add(apron);
+}
+// perforated stupas 32+24+16=72 with buddha inside
+function bellGeo(r,h){const pts=[];for(let i=0;i<=16;i++){const f=i/16;
+ const rr=r*Math.pow(Math.cos(f*Math.PI*.455),.68)*(1+.05*Math.sin(f*Math.PI));
+ pts.push(new THREE.Vector2(Math.max(rr,.02),f*h));}
+ return new THREE.LatheGeometry(pts,22);}
+const latticeMat=std({map:latticeTex,transparent:true,alphaTest:.45,side:THREE.DoubleSide,roughness:.97});
+const buddhaMat=std({color:0x9a8a6e,roughness:1});
+function buddha(s=1){const g=new THREE.Group();
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(1.9,2.2,.8,14),buddhaMat);base.position.y=.4;g.add(base);
+ const legs=new THREE.Mesh(new THREE.SphereGeometry(1.75,14,10),buddhaMat);
+ legs.scale.set(1,.42,.8);legs.position.y=1.05;g.add(legs);
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(1.02,1.15,4,12),buddhaMat);torso.position.y=2.35;g.add(torso);
+ const sash=new THREE.Mesh(new THREE.BoxGeometry(.62,2.3,.24),std({color:0x67635a,roughness:1}));
+ sash.position.set(-.42,2.45,.92);sash.rotation.z=.5;g.add(sash);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.78,14,12),buddhaMat);head.position.y=3.95;g.add(head);
+ const ush=new THREE.Mesh(new THREE.SphereGeometry(.34,10,8),buddhaMat);ush.position.y=4.68;g.add(ush);
+ const ears=new THREE.Mesh(new THREE.TorusGeometry(.72,.13,6,16),buddhaMat);
+ ears.position.y=3.9;ears.scale.y=1.25;g.add(ears);
+ g.scale.setScalar(s);return g;}
+const stupaBell=bellGeo(4.3,6.4);
+const stupas=[];
+[[46.5,32,49.4],[37,24,55.6],[27.5,16,61.8]].forEach(([r,n,y],ring)=>{
+ for(let i=0;i<n;i++){const a=i/n*Math.PI*2+ring*.13;
+  const g=new THREE.Group();g.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  const plinth=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(4.9,5.3,1.5,18),stoneMat));
+  plinth.position.y=.75;g.add(plinth);
+  const bell=shadowed(new THREE.Mesh(stupaBell,latticeMat));bell.position.y=1.4;g.add(bell);
+  const bud=buddha(.92);bud.position.y=1.5;bud.rotation.y=-a+Math.PI/2;g.add(bud);
+  const spire=new THREE.Mesh(new THREE.ConeGeometry(1.15,3.4,10),stoneMat);
+  spire.position.y=9.2;g.add(spire);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(1.05,.3,6,14),stoneMat);
+  ring2.rotation.x=Math.PI/2;ring2.position.y=7.9;g.add(ring2);
+  temple.add(g);stupas.push(g);}});
+// central stupa
+{const g=new THREE.Group();g.position.y=61.8;
+ const plinth=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(19,20.5,3,36),stoneMat));
+ plinth.position.y=1.5;g.add(plinth);
+ const bell=shadowed(new THREE.Mesh(bellGeo(16.5,19),stoneMat));bell.position.y=2.6;g.add(bell);
+ for(let i=0;i<4;i++){const r2=new THREE.Mesh(new THREE.TorusGeometry(3.6-i*.72,.62,8,20),stoneMat);
+  r2.rotation.x=Math.PI/2;r2.position.y=21.6+i*2.5;g.add(r2);}
+ const spire=new THREE.Mesh(new THREE.ConeGeometry(1.7,9,12),stoneMat);spire.position.y=30;g.add(spire);
+ temple.add(g);}
+// hero buddha niches row on first balustrade is in texture; add 8 real buddhas in niches south
+for(let i=0;i<8;i++){const b=buddha(1.25);b.position.set(-84+i*24,7.2,238/2-6.4);temple.add(b);
+ const arch=new THREE.Mesh(new THREE.TorusGeometry(4.6,1,8,18,Math.PI),stoneMat);
+ arch.position.set(-84+i*24,13.6,238/2-5.6);temple.add(arch);}
+// ---------- environment: Kedu plain, volcanoes, village ----------
+const plain=new THREE.Mesh(new THREE.PlaneGeometry(4200,4200),std({map:plainTex,roughness:1,color:0xcfe0bc}));
+plain.rotation.x=-Math.PI/2;plain.position.y=-2.2;plain.receiveShadow=true;scene.add(plain);
+const apronGround=new THREE.Mesh(new THREE.CircleGeometry(330,48),std({map:grassTex,roughness:1,color:0xbcd2a4}));
+apronGround.rotation.x=-Math.PI/2;apronGround.position.y=-.6;apronGround.receiveShadow=true;scene.add(apronGround);
+const pathMat=std({color:0xcbb287,roughness:1});
+for(let s2=0;s2<4;s2++){const a=s2*Math.PI/2;
+ const path=new THREE.Mesh(new THREE.PlaneGeometry(20,300),pathMat);
+ path.rotation.x=-Math.PI/2;path.rotation.z=-a;
+ path.position.set(Math.sin(a)*290,-.35,Math.cos(a)*290);path.receiveShadow=true;scene.add(path);}
+function volcano(x,z,r,h,col,smoke){const g=new THREE.Group();g.position.set(x,0,z);
+ const geo=new THREE.ConeGeometry(r,h,42,9);const p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){const px=p.getX(i),py=p.getY(i),pz=p.getZ(i);
+  const n=1+Math.sin(px*.008+pz*.011)*.06+Math.cos(pz*.017)*.045;
+  p.setX(i,px*n);p.setZ(i,pz*n);
+  if(py>h*.32)p.setY(i,py-Math.abs(Math.sin(px*.02))*(py-h*.32)*.12);}
+ geo.computeVertexNormals();
+ const m=new THREE.Mesh(geo,std({color:col,roughness:1,flatShading:true,
+  map:tex(256,256,(xx,w2,h2)=>{xx.fillStyle='#ffffff';xx.fillRect(0,0,w2,h2);
+   speckle(xx,w2,h2,5000,['rgba(30,60,36,.55)','rgba(90,130,80,.5)','rgba(60,58,52,.4)'],2,12);},6,3)}));
+ m.position.y=h/2-14;g.add(m);
+
+ g.userData={smoke,h};scene.add(g);return g;}
+const merapi=volcano(-1400,-1850,860,410,0x2f5240,true);
+const merbabu=volcano(1050,-1900,980,470,0x355843,false);
+volcano(-1650,-700,700,380,0x4a6e56,false);volcano(1580,-760,760,420,0x436650,false);
+volcano(-300,-1900,1100,520,0x3f6250,false);
+// layered ridge silhouettes
+for(let i=0;i<3;i++){const ridge=new THREE.Mesh(new THREE.ConeGeometry(1500-i*260,300-i*50,7),
+ std({color:[0x7d9a84,0x6a8a74,0x5d7f68][i],roughness:1,flatShading:true,transparent:true,opacity:.85}));
+ ridge.position.set(-900+i*850,110-i*22,-1750-i*180);ridge.scale.z=.42;scene.add(ridge);}
+// trees: instanced trunks + multi-blob canopies
+const TREES=[];
+for(let i=0;i<210;i++){const a=rng()*6.28,r=380+Math.pow(rng(),.8)*1000;
+ const x=Math.cos(a)*r,z=Math.sin(a)*r*.82-60;
+ if(Math.abs(x)<190&&Math.abs(z)<190)continue;
+ TREES.push({x,z,s:.72+rng()*.85,ph:rng()*9});}
+{const trunkI=new THREE.InstancedMesh(new THREE.CylinderGeometry(.7,1.25,13,7),
+  std({color:0x5f4630,roughness:1}),TREES.length);
+ const canI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(5.3,1),
+  std({roughness:1,flatShading:true,color:0xffffff}),TREES.length*4);
+ const d=new THREE.Object3D(),col=new THREE.Color();let ci=0;
+ TREES.forEach((t,i)=>{d.position.set(t.x,6.5*t.s,t.z);d.scale.setScalar(t.s);
+  d.rotation.set(0,t.ph,0);d.updateMatrix();trunkI.setMatrixAt(i,d.matrix);
+  for(let k=0;k<4;k++){d.position.set(t.x+(rng()-.5)*9*t.s,(14.5+k*2.6)*t.s,t.z+(rng()-.5)*9*t.s);
+   d.scale.setScalar(t.s*(1.05-k*.16));d.rotation.y=rng()*3;d.updateMatrix();
+   canI.setMatrixAt(ci,d.matrix);
+   canI.setColorAt(ci,col.setHSL(.29+rng()*.07,.44,.15+rng()*.1));ci++;}});
+ trunkI.castShadow=true;canI.castShadow=true;scene.add(trunkI,canI);}
+// palms (frond planes)
+const palmFrondMat=std({map:frondTex,alphaTest:.32,side:THREE.DoubleSide,roughness:.9,color:0xdff2d8});
+const trunkMat=std({color:0x7a5c3e,roughness:1});
+function frondGeo(){const g=new THREE.PlaneGeometry(19,6,10,1);const p=g.attributes.position;
+for(let i=0;i<p.count;i++){const x=p.getX(i),f=(x+9.5)/19;p.setY(i,p.getY(i)*(1-f*.75)-f*f*5.2);}g.computeVertexNormals();return g;}
+const FROND=frondGeo();const palms=[];
+function palm(x,z,s=1,lean=.16,ry=0){const g=new THREE.Group();g.position.set(x,-.5,z);g.rotation.y=ry;
+const bend=lean*15,curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),new THREE.Vector3(bend*.3,12,0),new THREE.Vector3(bend,23,0));
+g.add(shadowed(new THREE.Mesh(new THREE.TubeGeometry(curve,9,.9,7),trunkMat)));
+const crown=new THREE.Group();crown.position.set(bend,23,0);
+for(let i=0;i<9;i++){const f=new THREE.Mesh(FROND,palmFrondMat);f.castShadow=true;f.position.x=7;
+ const hold=new THREE.Group();hold.rotation.y=i/9*Math.PI*2+rng()*.4;hold.rotation.z=.3+rng()*.44;
+ hold.add(f);crown.add(hold);}
+for(let i=0;i<5;i++){const nut=new THREE.Mesh(new THREE.SphereGeometry(.9,8,7),std({color:0x6a7a34,roughness:.8}));
+ nut.position.set((rng()-.5)*2.6,-1.2,(rng()-.5)*2.6);crown.add(nut);}
+g.add(crown);g.scale.setScalar(s);g.userData={crown,ph:rng()*9};palms.push(g);scene.add(g);return g;}
+for(let i=0;i<30;i++){const a=rng()*6.28,r=215+rng()*620;
+ palm(Math.cos(a)*r,Math.sin(a)*r*.85,(.85+rng()*.6),(rng()-.5)*.42,rng()*6.28);}
+palm(-232,252,1.05,.2,.6);palm(248,238,1,-.18,2.4);palm(-252,120,.95,.28,1.2);palm(262,128,.9,-.24,4);
+// joglo village houses
+const houses=[];
+function joglo(x,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,-.5,z);g.rotation.y=ry;
+ const w=21+rng()*7,d=17+rng()*5,h=9.5+rng()*3;
+ const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std({map:wallTex,roughness:.92})));
+ body.position.y=h/2;g.add(body);
+ const roofMat=std({map:roofTex,roughness:.95});
+ const r1=shadowed(new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.78,7.5,4),roofMat));
+ r1.position.y=h+3.6;r1.rotation.y=Math.PI/4;r1.scale.set(1.18,1,.92);g.add(r1);
+ const r2=shadowed(new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.44,6.4,4),roofMat));
+ r2.position.y=h+9.4;r2.rotation.y=Math.PI/4;r2.scale.set(1.18,1,.92);g.add(r2);
+ for(const[px,pz]of[[-w/2+1.4,d/2+3.4],[w/2-1.4,d/2+3.4],[-w/2+1.4,d/2+.6],[w/2-1.4,d/2+.6]]){
+  const pil=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,7.6,7),trunkMat);
+  pil.position.set(px,3.8,pz);g.add(pil);}
+ const porch=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w+2,.7,6.4),roofMat));
+ porch.position.set(0,7.9,d/2+2);porch.rotation.x=.16;g.add(porch);
+ g.scale.setScalar(s);houses.push(g);scene.add(g);return g;}
+for(let i=0;i<16;i++){const side=i%2?1:-1;
+ joglo(side*(300+rng()*330),150+rng()*330,.9+rng()*.55,(rng()-.5)*.9);}
+joglo(-292,318,1.15,.4);joglo(306,330,1.05,-.35);joglo(-356,210,1,.7);joglo(368,196,.95,-.6);
+// river glint east
+{const river=new THREE.Mesh(new THREE.PlaneGeometry(90,1900),
+ std({color:0x7fb6c4,roughness:.15,metalness:.25,transparent:true,opacity:.8}));
+ river.rotation.x=-Math.PI/2;river.rotation.z=.22;river.position.set(760,-1.4,-260);scene.add(river);}
+// ---------- detailed faceless people ----------
+const matCache={};
+const M=c=>matCache[c]||(matCache[c]=std({color:c,roughness:.94}));
+const SKINS=[0x8a5f42,0x7a5138,0x9a6c4c,0x6e4830];
+function person(o={}){const g=new THREE.Group();
+ const skin=M(o.skin??SKINS[(rng()*4)|0]),top=M(o.top??0x4a5a6a),bot=M(o.bottom??0x3a3430);
+ const robe=o.robe?M(o.robe):null;
+ // legs (hip pivots) + feet
+ const legs=[];
+ for(const sx of[-.52,.52]){const leg=new THREE.Group();leg.position.set(sx,3.35,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.44,2.35,3,8),o.sarong||robe?skin:bot);
+  limb.position.y=-1.55;limb.castShadow=true;leg.add(limb);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.72,.34,1.5),skin);
+  foot.position.set(0,-3.18,.34);leg.add(foot);g.add(leg);legs.push(leg);}
+ // sarong / robe skirt
+ if(o.sarong||robe){const skirt=shadowed(new THREE.Mesh(
+   new THREE.CylinderGeometry(1.18,1.62,robe?5.6:2.9,14,1,true),robe||M(o.sarong)));
+  skirt.position.y=robe?3.1:2.85;g.add(skirt);
+  const belt=new THREE.Mesh(new THREE.TorusGeometry(1.2,.2,6,16),M(o.belt??0x2c2620));
+  belt.rotation.x=Math.PI/2;belt.position.y=robe?5.85:4.28;g.add(belt);}
+ // torso
+ const torso=shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(1.08,1.7,4,12),
+   o.bare?skin:(robe||top)));
+ torso.position.y=5.15;torso.scale.set(1.12,1,.82);g.add(torso);
+ if(o.sash){const sash=new THREE.Mesh(new THREE.BoxGeometry(.78,3.1,.3),M(o.sash));
+  sash.position.set(-.34,5.25,.86);sash.rotation.z=.62;g.add(sash);}
+ if(o.vest){const vest=new THREE.Mesh(new THREE.CapsuleGeometry(1.16,1.15,4,12),M(o.vest));
+  vest.position.y=5.3;vest.scale.set(1.12,1,.84);g.add(vest);}
+ // arms (shoulder pivots) + hands
+ const arms=[];
+ for(const sx of[-1.34,1.34]){const arm=new THREE.Group();arm.position.set(sx,6.05,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.38,2.05,3,8),
+    o.bare||robe?skin:top);
+  limb.position.y=-1.35;limb.castShadow=true;arm.add(limb);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.42,9,8),skin);
+  hand.position.y=-2.72;arm.add(hand);
+  arm.rotation.z=sx<0?.13:-.13;g.add(arm);arms.push(arm);}
+ // head + hair / headband / hat (faceless)
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.92,14,12),skin);
+ head.position.y=7.55;head.castShadow=true;g.add(head);
+ if(o.hat==='caping'){const hat=shadowed(new THREE.Mesh(new THREE.ConeGeometry(2.5,1.5,16),M(0xc9a86a)));
+  hat.position.y=8.35;g.add(hat);}
+ else if(o.hat==='brim'){const brim=new THREE.Mesh(new THREE.CylinderGeometry(1.95,1.95,.18,16),M(o.hatCol??0xd8cbb2));
+  brim.position.y=8.12;g.add(brim);
+  const crown=new THREE.Mesh(new THREE.CylinderGeometry(.98,1.08,1.05,14),M(o.hatCol??0xd8cbb2));
+  crown.position.y=8.62;g.add(crown);}
+ else if(o.hat==='helmet'){const helm=new THREE.Mesh(new THREE.SphereGeometry(1.06,14,10,0,Math.PI*2,0,Math.PI*.55),
+   M(o.hatCol??0xe8b13a));helm.position.y=7.72;g.add(helm);
+  const brim=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,.16,16),M(o.hatCol??0xe8b13a));
+  brim.position.y=7.78;g.add(brim);}
+ else{const hair=new THREE.Mesh(new THREE.SphereGeometry(.96,14,12),M(o.hair??0x1c1712));
+  hair.position.set(0,7.78,-.14);hair.scale.set(1,.86,1);g.add(hair);
+  if(o.headband){const band=new THREE.Mesh(new THREE.TorusGeometry(.93,.2,6,18),M(o.headband));
+   band.rotation.x=Math.PI/2-.18;band.position.y=7.94;g.add(band);}}
+ if(o.basket){const bk=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.6,2.2,12,1,true),M(0xa8845a)));
+  bk.position.set(0,5.6,-1.75);g.add(bk);
+  const fill2=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),M(0x8a8578));
+  fill2.position.set(0,6.75,-1.75);fill2.scale.y=.55;g.add(fill2);}
+ if(o.bag){const bag=new THREE.Mesh(new THREE.BoxGeometry(1.25,1.6,.62),M(o.bag));
+  bag.position.set(1.15,4.5,-.95);bag.rotation.z=.14;g.add(bag);}
+ g.scale.setScalar(o.s??1.32);
+ g.userData={legs,arms,ph:rng()*9,baseY:0};
+ scene.add(g);return g;}
+function walkPose(g,v,speed=1,amp=1){const u=g.userData,f=Math.sin(v*6.4*speed+u.ph);
+ u.legs[0].rotation.x=f*.82*amp;u.legs[1].rotation.x=-f*.82*amp;
+ u.arms[0].rotation.x=-f*.62*amp;u.arms[1].rotation.x=f*.62*amp;
+ g.rotation.x=.07*amp;}
+function idlePose(g,v,amp=1){const u=g.userData;
+ u.legs[0].rotation.x*=.8;u.legs[1].rotation.x*=.8;
+ u.arms[0].rotation.x=Math.sin(v*1.4+u.ph)*.12*amp;
+ u.arms[1].rotation.x=Math.cos(v*1.25+u.ph)*.12*amp;g.rotation.x=0;}
+// --- builders (Sailendra era) ---
+const builders=[];
+for(let i=0;i<4;i++)builders.push(person({bare:true,sarong:[0x6a3a2c,0x3c4a5a,0x71563a,0x4a3a52][i],
+ headband:0xb84a34,s:1.3+rng()*.12}));
+for(let i=0;i<4;i++)builders.push(person({bare:i%2===0,top:0x8a7a5c,sarong:[0x54432e,0x37474f,0x6d4c41,0x455a3a][i],
+ hat:i%2?'caping':null,headband:0xd8cbb2,s:1.28+rng()*.14}));
+for(let i=0;i<3;i++)builders.push(person({bare:true,sarong:0x5d4037,headband:0xe8dcc4,basket:true,s:1.3}));
+for(let i=0;i<3;i++)builders.push(person({bare:true,sarong:0x37474f,headband:0xb84a34,s:1.32}));
+// carrying poles with stone blocks (2 pairs)
+const carryPoles=[];
+for(let i=0;i<2;i++){const g=new THREE.Group();
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,15,8),trunkMat);
+ pole.rotation.x=Math.PI/2;pole.position.y=7.6;g.add(pole);
+ for(const dz of[-2.2,2.2]){const rope=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,3.4,5),M(0x8a7a5c));
+  rope.position.set(0,5.9,dz);g.add(rope);}
+ const block=shadowed(new THREE.Mesh(new THREE.BoxGeometry(4.6,3.4,5.6),
+  std({map:stoneTex,roughness:1})));block.position.y=3.4;g.add(block);
+ scene.add(g);carryPoles.push(g);}
+// block on rollers being pushed
+const rollerBlock=new THREE.Group();
+{const block=shadowed(new THREE.Mesh(new THREE.BoxGeometry(7.5,5,9),std({map:stoneTex,roughness:1})));
+ block.position.y=4.4;rollerBlock.add(block);
+ for(let i=0;i<4;i++){const roll=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,9.6,10),trunkMat);
+  roll.rotation.z=Math.PI/2;roll.position.set(0,1.05,-3.6+i*2.4);rollerBlock.add(roll);}
+ scene.add(rollerBlock);}
+// chisel stones
+const chiselStones=[];
+for(let i=0;i<3;i++){const st=shadowed(new THREE.Mesh(new THREE.BoxGeometry(5.4,3.6,4.2),
+ std({map:stoneTex,roughness:1})));scene.add(st);chiselStones.push(st);}
+// --- ancient monks + pilgrims ---
+const pilgrims=[];
+for(let i=0;i<5;i++)pilgrims.push(person({robe:0xd97a26,sash:0xb85c14,s:1.3+rng()*.1}));
+for(let i=0;i<7;i++)pilgrims.push(person({top:[0xe8dcc4,0x7a4a5a,0x3c5a6a,0xc9a86a,0x5a6a4a,0x9a5a3a,0xe2e6ee][i],
+ sarong:[0x6a3a2c,0x37474f,0x71563a,0x4a3a52,0x54432e,0x3c4a5a,0x6d4c41][i],sash:i%3?0xd8cbb2:null,
+ bag:i%2?0x8a5a34:null,s:1.26+rng()*.16}));
+// --- villagers 1814 + surveyor ---
+const villagers=[];
+for(let i=0;i<9;i++)villagers.push(person({top:[0xe8dcc4,0x8a7a5c,0x5a6a7a,0xc9b896][i%4],
+ sarong:[0x4a3a2c,0x37474f,0x6a4a34][i%3],hat:i%3===0?'caping':null,
+ headband:i%3?0x3a3430:null,s:1.26+rng()*.16}));
+const surveyor=person({top:0xe8e2d4,bottom:0x4a4238,hat:'brim',hatCol:0xe4d8bc,s:1.36});
+const tripod=new THREE.Group();
+{for(let i=0;i<3;i++){const leg=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,6.4,6),trunkMat);
+ const a=i/3*6.28;leg.position.set(Math.cos(a)*1.5,3,Math.sin(a)*1.5);
+ leg.rotation.z=Math.cos(a)*.42;leg.rotation.x=-Math.sin(a)*.42;tripod.add(leg);}
+ const scope=new THREE.Mesh(new THREE.CylinderGeometry(.42,.5,3.4,10),M(0x8a6a34));
+ scope.rotation.z=Math.PI/2;scope.position.y=6.6;tripod.add(scope);
+ scene.add(tripod);}
+// --- clearing workers 1814 ---
+const clearers=[];
+for(let i=0;i<12;i++)clearers.push(person({bare:i%3===0,top:[0xe8dcc4,0x9a8a6c,0x6a7a8a][i%3],
+ sarong:[0x4a3a2c,0x37474f,0x71563a][i%3],hat:i%4===0?'caping':null,headband:0xb84a34,
+ basket:i%4===2,s:1.28+rng()*.14}));
+// --- restoration workers (van Erp + UNESCO eras) ---
+const restorers=[];
+for(let i=0;i<11;i++)restorers.push(person({top:[0x3c6a8a,0xe8e2d4,0x5a7a4a,0xc46a3a][i%4],
+ bottom:[0x3a4248,0x54432e,0x2c3438][i%3],hat:i%2?'helmet':'brim',
+ hatCol:i%4===0?0xe8e2d4:0xe8b13a,vest:i%3===0?0xe87a26:null,s:1.3+rng()*.12}));
+// numbered stone being carried (UNESCO)
+const numberedStone=shadowed(new THREE.Mesh(new THREE.BoxGeometry(4.8,3.4,3.8),
+ std({map:tex(256,256,(x,w,h)=>{stoneFn(false)(x,w,h);
+  x.fillStyle='rgba(240,236,220,.92)';x.fillRect(58,78,140,100);
+  x.fillStyle='#2c3438';x.font='900 64px system-ui,sans-serif';x.textAlign='center';
+  x.fillText('4721',128,148);}),roughness:1})));
+scene.add(numberedStone);
+// --- modern pilgrims / visitors ---
+const moderns=[];
+for(let i=0;i<4;i++)moderns.push(person({robe:0xe07a1e,sash:0xc45e10,s:1.3+rng()*.1}));
+for(let i=0;i<9;i++)moderns.push(person({top:[0xf0f0ea,0x3a7ac4,0xe84a5a,0x2ca46a,0xf2c94c,0x8a5ac4,0x2c3438,0xf28a4a,0x4ac4c4][i],
+ bottom:[0x2c3a4a,0x4a4238,0x6a7a8a][i%3],hat:i%3===0?'brim':null,hatCol:0xf0e8d8,
+ bag:0x3a3430,s:1.28+rng()*.16}));
+// ---------- scaffolding ----------
+function scaffold(x,z,w2,h2,ry,mat){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;
+ const poles=[];
+ const nx=Math.max(2,Math.round(w2/11)),ny=Math.max(2,Math.round(h2/10));
+ for(let i=0;i<=nx;i++)for(const dz of[-3.4,3.4])
+  poles.push([ -w2/2+i*w2/nx,h2/2,dz,0,0,h2]);
+ for(let j=0;j<=ny;j++){const y=j*h2/ny;
+  for(const dz of[-3.4,3.4])poles.push([0,y,dz,Math.PI/2,0,w2]);
+  for(let i=0;i<=nx;i++)poles.push([-w2/2+i*w2/nx,y,0,0,Math.PI/2,7.6]);}
+ for(let i=0;i<nx;i++){poles.push([-w2/2+(i+.5)*w2/nx,h2/2,3.4,0,0,Math.hypot(w2/nx,h2),Math.atan2(w2/nx,h2)]);}
+ const inst=new THREE.InstancedMesh(new THREE.CylinderGeometry(.34,.34,1,7),mat,poles.length);
+ const d=new THREE.Object3D();
+ poles.forEach((p,i)=>{d.position.set(p[0],p[1],p[2]);
+  d.rotation.set(p[3]||0,0,(p[6]!==undefined?p[6]:(p[4]?0:0)));
+  if(p[3])d.rotation.z=Math.PI/2; if(p[4])d.rotation.x=Math.PI/2;
+  d.scale.set(1,p[5],1);d.updateMatrix();inst.setMatrixAt(i,d.matrix);});
+ inst.castShadow=true;g.add(inst);
+ for(let j=1;j<=ny;j++){const plank=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w2,.55,7.6),
+   std({color:0xa8845a,roughness:1,map:roofTex})));
+  plank.position.y=j*h2/ny+.3;g.add(plank);}
+ scene.add(g);return g;}
+const bambooMat=std({color:0xb8a06a,roughness:.95});
+const steelMat=std({color:0x9aa4aa,roughness:.45,metalness:.6});
+const scaffoldBuild=scaffold(20,-156,130,52,0,bambooMat);            // north face, construction
+const scaffoldBuild2=scaffold(-40,152,110,36,0,bambooMat);            // south, construction
+const scaffoldVanErp=scaffold(-152,-20,110,58,Math.PI/2,bambooMat);   // west, 1907
+const scaffoldUnesco=scaffold(30,156,150,64,0,steelMat);              // south, 1973-83
+const scaffoldUnesco2=scaffold(156,-40,100,48,Math.PI/2,steelMat);    // east, 1973-83
+// crane (UNESCO era)
+const crane=new THREE.Group();crane.position.set(196,0,150);scene.add(crane);
+const craneJib=new THREE.Group();
+{const mast=shadowed(new THREE.Mesh(new THREE.BoxGeometry(4.4,96,4.4),std({color:0xe8b13a,roughness:.6,metalness:.3})));
+ mast.position.y=48;crane.add(mast);
+ for(let i=0;i<9;i++){const brace=new THREE.Mesh(new THREE.BoxGeometry(5.6,.7,5.6),std({color:0xc4922a,roughness:.6}));
+  brace.position.y=6+i*11;crane.add(brace);}
+ craneJib.position.y=94;crane.add(craneJib);
+ const jib=shadowed(new THREE.Mesh(new THREE.BoxGeometry(88,3,3),std({color:0xe8b13a,roughness:.6,metalness:.3})));
+ jib.position.x=-30;craneJib.add(jib);
+ const counter=new THREE.Mesh(new THREE.BoxGeometry(14,7,6),darkStoneMat);
+ counter.position.x=20;craneJib.add(counter);
+ const cable=new THREE.Mesh(new THREE.CylinderGeometry(.14,.14,52,5),M(0x2c3438));
+ cable.position.set(-66,-26,0);craneJib.add(cable);
+ const load=shadowed(new THREE.Mesh(new THREE.BoxGeometry(8,5.4,7),std({map:stoneTex,roughness:1})));
+ load.position.set(-66,-55,0);craneJib.add(load);craneJib.userData.load=load;}
+// stone piles + cut blocks around base
+{const pileI=new THREE.InstancedMesh(new THREE.BoxGeometry(5.6,3.6,4.4),
+  std({map:stoneTex,roughness:1}),170);
+ const d=new THREE.Object3D();let idx=0;
+ const clusters=[[178,86],[-186,60],[120,196],[-120,204],[196,-90],[-196,-120],[60,-204]];
+ for(const[cx,cz]of clusters)for(let i=0;i<24&&idx<170;i++){
+  d.position.set(cx+(rng()-.5)*44,1.6+((rng()*3)|0)*3.1,cz+(rng()-.5)*36);
+  d.rotation.y=rng()*3;d.scale.setScalar(.75+rng()*.7);d.updateMatrix();
+  pileI.setMatrixAt(idx++,d.matrix);}
+ pileI.count=idx;pileI.castShadow=true;pileI.receiveShadow=true;scene.add(pileI);
+ scene.userData.pileI=pileI;}
+// wooden ramp east
+{const ramp=shadowed(new THREE.Mesh(new THREE.BoxGeometry(124,2.4,26),std({color:0x9a7a52,roughness:1,map:roofTex})));
+ ramp.position.set(192,14.5,30);ramp.rotation.z=-.225;scene.add(ramp);scene.userData.ramp=ramp;
+ for(let i=0;i<6;i++)for(const pz of[19,41]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.85,.85,8+i*5.4,7),trunkMat);
+  post.position.set(232-i*18,(8+i*5.4)/2,pz);scene.add(post);}
+ for(const pz of[17.6,42.4]){const rail=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,124,6),trunkMat);
+  rail.rotation.z=Math.PI/2-.225;rail.position.set(192,19.5,pz);scene.add(rail);}}
+// ---------- vegetation overgrowth (cover factor) ----------
+const VEG_N=760;
+const vegI=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(3.4,1),
+ std({roughness:1,flatShading:true,color:0xffffff,transparent:true}),VEG_N);
+const vegData=[];
+for(let i=0;i<VEG_N;i++){let x,y,z;
+ const pick=rng();
+ if(pick<.62){const t=TERR[(rng()*6)|0],side=(rng()*4)|0,along=(rng()-.5)*(t.size-14);
+  const off=t.size/2-3-rng()*9;
+  x=side===0?along:side===1?off:side===2?along:-off;
+  z=side===0?off:side===1?along:side===2?-off:along;
+  y=t.yTop+1.4+rng()*3.4;}
+ else if(pick<.82){const c=CIRC[(rng()*3)|0],a=rng()*6.28,r=c.r-4-rng()*9;
+  x=Math.cos(a)*r;z=Math.sin(a)*r;y=c.y+7+rng()*3;}
+ else{const a=rng()*6.28,r=124+rng()*46;x=Math.cos(a)*r;z=Math.sin(a)*r;y=.8+rng()*2.4;}
+ vegData.push({x,y,z,s:.55+rng()*1.5,ph:rng()*9,rot:rng()*3});}
+{const col=new THREE.Color();
+ vegData.forEach((v2,i)=>vegI.setColorAt(i,col.setHSL(.28+rng()*.09,.46,.14+rng()*.12)));}
+vegI.castShadow=true;scene.add(vegI);
+let lastCover=-1;
+function setCover(c){if(Math.abs(c-lastCover)<.012)return;lastCover=c;
+ const d=new THREE.Object3D();
+ vegData.forEach((v2,i)=>{const local=clamp(c*1.35-(v2.ph%1)*.35,0,1);
+  const s=v2.s*local;d.position.set(v2.x,v2.y+s*1.2,v2.z);
+  d.scale.set(s,s*.78,s);d.rotation.y=v2.rot;d.updateMatrix();
+  vegI.setMatrixAt(i,d.matrix);});
+ vegI.instanceMatrix.needsUpdate=true;vegI.visible=c>.02;}
+// big trees growing on temple when covered
+const templeTrees=[];
+for(const[tx,ty,tz]of[[-86,14.4,92],[74,21.6,-96],[-52,36,58],[96,7.2,-70],[30,49.4,40],[-104,7.2,-40]]){
+ const g=new THREE.Group();g.position.set(tx,ty,tz);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.7,17,8),trunkMat);
+ trunk.position.y=8.5;trunk.rotation.z=(rng()-.5)*.3;g.add(trunk);
+ for(let k=0;k<5;k++){const blob=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(6.4-k*.7,1),
+   std({color:new THREE.Color().setHSL(.3,.5,.2+rng()*.1),roughness:1,flatShading:true})));
+  blob.position.set((rng()-.5)*11,18+k*3.2,(rng()-.5)*11);g.add(blob);}
+ scene.add(g);templeTrees.push(g);}
+// vines hanging on walls
+const vineMat=std({color:0x3f6c34,roughness:1,transparent:true,opacity:0,side:THREE.DoubleSide});
+{const vineI=new THREE.InstancedMesh(new THREE.PlaneGeometry(3.2,15,1,4),vineMat,150);
+ const d=new THREE.Object3D();
+ for(let i=0;i<150;i++){const t=TERR[(rng()*6)|0],side=(rng()*4)|0,along=(rng()-.5)*(t.size-16);
+  const off=t.size/2+.7;
+  d.position.set(side===0?along:side===1?off:side===2?along:-off,t.yTop-4.4,
+    side===0?off:side===1?along:side===2?-off:along);
+  d.rotation.y=side*Math.PI/2;d.scale.setScalar(.7+rng()*.9);d.updateMatrix();
+  vineI.setMatrixAt(i,d.matrix);}
+ scene.add(vineI);}
+// ---------- atmosphere: mist, birds, ash, rays, smoke ----------
+function points(n,size,color,opacity,additive=false){const g=new THREE.BufferGeometry();
+g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+const m=new THREE.PointsMaterial({size,map:softTex,transparent:true,opacity,color,depthWrite:false,
+blending:additive?THREE.AdditiveBlending:THREE.NormalBlending});
+const p=new THREE.Points(g,m);p.frustumCulled=false;scene.add(p);return p;}
+const mistSprites=[];
+for(let i=0;i<42;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+ color:0xf4f2e6,transparent:true,opacity:.1+rng()*.16,depthWrite:false}));
+ const a=rng()*6.28,r=90+rng()*560;
+ sp.position.set(Math.cos(a)*r,14+rng()*66,Math.sin(a)*r*.85);
+ sp.scale.set(150+rng()*190,42+rng()*40,1);
+ sp.userData={ph:rng()*9,r,a,baseOp:sp.material.opacity};
+ scene.add(sp);mistSprites.push(sp);}
+const birds=[];
+for(let i=0;i<26;i++){const b=new THREE.Group();
+ const m=new THREE.MeshBasicMaterial({color:0x22303a,side:THREE.DoubleSide});
+ for(const s2 of[-1,1]){const wgeo=new THREE.PlaneGeometry(5,1.6);wgeo.translate(s2*2.5,0,0);
+  const w=new THREE.Mesh(wgeo,m);b.add(w);}
+ b.userData={ph:rng()*9,r:150+rng()*300,h:110+rng()*110,sp:.045+rng()*.05};
+ scene.add(b);birds.push(b);}
+const ash=points(900,3.4,0xd8d2c4,.0);
+const ashSeed=Array.from({length:900},()=>({x:(rng()-.5)*560,z:(rng()-.5)*560,ph:rng(),sp:.5+rng()}));
+const dust=points(420,5,0xffe8bc,.34,true);
+const rays=new THREE.Group();scene.add(rays);
+for(let i=0;i<6;i++){const ray=new THREE.Mesh(new THREE.PlaneGeometry(34+rng()*40,520),
+ new THREE.MeshBasicMaterial({color:0xffdf9e,transparent:true,opacity:.07+rng()*.05,
+  depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));
+ ray.position.set(-240+i*86,190,-190-i*26);ray.rotation.z=.52;rays.add(ray);}
+const smokeSprites=[];
+for(let i=0;i<16;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+ color:0xe8e6de,transparent:true,opacity:.32,depthWrite:false}));
+ sp.userData.ph=i/16;scene.add(sp);smokeSprites.push(sp);}
+// ---------- brief map set (x=9000, one short shot) ----------
+const mapG=new THREE.Group();mapG.position.x=9000;scene.add(mapG);
+const mapTex=tex(1024,1024,(x,w,h)=>{
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a7ba6');g.addColorStop(1,'#124e72');
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(255,255,255,.13)';x.lineWidth=1;
+ for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke();
+  x.beginPath();x.moveTo(0,i*h/8);x.lineTo(w,i*h/8);x.stroke();}
+ // Java island silhouette
+ const java=[[.06,.52],[.14,.44],[.26,.42],[.38,.4],[.52,.38],[.66,.4],[.8,.42],[.92,.46],[.96,.52],
+  [.9,.58],[.78,.56],[.64,.58],[.5,.6],[.36,.6],[.22,.6],[.1,.58]];
+ x.fillStyle='#5d8a52';x.strokeStyle='rgba(240,230,200,.92)';x.lineWidth=4;
+ x.beginPath();java.forEach((p,i)=>i?x.lineTo(p[0]*w,p[1]*h):x.moveTo(p[0]*w,p[1]*h));
+ x.closePath();x.fill();x.stroke();
+ x.fillStyle='rgba(70,110,60,.8)';
+ for(const[mx,my]of[[.3,.5],[.44,.47],[.58,.5],[.72,.48]]){
+  x.beginPath();x.moveTo(mx*w,my*h-34);x.lineTo(mx*w+30,my*h+16);x.lineTo(mx*w-30,my*h+16);
+  x.closePath();x.fill();}
+ x.fillStyle='#fff';x.font='800 44px system-ui,sans-serif';x.textAlign='center';
+ x.fillText('PULAU JAWA',.5*w,.3*h);
+ x.font='700 30px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.85)';
+ x.fillText('JAWA TENGAH',.47*w,.72*h);
+ x.fillText('MAGELANG',.47*w,.78*h);});
+mapTex.wrapS=mapTex.wrapT=THREE.ClampToEdgeWrapping;
+{const board=new THREE.Mesh(new THREE.PlaneGeometry(560,560),std({map:mapTex,roughness:.85}));
+ board.rotation.x=-Math.PI/2.6;board.position.y=60;mapG.add(board);}
+const mapPin=new THREE.Mesh(new THREE.SphereGeometry(8,16,12),new THREE.MeshBasicMaterial({color:0xffd21f}));
+mapPin.position.set(-17,88,30);mapG.add(mapPin);
+const mapRings=[];
+for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.RingGeometry(8,9.6,64),
+ new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));
+ r.rotation.x=-Math.PI/2.6;r.position.copy(mapPin.position);mapG.add(r);mapRings.push(r);}
+// ---------- overlay ----------
+const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
+const x2=oc.getContext('2d');
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+ x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
+ x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
+ x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
+function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
+ x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(8,16,12,.80)';
+ x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
+ x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
+ lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+const KEY=new Set(['borobudur','sailendra','mahayana','sembilan','tujuh','stupa','relief','peziarah','mandala','ditinggalkan','vulkanik','hilang','melupakannya','raffles','cornelius','tercengang','tersembunyi','pemugaran','unesco','warisan','pertanyaan','sejarah']);
+function subtitle(v){
+ let ph=null;for(const p of PHRASES){if(v>=p.s-.05&&v<=p.e+.35)ph=p;}
+ if(!ph)return;
+ let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
+ const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
+ const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
+ x2.font='800 46px system-ui,sans-serif';
+ const widths=words.map(w=>x2.measureText(w).width),gap=16;
+ const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+ x2.save();x2.fillStyle='rgba(8,16,12,.68)';x2.beginPath();
+ x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
+ let cx=540-total/2;
+ words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
+  const key=KEY.has(w.toLowerCase());
+  txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+  cx+=widths[i]+gap;});}
+const CUTS=[EV.s3,EV.s4,EV.s5,EV.s6,EV.s7,EV.s8,EV.s9,EV.s10,EV.s11,EV.s13,EV.s15,EV.s16,EV.s18,EV.s19,EV.s20,EV.s21,EV.s22];
+function overlay(v,t){
+ x2.clearRect(0,0,1080,1920);
+ if(v<EV.s3){const a=smooth(-1,-.2,v)*(1-smooth(EV.s2+1.2,EV.s3,v));
+  const g=x2.createLinearGradient(0,0,0,860);g.addColorStop(0,`rgba(6,14,10,${.55*a})`);g.addColorStop(1,'rgba(6,14,10,0)');
+  x2.fillStyle=g;x2.fillRect(0,0,1080,860);
+  txt('TERSEMBUNYI',540,300,96,'#f6efe2','center',900,a);
+  txt('BERABAD-ABAD?',540,424,96,'#ffd21f','center',900,a);
+  txt('BOROBUDUR · JAWA TENGAH',540,548,42,'#d8ecdc','center',700,a);}
+ card([['±780–840 M',88,'#ffd21f'],['Dinasti Sailendra · Buddha Mahayana',40,'#d8ecdc']],430,win(v,EV.s4+.6,EV.s5));
+ card([['9 TINGKAT',92,'#ffd21f'],['6 teras persegi · 3 melingkar',42,'#d8ecdc']],430,win(v,EV.s6+.4,EV.s7));
+ card([['72 STUPA',92,'#ffd21f'],['berlubang · arca Buddha di dalam',42,'#d8ecdc']],430,win(v,EV.s7+.8,EV.s8));
+ card([['±2.672 PANEL',88,'#ffd21f'],['relief di dinding Borobudur',42,'#d8ecdc']],430,win(v,EV.s8+1.2,EV.s9));
+ card([['1814',104,'#ffd21f'],['kabarnya sampai kepada Raffles',42,'#d8ecdc']],430,win(v,EV.s15+.4,EV.s16));
+ card([['±200 PEKERJA',84,'#ffd21f'],['dipimpin Hermann Cornelius',42,'#d8ecdc']],430,win(v,EV.s16+1,EV.s17));
+ card([['1907–1911',92,'#ffd21f'],['pemugaran Theodoor van Erp',42,'#d8ecdc']],430,win(v,EV.s19+1,EV.s20));
+ card([['1973–1983',92,'#ffd21f'],['Indonesia · UNESCO memugar besar-besaran',38,'#d8ecdc']],430,win(v,EV.s20+1.4,EV.s21));
+ card([['1991',104,'#ffd21f'],['Warisan Dunia UNESCO',44,'#d8ecdc']],430,win(v,EV.s21+.8,EV.s22));
+ if(v>=EV.s3&&v<EV.s24)txt('ILUSTRASI · PENYEDERHANAAN',540,118,30,'rgba(246,239,226,.82)','center',600,.9);
+ subtitle(v);
+ if(v>=EV.s24){const a=smooth(EV.s24,EV.s24+1.1,v);
+  x2.save();x2.fillStyle=`rgba(5,10,8,${.54*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
+  txt('BOROBUDUR',540,640,104,'#f6efe2','center',900,a);
+  txt('TERSEMBUNYI BERABAD-ABAD?',540,756,48,'#ffd21f','center',800,a);
+  txt('Visualisasi ilustratif,',540,916,50,'#ffd21f','center',600,a);
+  txt('bukan rekonstruksi berskala.',540,992,50,'#ffd21f','center',600,a);
+  txt('Ikuti Rekam Jejak IDN',540,1136,42,'#f6efe2','center',800,a);
+  txt('untuk kisah Indonesia berikutnya',540,1200,36,'#d8ecdc','center',600,a);
+  txt('Sumber: UNESCO World Heritage Centre',540,1330,32,'#d8cbb2','center',500,a);}
+ const marks=[['DIBANGUN',150,EV.s4],['TERTUTUP',420,EV.s11],['DITEMUKAN',690,EV.s15],['DIPUGAR',930,EV.s19]];
+ x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
+ x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
+ marks.forEach(([d,mx,vt])=>{x2.fillStyle=v>=vt?'#ffd21f':'rgba(246,239,226,.55)';
+  x2.beginPath();x2.arc(mx,1821,9,0,7);x2.fill();
+  txt(d,mx,1774,29,v>=vt?'#ffd21f':'#c8d8cc','center',800,.95);});
+ let fade=0;for(const c of CUTS){const d=Math.abs(v-c);if(d<.26)fade=Math.max(fade,1-d/.26);}
+ if(fade>0){x2.fillStyle=`rgba(3,8,6,${fade*.92})`;x2.fillRect(0,0,1080,1920);}
+}
+// ---------- camera shots [v0,v1,pos0,pos1,look0,look1] ----------
+const SHOTS=[
+ [-1,EV.s2,[210,330,300],[96,150,238],[0,34,0],[0,44,0]],                    // hook aerial mandala descend
+ [EV.s2,EV.s3,[96,150,238],[-150,86,268],[0,44,0],[0,52,0]],                  // question orbit reveal
+ [EV.s3,EV.s4,[9000-60,520,560],[9000+40,460,500],[9000,50,-10],[9000-6,56,-14]], // map brief
+ [EV.s4,EV.s5,[330,66,330],[262,52,392],[40,34,0],[20,38,0]],                 // construction wide
+ [EV.s5,EV.s6,[336,40,306],[272,31,226],[172,15,72],[146,19,54]],             // builders carrying close
+ [EV.s6,EV.s7,[-330,120,300],[-238,96,356],[0,42,0],[0,46,0]],                // terraces orbit
+ [EV.s7,EV.s8,[78,78,88],[54,73,62],[26,64,26],[24,63,24]],                   // perforated stupas close
+ [EV.s8,EV.s9,[-76,27,154],[44,25,148],[2,12,104],[84,12,104]],                // relief corridor tracking
+ [EV.s9,EV.s10,[128,42,168],[176,36,104],[36,28,52],[0,32,0]],                 // pilgrims circumambulate
+ [EV.s10,EV.s11,[30,470,190],[-120,430,260],[0,40,0],[0,40,0]],                // mandala top-down
+ [EV.s11,EV.s12,[-262,72,300],[-196,58,356],[0,44,0],[0,42,0]],                // abandonment
+ [EV.s12,EV.s13,[250,150,330],[170,104,392],[0,44,0],[0,46,0]],                // ash + overgrowth
+ [EV.s13,EV.s14,[-330,32,486],[-272,27,440],[-30,46,40],[-10,48,30]],          // villagers, covered hill
+ [EV.s14,EV.s15,[-330,52,430],[-262,44,470],[0,50,0],[0,52,0]],                // never forgotten wide
+ [EV.s15,EV.s16,[-306,38,446],[-238,32,404],[-44,44,70],[-20,46,50]],          // Raffles news / surveyor
+ [EV.s16,EV.s17,[-268,66,318],[-206,54,366],[0,40,0],[0,42,0]],                // clearing workers
+ [EV.s17,EV.s18,[300,120,300],[224,96,356],[0,46,0],[0,48,0]],                 // terraces emerge
+ [EV.s18,EV.s19,[-196,170,330],[-96,150,392],[0,50,0],[0,52,0]],               // wonder aerial sunrise
+ [EV.s19,EV.s20,[-330,64,220],[-262,54,290],[-60,44,0],[-40,46,0]],            // van Erp scaffolding
+ [EV.s20,EV.s21,[348,102,478],[276,88,508],[36,48,52],[16,50,36]],             // UNESCO restoration + crane
+ [EV.s21,EV.s22,[196,96,330],[128,84,392],[0,52,0],[0,54,0]],                  // UNESCO sunrise pilgrims
+ [EV.s22,EV.s23,[-262,110,356],[-170,96,430],[0,50,0],[0,52,0]],               // reflective closing
+ [EV.s23,EV.s24+9,[170,140,392],[64,126,446],[0,54,0],[0,56,0]],               // CTA + endcard drift
+];
+function shotAt(v){let s=SHOTS[SHOTS.length-1];
+ for(const sh of SHOTS)if(v>=sh[0]&&v<sh[1]){s=sh;break;}
+ const f=ease(clamp((v-s[0])/(s[1]-s[0]),0,1));
+ return{pos:s[2].map((p,i)=>lerp(p,s[3][i],f)),look:s[4].map((p,i)=>lerp(p,s[5][i],f))};}
+// lighting keys [v, top,mid,bot,fog,sunI,sunCol,hemiI,exposure]
+const LIGHT=[
+ [-1,0x3d7fb8,0xaed2e4,0xf8d9a0,0xe2e4cc,2.9,0xffd9a0,1.3,1.32],
+ [EV.s4,0x4a90c4,0xbcd9e8,0xf2ddb4,0xdce6d4,3.1,0xffe0b0,1.38,1.3],
+ [EV.s10,0x3d8ac2,0xb8dcee,0xf6e2ae,0xdce8da,3.25,0xffe6b4,1.42,1.32],
+ [EV.s11,0x5a7d7a,0xa8bcb0,0xd8d2b4,0xc2cbb8,1.85,0xe8dcc0,1.08,1.2],
+ [EV.s13,0x4a6a66,0x94aca0,0xcac09e,0xb4c0ac,1.6,0xe0d2ae,1.0,1.16],
+ [EV.s16,0x4a8ab8,0xb4d4e2,0xf6dcA8,0xdce2cc,2.8,0xffdfae,1.3,1.3],
+ [EV.s18,0x3d84b8,0xb4d8e8,0xf8e2ae,0xe0e6d2,3.2,0xffe6b4,1.42,1.34],
+ [EV.s21,0x4a90c4,0xc2dcea,0xf8dfae,0xe2e8d4,3.15,0xffe2b0,1.4,1.33],
+ [EV.s22,0x5a7fb0,0xc4c8dc,0xf4c898,0xdcd8c2,2.6,0xffc890,1.24,1.28],
+];
+function lightAt(v){let a=LIGHT[0],b=LIGHT[LIGHT.length-1];
+ for(let i=0;i<LIGHT.length-1;i++)if(v>=LIGHT[i][0]&&v<=LIGHT[i+1][0]){a=LIGHT[i];b=LIGHT[i+1];break;}
+ const f=smooth(a[0],b[0],v);
+ const mixC=i=>C(a[i]).lerp(C(b[i]),f);
+ skyU.top.value.copy(mixC(1));skyU.mid.value.copy(mixC(2));skyU.bot.value.copy(mixC(3));
+ scene.fog.color.copy(mixC(4));sun.intensity=lerp(a[5],b[5],f);sun.color.copy(mixC(6));
+ hemi.intensity=lerp(a[7],b[7],f);renderer.toneMappingExposure=lerp(a[8],b[8],f);}
+function coverAt(v){
+ if(v<EV.s2)return lerp(.88,.3,smooth(-1,EV.s2,v));       // hook reveal through vegetation
+ if(v<EV.s3)return lerp(.3,.12,smooth(EV.s2,EV.s3,v));
+ if(v<EV.s11)return .04;                                   // living temple, light moss
+ if(v<EV.s12)return lerp(.04,.5,smooth(EV.s11,EV.s12,v));  // abandonment
+ if(v<EV.s16)return lerp(.5,1,smooth(EV.s12,EV.s13,v));    // buried by ash + forest
+ if(v<EV.s17)return lerp(1,.34,smooth(EV.s16,EV.s17,v));   // Cornelius clearing
+ if(v<EV.s18)return lerp(.34,.07,smooth(EV.s17,EV.s18,v)); // terraces emerge
+ return .03;}
+// people placement helpers
+function place(g,x,y,z,ry){g.position.set(x,y,z);g.rotation.y=ry;}
+function perimeterPos(half,f){ // f 0..1 clockwise around square, returns [x,z,heading]
+ const p=((f%1)+1)%1*4,side=Math.floor(p),u=p-side,L=half*2;
+ if(side===0)return[-half+u*L,half,Math.PI/2];
+ if(side===1)return[half,half-u*L,Math.PI];
+ if(side===2)return[half-u*L,-half,-Math.PI/2];
+ return[-half,-half+u*L,0];}
+let _fc=0;
+function renderAt(t){const v=t-O;
+ const cam=shotAt(v);lightAt(v);
+ camera.position.set(cam.pos[0]+Math.sin(v*.4)*1.7,cam.pos[1]+Math.sin(v*.31)*1.2,cam.pos[2]);
+ camera.lookAt(cam.look[0],cam.look[1],cam.look[2]);
+ skyDome.position.set(camera.position.x,0,camera.position.z);
+ sun.position.set(cam.look[0]-460,560,cam.look[2]-300);
+ sun.target.position.set(cam.look[0],0,cam.look[2]);
+ const cover=coverAt(v);setCover(cover);
+ vineMat.opacity=cover*.92;
+ templeTrees.forEach((g,i)=>{const s=clamp(cover*1.5-.18,0,1)*(.85+i*.07);
+  g.visible=s>.03;g.scale.setScalar(Math.max(s,.001));});
+ // era visibility
+ const building=v>=EV.s4&&v<EV.s7, ancient=v>=EV.s8&&v<EV.s11;
+ const villageEra=v>=EV.s13&&v<EV.s16, clearing=v>=EV.s16&&v<EV.s19;
+ const restoring=v>=EV.s19&&v<EV.s21, modern=v>=EV.s21;
+ scaffoldBuild.visible=scaffoldBuild2.visible=building;
+ scaffoldVanErp.visible=v>=EV.s19&&v<EV.s20;
+ scaffoldUnesco.visible=scaffoldUnesco2.visible=v>=EV.s20&&v<EV.s21;
+ crane.visible=v>=EV.s20&&v<EV.s21;
+ scene.userData.pileI.visible=building||clearing||restoring;
+ scene.userData.ramp.visible=building;
+ mapG.visible=v>=EV.s3&&v<EV.s4;
+ if(mapG.visible){mapPin.scale.setScalar(1+.3*Math.sin(v*6));
+  mapRings.forEach((r,i)=>{const f=((v-EV.s3)*.32+i/4)%1,s=1+f*8;
+   r.scale.set(s,s,1);r.material.opacity=.85*(1-f);});}
+ // builders: carry pairs walk east ramp path, pushers, basket carriers, chiselers
+ builders.forEach((g,i)=>{g.visible=building;if(!building)return;
+  if(i<4){const pair=i>>1,front=i%2===0;
+   const f=((v*.016+pair*.47)%1),x=lerp(252,140,f),z=23+pair*14,y=lerp(1.5,27,smooth(.08,1,f));
+   place(g,x,y+Math.abs(Math.sin(v*6.4+g.userData.ph))*.55,z,-Math.PI/2);
+   g.position.x+=front?8.6:-8.6;walkPose(g,v,.92,.85);
+   g.userData.arms[0].rotation.x=-2.5;g.userData.arms[1].rotation.x=-2.5;}
+  else if(i<8){const f=.5+.5*Math.sin(v*.11+(i-4)*.4);
+   const x=lerp(206,160,f),z=152+(i-6)*7;
+   place(g,x,Math.abs(Math.sin(v*5.6+g.userData.ph))*.5,z,-Math.PI/2);
+   walkPose(g,v,.8,.9);g.rotation.x=.34;
+   g.userData.arms[0].rotation.x=-1.5;g.userData.arms[1].rotation.x=-1.5;}
+  else if(i<11){const f=((v*.02+(i-8)*.33)%1);
+   place(g,lerp(-60,90,f),Math.abs(Math.sin(v*6.2+g.userData.ph))*.55,196-(i-8)*16,Math.PI/2);
+   walkPose(g,v,1,.8);}
+  else{const spots=[[150,168],[-150,150],[176,-60]],s2=spots[i-11];
+   place(g,s2[0],0,s2[1],i*2.1);g.rotation.x=.42+Math.sin(v*3.4+g.userData.ph)*.14;
+   g.userData.arms[0].rotation.x=-1.7+Math.sin(v*3.4+g.userData.ph)*.75;
+   g.userData.arms[1].rotation.x=-1.2+Math.cos(v*3.4+g.userData.ph)*.5;
+   g.userData.legs[0].rotation.x=.3;g.userData.legs[1].rotation.x=-.24;}});
+ carryPoles.forEach((g,pair)=>{g.visible=building;if(!building)return;
+  const f=((v*.016+pair*.47)%1),x=lerp(252,140,f),z=23+pair*14,y=lerp(1.5,27,smooth(.08,1,f));
+  g.position.set(x,y+Math.abs(Math.sin(v*6.4+pair))*.4,z);
+  g.rotation.y=Math.PI/2;g.rotation.z=Math.sin(v*3.2+pair*2)*.05;});
+ rollerBlock.visible=building;
+ if(building){const f=.5+.5*Math.sin(v*.11);
+  rollerBlock.position.set(lerp(196,150,f),0,152);
+  rollerBlock.children.forEach((c,i)=>{if(i>0)c.rotation.x=v*.5;});}
+ chiselStones.forEach((st,i)=>{st.visible=building;
+  const spots=[[150,174],[-150,156],[182,-60]];
+  st.position.set(spots[i][0],1.8,spots[i][1]);st.rotation.y=i*2.1;});
+ // ancient pilgrims circumambulate terrace 2 + stairs
+ pilgrims.forEach((g,i)=>{g.visible=ancient;if(!ancient)return;
+  if(i<8){const gallery=v<EV.s9;
+   const f=v*.0075+i/8,[x,z,hd]=perimeterPos(gallery?113:88,f);
+   place(g,x,(gallery?7.2:21.6)+Math.abs(Math.sin(v*5.8+g.userData.ph))*.45,z,hd);
+   walkPose(g,v,.72,.62);
+   if(i<5){g.userData.arms[0].rotation.x=-.9;g.userData.arms[1].rotation.x=-.9;
+    g.userData.arms[0].rotation.z=.55;g.userData.arms[1].rotation.z=-.55;}}
+  else{const f=((v*.014+(i-8)*.24)%1);
+   place(g,(i-9)*7,lerp(0,36,f),lerp(196,96,f),Math.PI);
+   walkPose(g,v,.85,.8);}});
+ // villagers + surveyor
+ villagers.forEach((g,i)=>{g.visible=villageEra;if(!villageEra)return;
+  const spots=[[-238,330],[-214,352],[-262,306],[238,344],[264,318],[-196,300],[206,306],[-286,352],[292,356]];
+  const s2=spots[i];place(g,s2[0],0,s2[1],Math.atan2(-s2[0],-s2[1])+Math.sin(i)*.3);
+  idlePose(g,v);
+  if(i%3===0){g.userData.arms[1].rotation.x=-2.2+Math.sin(v*1.8+i)*.18;} // pointing at temple
+  if(i===4){g.position.x+=Math.sin(v*.5)*6;walkPose(g,v,.6,.5);}});
+ surveyor.visible=v>=EV.s15&&v<EV.s17;tripod.visible=surveyor.visible;
+ if(surveyor.visible){place(surveyor,-168,0,262,.7);idlePose(surveyor,v);
+  surveyor.userData.arms[1].rotation.x=-2.3;surveyor.userData.arms[0].rotation.x=-.6;
+  tripod.position.set(-160,0,252);tripod.rotation.y=.7;}
+ // clearing workers on terraces + ground, chopping / carrying bundles
+ clearers.forEach((g,i)=>{g.visible=clearing;if(!clearing)return;
+  if(i<7){const t=TERR[i%5],side=i%4,along=-t.size/3+(i*37)%(t.size*.66),off=t.size/2-9;
+   const x=side===0?along:side===1?off:side===2?along:-off;
+   const z=side===0?off:side===1?along:side===2?-off:along;
+   place(g,x,t.yTop,z,side*Math.PI/2+Math.PI);
+   g.rotation.x=.3+Math.sin(v*3.8+g.userData.ph)*.16;
+   g.userData.arms[1].rotation.x=-2.4+Math.sin(v*3.8+g.userData.ph)*1.15; // machete chop
+   g.userData.arms[0].rotation.x=-.8+Math.cos(v*3.8+g.userData.ph)*.4;}
+  else{const f=((v*.018+(i-7)*.2)%1);
+   place(g,lerp(-150,150,f),Math.abs(Math.sin(v*6+g.userData.ph))*.5,208-(i-7)*13,Math.PI/2);
+   walkPose(g,v,.95,.8);
+   if(i%4===2){g.userData.arms[0].rotation.x=-2.6;g.userData.arms[1].rotation.x=-2.6;}}});
+ // restoration workers: scaffold platforms + ground carrying
+ restorers.forEach((g,i)=>{g.visible=restoring;if(!restoring)return;
+  const unesco=v>=EV.s20;
+  if(i<5){const sx=unesco?(-40+i*26):-152,sz=unesco?156:([-62,-38,-14,10,30][i]);
+   const sy=[20.5,41,20.5,61.5,41][i];
+   place(g,sx,sy,sz,unesco?Math.PI:-Math.PI/2);
+   idlePose(g,v);g.rotation.x=.24;
+   g.userData.arms[0].rotation.x=-1.6+Math.sin(v*2.6+g.userData.ph)*.55;
+   g.userData.arms[1].rotation.x=-1.6+Math.cos(v*2.6+g.userData.ph)*.55;}
+  else if(i<8){const f=((v*.015+(i-5)*.33)%1);
+   place(g,lerp(210,120,f),Math.abs(Math.sin(v*6.1+g.userData.ph))*.5,196-(i-5)*18,-Math.PI/2);
+   walkPose(g,v,.9,.75);
+   g.userData.arms[0].rotation.x=-1.35;g.userData.arms[1].rotation.x=-1.35;}
+  else{const spots=[[-196,120],[196,60],[-120,220]],s2=spots[i-8];
+   place(g,s2[0],0,s2[1],Math.atan2(-s2[0],-s2[1]));idlePose(g,v);
+   g.userData.arms[1].rotation.x=-2.1+Math.sin(v*1.6+i)*.15;}});
+ numberedStone.visible=v>=EV.s20&&v<EV.s21;
+ if(numberedStone.visible){const f=((v*.015)%1);
+  numberedStone.position.set(lerp(210,120,f),5.6,196);
+  numberedStone.rotation.y=Math.PI/2;}
+ if(crane.visible){craneJib.rotation.y=Math.sin(v*.16)*.5-.35;
+  craneJib.userData.load.position.y=-55+Math.sin(v*.5)*4;}
+ // modern pilgrims + visitors
+ moderns.forEach((g,i)=>{g.visible=modern;if(!modern)return;
+  if(i<7){const f=v*.006+i/7,[x,z,hd]=perimeterPos(40,f);
+   place(g,x,55.6+Math.abs(Math.sin(v*5.6+g.userData.ph))*.4,z,hd);
+   walkPose(g,v,.66,.55);
+   if(i<4){g.userData.arms[0].rotation.x=-.95;g.userData.arms[1].rotation.x=-.95;
+    g.userData.arms[0].rotation.z=.55;g.userData.arms[1].rotation.z=-.55;}}
+  else if(i<10){const f=((v*.012+(i-7)*.3)%1);
+   place(g,(i-8)*8,lerp(0,43,f),lerp(210,80,f),Math.PI);walkPose(g,v,.85,.78);}
+  else{const a=i*1.7;place(g,Math.cos(a)*30,61.8,Math.sin(a)*30,-a-Math.PI/2);
+   idlePose(g,v,.7);
+   g.userData.arms[0].rotation.x=-.95;g.userData.arms[1].rotation.x=-.95;
+   g.userData.arms[0].rotation.z=.55;g.userData.arms[1].rotation.z=-.55;}});
+ // atmosphere animation
+ palms.forEach(p=>{p.userData.crown.rotation.z=Math.sin(v*1.4+p.userData.ph)*.04;
+  p.userData.crown.rotation.x=Math.cos(v*1.15+p.userData.ph)*.028;});
+ mistSprites.forEach(sp=>{const u=sp.userData,a=u.a+v*.006;
+  sp.position.x=Math.cos(a)*u.r;sp.position.z=Math.sin(a)*u.r*.85;
+  const mistAmt=v<EV.s3?1.25:(v>=EV.s11&&v<EV.s16?1.1:.62);
+  sp.material.opacity=u.baseOp*mistAmt*(0.82+.3*Math.sin(v*.4+u.ph));});
+ birds.forEach(b=>{const u=b.userData,a=v*u.sp+u.ph;
+  b.position.set(Math.cos(a)*u.r,u.h+Math.sin(v*1.7+u.ph)*7,Math.sin(a)*u.r*.8-40);
+  b.rotation.y=-a;
+  b.children[0].rotation.z=Math.sin(v*10+u.ph)*.72;
+  b.children[1].rotation.z=-Math.sin(v*10+u.ph)*.72;});
+ const ashAmt=win(v,EV.s11,EV.s14,1.2);
+ ash.visible=ashAmt>.02;ash.material.opacity=.55*ashAmt;
+ if(ash.visible){const pp=ash.geometry.attributes.position;
+  for(let i=0;i<ashSeed.length;i++){const s2=ashSeed[i],cyc=(v*.05*s2.sp+s2.ph)%1;
+   pp.setXYZ(i,s2.x+Math.sin(v*.8+i)*14,150-cyc*150,s2.z+Math.cos(v*.6+i)*10);}
+  pp.needsUpdate=true;}
+ {const pp=dust.geometry.attributes.position;
+  for(let i=0;i<420;i++){const a=i*2.39996;
+   pp.setXYZ(i,Math.sin(a)*300+Math.sin(v*.5+i)*18,8+((i*41)%120),Math.cos(a)*280);}
+  pp.needsUpdate=true;dust.material.opacity=v<EV.s11||v>=EV.s16?.3:.12;}
+ rays.children.forEach((r,i)=>{r.material.opacity=(v<EV.s11||v>=EV.s16?.075:.03)+.03*Math.sin(v*.7+i*1.7);});
+ smokeSprites.forEach(sp=>{const f=(v*.028+sp.userData.ph)%1;
+  sp.position.set(-1400+f*200,400+f*210,-1850-f*60);
+  const s2=90+f*260;sp.scale.set(s2,s2*.62,1);
+  sp.material.opacity=.3*(1-f);});
+ overlay(v,t);
+ renderer.shadowMap.needsUpdate=(_fc++%3===0);
+ renderer.render(scene,camera);
+}
+window.renderAt=renderAt;window.ready=Promise.resolve();
+if(Q.get('t'))renderAt(+Q.get('t'));
+</script></body></html>
