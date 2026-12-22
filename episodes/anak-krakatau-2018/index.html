@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Anak Krakatau 2018 — Tsunami Tanpa Gempa · Rekam Jejak IDN</title>
+<style>html,body{margin:0;background:#0a1420;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const VO_OFFSET=1.0, DURATION=166.2, EV={"s1": 0.0, "s2": 5.381, "s3": 11.386, "s4": 15.078, "s5": 22.882, "s6": 29.64, "s7": 36.74, "s8": 42.758, "s9": 48.362, "s10": 54.845, "s11": 61.915, "s12": 67.77, "s13": 73.543, "s14": 79.252, "s15": 85.456, "s16": 91.81, "s17": 98.198, "s18": 106.926, "s19": 114.142, "s20": 121.867, "s21": 130.313, "s22": 136.856, "s23": 144.496, "s24": 151.477, "s25": 156.747};
+const RAW=`Bagaimana,0.0,0.585|tsunami,0.585,1.105|bisa,1.105,1.545|datang,1.545,2.245|tanpa,2.245,2.905|gempa,2.905,3.405|yang,3.405,3.565|terasa,3.565,3.925|lebih,3.925,4.165|dulu?,4.165,4.505/Malam,5.381,5.699|itu,5.699,6.059|laut,6.319,6.619|naik,6.619,6.979|begitu,6.979,7.419|saja,7.419,7.859|dan,7.859,8.379|tidak,8.379,8.799|ada,8.799,9.019|peringatan,9.019,9.479|sama,9.479,9.839|sekali.,9.839,10.299/Mari,11.386,11.62|kita,11.62,11.88|bahas,11.88,12.42|soal,12.42,13.02|Anak,13.02,13.46|Krakatau.,13.46,14.24/Ia,15.078,15.282|tumbuh,15.282,15.682|di,15.682,15.862|tengah,15.862,16.262|Selat,16.262,16.542|Sunda,16.542,17.022|dari,17.022,17.502|kaldera,17.502,18.182|Krakatau,18.182,18.662|yang,18.662,18.882|meletus,18.882,19.422|dahsyat,19.422,20.082|tahun,20.082,20.322|delapan,20.322,20.578|belas,20.578,20.834|delapan,20.834,21.09|puluh,21.09,21.346|tiga.,21.346,21.602/Sejak,22.882,23.331|Juni,23.331,23.771|dua,23.771,23.951|ribu,23.951,24.131|delapan,24.131,24.311|belas,24.311,24.491|gunung,25.211,25.531|ini,25.531,25.731|terus,25.731,26.151|erupsi,26.151,26.811|dan,26.811,27.151|statusnya,27.151,27.911|waspada.,27.911,28.811/Sabtu,29.64,30.054|malam,30.054,30.434|dua,30.434,30.601|puluh,30.601,30.767|dua,30.767,30.934|Desember,30.934,32.074|warga,32.074,32.634|di,32.634,32.854|pantai,32.854,33.314|Anyer,33.314,33.674|dan,33.674,33.874|Carita,33.874,34.374|berlibur,34.374,35.014|seperti,35.014,35.234|biasa.,35.234,35.894/Ada,36.74,36.953|yang,36.953,37.133|makan,37.133,37.353|malam,37.353,38.113|ada,38.373,38.633|yang,38.633,38.873|menonton,38.873,39.233|konser,39.233,39.893|di,39.893,40.153|tepi,40.153,40.493|pantai,40.493,40.873|Tanjung,40.873,41.173|Lesung.,41.173,41.653/Sekitar,42.758,43.118|pukul,43.118,43.518|sembilan,43.518,44.018|malam,44.018,44.538|lereng,44.818,45.158|barat,45.158,45.458|daya,45.458,45.758|gunung,45.758,46.018|itu,46.018,46.218|runtuh,46.218,46.918|ke,46.918,47.078|laut.,47.078,47.338/Sebagian,48.362,48.831|tubuh,48.831,49.151|gunung,49.151,49.611|seluas,49.611,50.171|lebih,50.171,50.391|dari,50.391,50.651|enam,50.651,51.131|puluh,51.131,51.611|hektare,51.611,52.091|longsor,52.091,52.751|dalam,52.751,52.991|hitungan,52.991,53.531|menit.,53.531,54.051/Tingginya,54.845,55.348|anjlok,55.348,55.828|dari,55.828,56.388|tiga,56.388,56.684|ratus,56.684,56.98|tiga,56.98,57.276|puluh,57.276,57.572|delapan,57.572,57.868|meter,57.868,58.308|menjadi,58.308,58.948|sekitar,58.948,59.588|seratus,59.588,59.938|sepuluh,59.938,60.288|meter.,60.288,60.948/Longsoran,61.915,62.435|raksasa,62.435,62.955|itu,62.955,63.195|mendorong,63.195,63.995|air,63.995,64.135|laut,64.135,64.495|dan,64.495,65.055|gelombang,65.055,65.635|tsunami,65.635,65.955|pun,65.955,66.335|lahir.,66.335,66.915/Karena,67.77,68.085|tidak,68.085,68.585|ada,68.585,68.825|gempa,68.825,69.165|tektonik,69.165,69.705|sistem,70.025,70.505|peringatan,70.505,71.085|tsunami,71.085,71.565|tidak,71.565,72.065|berbunyi.,72.065,72.765/Sistem,73.543,73.895|itu,73.895,74.175|memang,74.175,74.475|dirancang,74.475,75.135|untuk,75.135,75.335|gempa,75.335,75.975|bukan,76.175,76.455|untuk,76.455,76.915|longsoran,76.915,77.535|gunung,77.535,77.815|api.,77.815,78.275/Sekitar,79.252,79.7|dua,79.7,79.88|puluh,79.88,80.06|empat,80.06,80.24|menit,80.24,80.8|kemudian,80.8,81.44|gelombang,81.68,82.08|tiba,82.08,82.48|di,82.48,82.7|pantai,82.7,83.16|Banten,83.16,83.56|dan,83.56,83.98|Lampung.,83.98,84.64/Di,85.456,85.685|beberapa,85.685,86.105|tempat,86.105,86.665|air,86.865,87.085|naik,87.085,87.465|beberapa,87.465,87.885|meter,87.885,88.245|dan,88.245,88.745|masuk,88.745,89.245|ratusan,89.245,89.865|meter,89.865,90.185|ke,90.185,90.385|daratan.,90.385,90.905/Rumah,91.81,92.328|hotel,92.528,92.828|dan,93.048,93.128|perahu,93.128,93.448|tersapu,93.448,94.228|sementara,94.228,94.988|warga,94.988,95.388|berlarian,95.388,96.068|menyelamatkan,96.068,96.708|diri.,96.708,97.168/Menurut,98.198,98.608|BNPB,98.608,99.348|empat,99.708,99.976|ratus,99.976,100.244|tiga,100.244,100.512|puluh,100.512,100.78|tujuh,100.78,101.048|orang,101.048,101.688|meninggal,101.688,102.368|dan,102.368,102.948|lebih,102.948,103.288|dari,103.288,103.548|empat,103.548,103.828|belas,103.828,104.108|ribu,104.108,104.788|orang,104.788,104.988|terluka.,104.988,105.988/Di,106.926,107.103|balik,107.103,107.403|angka,107.403,107.723|itu,107.723,108.083|ada,108.083,108.783|keluarga,108.783,109.723|yang,109.723,109.983|kehilangan,109.983,110.643|orang,110.643,110.883|tercinta,110.883,111.703|dalam,111.703,112.303|semalam.,112.303,113.003/Ini,114.142,114.425|tsunami,114.425,115.005|gunung,115.005,115.465|api,115.465,115.825|paling,115.825,116.265|mematikan,116.265,116.885|di,116.885,117.085|Indonesia,117.085,117.585|sejak,117.585,118.505|Krakatau,118.505,119.185|delapan,119.185,119.445|belas,119.445,119.705|delapan,119.705,119.965|puluh,119.965,120.225|tiga.,120.225,120.485/Setelahnya,121.867,122.493|BMKG,122.713,123.433|mengembangkan,123.433,124.133|sistem,124.133,124.553|peringatan,124.553,125.173|tsunami,125.173,125.673|nontektonik,125.673,126.673|dengan,126.673,127.233|Selat,127.233,127.693|Sunda,127.693,128.173|sebagai,128.173,128.393|percontohan.,128.393,129.453/Anak,130.313,130.616|Krakatau,130.616,131.176|masih,131.176,131.456|aktif,131.456,132.156|dan,132.156,132.536|terus,132.536,132.996|dipantau,132.996,133.696|PVMBG,133.696,134.596|sampai,134.596,135.056|hari,135.056,135.496|ini.,135.496,135.796/Jadi,136.856,137.276|tsunami,137.596,137.976|malam,137.976,138.296|itu,138.296,138.516|bukan,138.516,138.916|tanpa,138.916,139.376|sebab,139.376,139.816|melainkan,140.016,140.756|lahir,140.756,141.216|dari,141.216,141.456|gunung,141.456,142.036|yang,142.036,142.196|runtuh,142.196,142.796|diam-diam.,142.796,143.476/Pelajaran,144.496,144.952|pahitnya,144.952,145.572|laut,145.572,146.232|bisa,146.232,146.552|berubah,146.552,147.072|dalam,147.072,147.332|hitungan,147.332,148.012|menit,148.012,148.492|bahkan,148.652,149.252|tanpa,149.252,149.832|gempa.,149.832,150.312/Ikuti,151.477,151.903|Rekam,151.903,152.563|Jejak,152.563,152.943|IDN,152.943,153.583|untuk,153.583,154.043|kisah,154.043,154.603|Indonesia,154.603,154.983|berikutnya.,154.983,155.723/Visualisasi,156.747,157.466|ilustratif,157.466,158.386|bukan,158.386,158.866|rekonstruksi,158.866,159.846|berskala.,159.846,160.406`;
+const PHRASES=RAW.split('/').map(p=>{const words=p.split('|').map(x=>{const a=x.split(',');return{w:a[0],s:+a[1],e:+a[2]};});return{words,s:words[0].s,e:words[words.length-1].e};});
+const O=VO_OFFSET,Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1);
+const W=1080,H=1920,RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.25;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x14202e,0.00040);
+const camera=new THREE.PerspectiveCamera(46,W/H,0.3,12000);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,f)=>a+(b-a)*f;
+const smooth=(a,b,x)=>{const f=clamp((x-a)/(b-a),0,1);return f*f*(3-2*f);};
+const win=(v,a,b,f=.6)=>smooth(a,a+f,v)*(1-smooth(b-f,b,v));
+const ease=f=>f*f*(3-2*f);
+let seed=22122018;const rng=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const C=h=>new THREE.Color(h);
+const sun=new THREE.DirectionalLight(0xbcd2e8,1.5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-460,right:460,top:460,bottom:-460,near:1,far:2600});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0x8fa8c4,0x2c3038,0.95);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xffe0b8,.35);fill.position.set(420,320,620);scene.add(fill);
+const lavaLight=new THREE.PointLight(0xff6a26,0,900,1.6);lavaLight.position.set(0,175,0);scene.add(lavaLight);
+const skyU={top:{value:C(0x0c1a2e)},mid:{value:C(0x24384e)},bot:{value:C(0x3d4a56)},sunDir:{value:new THREE.Vector3(.55,.34,-.6).normalize()},sunCol:{value:C(0xdfeaf6)}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(4200,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 top,mid,bot,sunCol;uniform vec3 sunDir;varying vec3 vP;
+void main(){vec3 d=normalize(vP);float h=d.y;
+vec3 c=h>0.04?mix(mid,top,pow(smoothstep(.04,.62,h),.72)):mix(bot,mid,smoothstep(-.18,.04,h));
+float s=max(dot(d,sunDir),0.);
+c+=sunCol*(pow(s,900.)*1.6+pow(s,240.)*.55+pow(s,16.)*.10);
+gl_FragColor=vec4(c,1.);}`}));scene.add(skyDome);
+// ---------- procedural textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function speckle(x,w,h,n,cols,s0,s1){for(let i=0;i<n;i++){x.globalAlpha=.12+rng()*.5;x.fillStyle=cols[(rng()*cols.length)|0];
+const s=s0+rng()*(s1-s0);x.beginPath();x.ellipse(rng()*w,rng()*h,s,s*.62,rng()*3,0,7);x.fill();}x.globalAlpha=1;}
+const volcTex=tex(512,512,(x,w,h)=>{x.fillStyle='#3e3833';x.fillRect(0,0,w,h);
+// ash gullies running downhill (vertical streaks)
+for(let i=0;i<240;i++){const cx=rng()*w;x.strokeStyle=['#5d5248','#3a332e','#6b5d4e','#2e2a26'][(rng()*4)|0];
+x.globalAlpha=.16+rng()*.26;x.lineWidth=2+rng()*6;x.beginPath();x.moveTo(cx,-10);
+x.bezierCurveTo(cx+(rng()-.5)*30,h*.35,cx+(rng()-.5)*36,h*.7,cx+(rng()-.5)*22,h+10);x.stroke();}
+x.globalAlpha=1;speckle(x,w,h,5200,['#332e2a','#6e6052','#7d6c58','#453c34'],1,6);
+speckle(x,w,h,700,['#8a4a34','#6e3a2c'],1,5); // oxidized red-brown patches
+speckle(x,w,h,900,['#3f5a38','#4c6b42'],2,7);},6,2); // sparse green low on flanks
+const sandTex=tex(512,512,(x,w,h)=>{x.fillStyle='#8a7a5e';x.fillRect(0,0,w,h);
+speckle(x,w,h,9000,['#7a6a50','#9c8a68','#6b5c44','#a89472'],1,4);},10,10);
+const grassTex=tex(512,512,(x,w,h)=>{x.fillStyle='#33502e';x.fillRect(0,0,w,h);
+speckle(x,w,h,8000,['#2a4426','#3f6038','#4c7042'],1,6);},12,12);
+const rockTex=tex(256,256,(x,w,h)=>{x.fillStyle='#554a40';x.fillRect(0,0,w,h);
+speckle(x,w,h,3600,['#443a32','#6b5c4c','#7d6c58','#38302a'],1,7);},2,2);
+const hotelTex=tex(512,512,(x,w,h)=>{x.fillStyle='#cfc4ae';x.fillRect(0,0,w,h);
+x.fillStyle='rgba(120,105,80,.35)';for(let r=0;r<6;r++)x.fillRect(0,r*h/6,w,5);
+for(let r=0;r<6;r++)for(let c2=0;c2<7;c2++){const wx=28+c2*68,wy=24+r*82;
+ const lit=rng()<.62;x.fillStyle='#3a3630';x.fillRect(wx-4,wy-4,44,54);
+ x.fillStyle=lit?'#ffd98a':'#2c3844';x.fillRect(wx,wy,36,46);
+ x.fillStyle='rgba(255,255,255,.25)';x.fillRect(wx,wy,36,8);}
+speckle(x,w,h,500,['#b8ab90','#e0d6c0'],1,4);},1,1);
+const wallTex=tex(256,256,(x,w,h)=>{x.fillStyle='#b8a888';x.fillRect(0,0,w,h);
+speckle(x,w,h,1600,['#a08c6c','#cabc9c','#8f7c5e'],1,5);
+for(let i=0;i<8;i++){x.fillStyle='rgba(90,75,55,.4)';x.fillRect(0,i*h/8,w,3);}},2,1);
+const roofTex=tex(256,256,(x,w,h)=>{x.fillStyle='#7a3f30';x.fillRect(0,0,w,h);
+for(let r=0;r<10;r++){x.fillStyle=r%2?'#86463a':'#6e382c';x.fillRect(0,r*h/10,w,h/10-3);
+for(let c2=0;c2<12;c2++){x.fillStyle='rgba(40,18,12,.45)';x.fillRect(c2*w/12,r*h/10,3,h/10);}}
+speckle(x,w,h,700,['#5d2e24','#96584a'],1,4);},3,2);
+const woodTex=tex(256,256,(x,w,h)=>{x.fillStyle='#6e5136';x.fillRect(0,0,w,h);
+for(let i=0;i<9;i++){x.fillStyle=i%2?'#7d5c3e':'#654a30';x.fillRect(0,i*h/9,w,h/9-3);}
+speckle(x,w,h,1200,['#543e28','#8a6a46'],1,4);},1,1);
+const roadTex=tex(256,256,(x,w,h)=>{x.fillStyle='#3c3f44';x.fillRect(0,0,w,h);
+speckle(x,w,h,2400,['#33363b','#484c52','#2c2f34'],1,4);
+x.fillStyle='#d8d2c2';x.fillRect(w/2-4,10,8,90);x.fillRect(w/2-4,150,8,90);},1,14);
+const softTex=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.fillRect(0,0,w,h);});
+softTex.wrapS=softTex.wrapT=THREE.ClampToEdgeWrapping;
+const std=o=>new THREE.MeshStandardMaterial(o);
+function shadowed(m){m.castShadow=true;m.receiveShadow=true;return m;}
+const rockMat=std({map:rockTex,roughness:1});
+// ---------- sea ----------
+const seaGeo=new THREE.PlaneGeometry(5200,5200,90,90);
+const seaBase=seaGeo.attributes.position.array.slice();
+const sea=new THREE.Mesh(seaGeo,std({color:0x14384e,roughness:.16,metalness:.08,emissive:0x0a2233,emissiveIntensity:.5}));
+sea.rotation.x=-Math.PI/2;sea.position.y=0;sea.receiveShadow=true;scene.add(sea);
+function animateSea(v){const p=seaGeo.attributes.position;
+ for(let i=0;i<p.count;i++){const x=seaBase[i*3],y=seaBase[i*3+1];
+  p.setZ(i,Math.sin(x*.016+v*1.15)*1.5+Math.cos(y*.013+v*.9)*1.3+Math.sin((x+y)*.006+v*.55)*1.8);}
+ p.needsUpdate=true;seaGeo.computeVertexNormals();}
+// moon glint path on water
+const glints=[];
+for(let i=0;i<26;i++){const g=new THREE.Mesh(new THREE.PlaneGeometry(60+rng()*90,7+rng()*8),
+ new THREE.MeshBasicMaterial({map:softTex,color:0xcfe2f2,transparent:true,opacity:.16,depthWrite:false}));
+ g.rotation.x=-Math.PI/2;g.position.set(260+i*36+(rng()-.5)*70,1.6,-i*44-60);scene.add(g);glints.push(g);}
+// stars
+{const n=700,pos=new Float32Array(n*3);
+for(let i=0;i<n;i++){const a=rng()*6.28,e=.18+rng()*1.25,r=3900;
+ pos[i*3]=Math.cos(a)*Math.cos(e)*r;pos[i*3+1]=Math.sin(e)*r;pos[i*3+2]=Math.sin(a)*Math.cos(e)*r;}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var stars=new THREE.Points(g,new THREE.PointsMaterial({color:0xdce8f4,size:3.2,sizeAttenuation:false,transparent:true,opacity:.85,fog:false}));
+scene.add(stars);}
+// ---------- Anak Krakatau cone with collapsible SW flank ----------
+const CONE_H=158,CONE_R=228;
+const coneGeo=new THREE.CylinderGeometry(30,CONE_R,CONE_H,110,26,true);
+const coneBase=coneGeo.attributes.position.array.slice();
+const coneCol=new Float32Array(coneGeo.attributes.position.count*3);
+coneGeo.setAttribute('color',new THREE.BufferAttribute(coneCol,3));
+const coneMat=std({map:volcTex,roughness:1,vertexColors:true,color:0xa39a8e});
+const cone=shadowed(new THREE.Mesh(coneGeo,coneMat));cone.position.y=CONE_H/2-6;scene.add(cone);
+{const plug=new THREE.Mesh(new THREE.ConeGeometry(118,148,48,6),std({map:rockTex,roughness:1,color:0x5c534a}));
+ plug.position.y=66;scene.add(plug);}
+// island apron + old caldera rim islands (Sertung/Rakata silhouettes)
+{const ap=new THREE.Mesh(new THREE.CylinderGeometry(CONE_R+38,CONE_R+150,26,72,3),
+  std({map:rockTex,roughness:1,color:0x8a7c6c}));
+ ap.position.y=-9;ap.receiveShadow=true;scene.add(ap);}
+function rimIsland(x,z,r,h){const g=new THREE.ConeGeometry(r,h,44,8);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const px=p.getX(i),pz=p.getZ(i);
+  const n=1+Math.sin(px*.012+pz*.017)*.09;p.setX(i,px*n);p.setZ(i,pz*n*.8);}
+ g.computeVertexNormals();
+ const m=new THREE.Mesh(g,std({map:volcTex,roughness:1,color:0x6d7a68}));
+ m.position.set(x,h/2-14,z);scene.add(m);return m;}
+rimIsland(-880,-760,520,215);rimIsland(760,-980,620,265);rimIsland(-1180,180,430,165);
+// crater rim + lava glow
+const crater=new THREE.Group();crater.position.y=CONE_H-8;scene.add(crater);
+{const rim=shadowed(new THREE.Mesh(new THREE.TorusGeometry(29,4,10,44),rockMat));
+ rim.rotation.x=Math.PI/2;crater.add(rim);}
+const lavaDisc=new THREE.Mesh(new THREE.CircleGeometry(24,36),
+ std({color:0xff5a1e,emissive:0xff4a12,emissiveIntensity:1.6,roughness:.6}));
+lavaDisc.rotation.x=-Math.PI/2;lavaDisc.position.y=-6;crater.add(lavaDisc);
+// collapse morph: SW sector (direction -x,+z) upper flank slides down/out
+let lastCollapse=-1;
+function setCollapse(f){
+ if(Math.abs(f-lastCollapse)<.002)return;lastCollapse=f;
+ const p=coneGeo.attributes.position;
+ for(let i=0;i<p.count;i++){
+  const bx=coneBase[i*3],by=coneBase[i*3+1],bz=coneBase[i*3+2];
+  const r=Math.hypot(bx,bz),a=Math.atan2(bz,bx);
+  const sw=Math.max(0,Math.cos(a-2.36)); // peak toward (-x,+z)
+  const wgt=Math.pow(sw,3)*smooth(-CONE_H*.32,CONE_H*.5,by);
+  const drop=f*wgt*(CONE_H*.5);
+  const out=f*wgt*66;
+  const nx=r>1?bx/r:0,nz=r>1?bz/r:0;
+  // gully noise (static)
+  const gully=1+Math.sin(a*26+by*.03)*.028+Math.cos(a*47)*.016;
+  p.setXYZ(i,(bx*gully)+nx*out,by-drop,(bz*gully)+nz*out);
+  // scar coloring: fresh pale ash where collapsed
+  const scar=f*wgt;
+  coneCol[i*3]=lerp(1,1.5,scar);coneCol[i*3+1]=lerp(1,1.28,scar);coneCol[i*3+2]=lerp(1,1.02,scar);
+ }
+ p.needsUpdate=true;coneGeo.attributes.color.needsUpdate=true;coneGeo.computeVertexNormals();
+ crater.position.y=CONE_H-8-f*56;crater.position.x=-f*34;crater.position.z=f*34;
+ lavaLight.position.set(crater.position.x,crater.position.y+26,crater.position.z);
+}
+// debris rocks sliding into sea during collapse
+const DEBRIS=90;
+const debris=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(4.6,0),rockMat,DEBRIS);
+debris.castShadow=true;scene.add(debris);
+const debrisSeed=Array.from({length:DEBRIS},()=>({a:2.36+(rng()-.5)*1.15,h:.35+rng()*.6,sp:.7+rng()*.7,s:.34+rng()*.95,ph:rng()*9}));
+// dust / ash sprites
+function sprite(color,op){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color,transparent:true,opacity:op,depthWrite:false}));
+ scene.add(s);return s;}
+const ashSprites=Array.from({length:34},(_,i)=>{const s=sprite(0x9aa2a8,.3);
+ s.userData={ph:rng(),ox:(rng()-.5)*36,oz:(rng()-.5)*36};return s;});
+const dustSprites=Array.from({length:26},()=>{const s=sprite(0xb8a888,.0);
+ s.userData={ph:rng(),a:2.36+(rng()-.5)*1.2};return s;});
+// eruption sparks
+const SPARKS=260,sparkPos=new Float32Array(SPARKS*3);
+const sparkGeo=new THREE.BufferGeometry();sparkGeo.setAttribute('position',new THREE.BufferAttribute(sparkPos,3));
+const sparks=new THREE.Points(sparkGeo,new THREE.PointsMaterial({color:0xffa03a,size:2.6,transparent:true,opacity:.8}));
+scene.add(sparks);
+// expanding wave rings from island
+const rings=[];
+for(let i=0;i<5;i++){const r=new THREE.Mesh(new THREE.RingGeometry(.965,1,110),
+ new THREE.MeshBasicMaterial({color:0xd8ecf6,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+ r.rotation.x=-Math.PI/2;r.position.y=2.4;scene.add(r);rings.push(r);}
+// foam collar around island
+const foam=new THREE.Mesh(new THREE.RingGeometry(CONE_R+52,CONE_R+96,90),
+ new THREE.MeshBasicMaterial({color:0xe8f2f8,transparent:true,opacity:.16,depthWrite:false}));
+foam.rotation.x=-Math.PI/2;foam.position.y=2;scene.add(foam);
+// ---------- people (faceless silhouettes) ----------
+const matCache={};const M=c=>matCache[c]||(matCache[c]=std({color:c,roughness:.94}));
+const SKINS=[0x8a5f42,0x7a5138,0x9a6c4c,0x6e4830];
+function person(o={}){const g=new THREE.Group();
+ const skin=M(o.skin??SKINS[(rng()*4)|0]),top=M(o.top??0x4a5a6a),bot=M(o.bottom??0x3a3430);
+ const legs=[];
+ for(const sx of[-.52,.52]){const leg=new THREE.Group();leg.position.set(sx,3.35,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.44,2.35,3,8),bot);
+  limb.position.y=-1.55;limb.castShadow=true;leg.add(limb);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.72,.34,1.5),skin);
+  foot.position.set(0,-3.18,.34);leg.add(foot);g.add(leg);legs.push(leg);}
+ const torso=shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(1.08,1.7,4,12),top));
+ torso.position.y=5.15;torso.scale.set(1.12,1,.82);g.add(torso);
+ const arms=[];
+ for(const sx of[-1.34,1.34]){const arm=new THREE.Group();arm.position.set(sx,6.05,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.38,2.05,3,8),top);
+  limb.position.y=-1.35;limb.castShadow=true;arm.add(limb);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.42,9,8),skin);
+  hand.position.y=-2.72;arm.add(hand);arm.rotation.z=sx<0?.13:-.13;g.add(arm);arms.push(arm);}
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.92,14,12),skin);
+ head.position.y=7.55;head.castShadow=true;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.96,14,12),M(o.hair??0x1c1712));
+ hair.position.set(0,7.78,-.14);hair.scale.set(1,.86,1);g.add(hair);
+ if(o.cap){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.98,1.02,.55,14),M(o.cap));
+  cap.position.y=8.28;g.add(cap);
+  const brim=new THREE.Mesh(new THREE.BoxGeometry(1.5,.16,1.3),M(o.cap));
+  brim.position.set(0,8.05,1.15);g.add(brim);}
+ g.scale.setScalar(o.s??1.32);g.userData={legs,arms,ph:rng()*9};
+ scene.add(g);return g;}
+function walkPose(g,v,speed=1,amp=1){const u=g.userData,f=Math.sin(v*6.4*speed+u.ph);
+ u.legs[0].rotation.x=f*.82*amp;u.legs[1].rotation.x=-f*.82*amp;
+ u.arms[0].rotation.x=-f*.62*amp;u.arms[1].rotation.x=f*.62*amp;g.rotation.x=.07*amp;}
+function idlePose(g,v,amp=1){const u=g.userData;
+ u.legs[0].rotation.x*=.8;u.legs[1].rotation.x*=.8;
+ u.arms[0].rotation.x=Math.sin(v*1.4+u.ph)*.12*amp;
+ u.arms[1].rotation.x=Math.cos(v*1.25+u.ph)*.12*amp;g.rotation.x=0;}
+function place(g,x,y,z,ry){g.position.set(x,y,z);g.rotation.y=ry;}
+// ---------- beach town set (Anyer/Carita/Tanjung Lesung) x=6000 ----------
+const TX=6000;
+const town=new THREE.Group();town.position.x=TX;scene.add(town);
+{const sand=new THREE.Mesh(new THREE.PlaneGeometry(1500,560),std({map:sandTex,roughness:1,color:0xd0be9c}));
+ sand.rotation.x=-Math.PI/2;sand.position.set(0,1.2,235);sand.receiveShadow=true;town.add(sand);
+ const grass=new THREE.Mesh(new THREE.PlaneGeometry(1500,700),std({map:grassTex,roughness:1}));
+ grass.rotation.x=-Math.PI/2;grass.position.set(0,2.2,560);grass.receiveShadow=true;town.add(grass);
+ const road=new THREE.Mesh(new THREE.PlaneGeometry(1500,44),std({map:roadTex,roughness:.95}));
+ road.rotation.x=-Math.PI/2;road.position.set(0,2.6,330);road.receiveShadow=true;town.add(road);}
+function hotel(x,z,w,h,d,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;
+ const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std({map:hotelTex,roughness:.9})));
+ body.position.y=h/2+2;g.add(body);
+ const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.72,15,4),std({map:roofTex,roughness:1})));
+ roof.position.y=h+9;roof.rotation.y=Math.PI/4;roof.scale.set(w/Math.max(w,d)*1.06,1,d/Math.max(w,d)*1.06);g.add(roof);
+ const lobby=new THREE.Mesh(new THREE.BoxGeometry(w*.7,9,10),
+  std({color:0xffe2ae,emissive:0xffbe62,emissiveIntensity:.85,roughness:.5}));
+ lobby.position.set(0,6.5,-d/2-4);g.add(lobby);
+ const sign=new THREE.Mesh(new THREE.BoxGeometry(w*.44,4.6,1.2),
+  std({color:0x2a6a8a,emissive:0x3a9ac4,emissiveIntensity:.9}));
+ sign.position.set(0,h-4,-d/2-1);g.add(sign);
+ town.add(g);return g;}
+hotel(-330,470,150,86,64);hotel(-70,500,180,112,72);hotel(230,478,140,74,60);hotel(470,510,165,96,66);
+function house(x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=(rng()-.5)*.3;
+ const w=30*s,d=24*s,h=15*s;
+ const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),std({map:wallTex,roughness:.95})));
+ body.position.y=h/2+2;g.add(body);
+ const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(Math.max(w,d)*.78,12*s,4),std({map:roofTex,roughness:1})));
+ roof.position.y=h+7*s;roof.rotation.y=Math.PI/4;g.add(roof);
+ for(const wx of[-w/4,w/4]){const winM=new THREE.Mesh(new THREE.PlaneGeometry(5.4*s,6.4*s),
+  std({color:0xffd98a,emissive:0xffb84d,emissiveIntensity:rng()<.75?.9:.06}));
+  winM.position.set(wx,9*s,-d/2-.3);winM.rotation.y=Math.PI;g.add(winM);}
+ town.add(g);return g;}
+house(-470,392,1.1);house(-205,398,.95);house(90,394,1.05);house(360,400,.9);house(585,396,1.1);house(-600,470,1.2);house(650,480,1.15);
+function warung(x,z){const g=new THREE.Group();g.position.set(x,0,z);
+ const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(30,13,18),std({map:woodTex,roughness:.95})));
+ body.position.y=8.5;g.add(body);
+ const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(24,9,4),std({map:roofTex,roughness:1})));
+ roof.position.y=19;roof.rotation.y=Math.PI/4;roof.scale.set(1.25,1,.85);g.add(roof);
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(24,8),
+  std({color:0xffe6b8,emissive:0xffc46a,emissiveIntensity:1.1}));
+ glow.position.set(0,8.5,-9.3);glow.rotation.y=Math.PI;g.add(glow);
+ town.add(g);return g;}
+warung(-260,300);warung(40,296);warung(310,302);
+// palms
+function palm(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(1.1*s,1.9*s,34*s,8),M(0x6b563c));
+ trunk.position.y=17*s;trunk.rotation.z=.1;trunk.castShadow=true;g.add(trunk);
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+  const fr=new THREE.Mesh(new THREE.ConeGeometry(2.6*s,26*s,5),M(0x2e5c34));
+  fr.position.set(Math.cos(a)*9*s+3.4*s,35*s,Math.sin(a)*9*s);
+  fr.rotation.set(Math.sin(a)*1.15,0,-Math.cos(a)*1.15);fr.scale.z=.28;g.add(fr);}
+ parent.add(g);return g;}
+const palms=[];
+for(let i=0;i<22;i++)palms.push(palm(town,-640+i*60+(rng()-.5)*26,2,205+(rng()-.5)*46,.85+rng()*.45));
+// string lights along beach promenade
+const bulbGeo=new THREE.SphereGeometry(1.05,8,6);
+const bulbMat=std({color:0xffd98a,emissive:0xffb84d,emissiveIntensity:1.6});
+const bulbs=new THREE.InstancedMesh(bulbGeo,bulbMat,150);
+{const d=new THREE.Object3D();let bi=0;
+for(let sIdx=0;sIdx<10;sIdx++){const x0=-600+sIdx*130;
+ const p1=new THREE.Mesh(new THREE.CylinderGeometry(.7,.9,26,7),M(0x4a4038));
+ p1.position.set(x0,15,252);town.add(p1);
+ for(let k=0;k<15&&bi<150;k++){const f=k/14;
+  d.position.set(x0+f*130,27-Math.sin(f*Math.PI)*5.5,252);d.updateMatrix();
+  bulbs.setMatrixAt(bi++,d.matrix);}}
+town.add(bulbs);}
+// boats on beach / water edge
+const boats=[];
+function boat(parent,x,y,z,ry,col=0x2a6a8a){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;
+ const hull=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(4.4,2.2,26,10,1),M(col)));
+ hull.rotation.z=Math.PI/2;hull.scale.set(1,1,.62);hull.position.y=3;g.add(hull);
+ const rim2=new THREE.Mesh(new THREE.TorusGeometry(4.4,.7,6,18),M(0xd8cbb2));
+ rim2.rotation.y=Math.PI/2;rim2.scale.set(1,2.9,.62);rim2.position.y=6.4;g.add(rim2);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.35,.45,17,6),M(0x6b563c));
+ mast.position.y=12;g.add(mast);
+ parent.add(g);boats.push(g);return g;}
+boat(town,-420,2,120,.5);boat(town,-150,2,96,-.4,0x8a3a2c);boat(town,180,2,112,.9,0x2c7a5a);boat(town,450,2,90,-.8);
+// concert stage (Tanjung Lesung) at town east
+const stage=new THREE.Group();stage.position.set(430,0,238);stage.rotation.y=Math.PI;town.add(stage);
+{const deck=shadowed(new THREE.Mesh(new THREE.BoxGeometry(96,7,44),M(0x2c2e34)));
+ deck.position.y=6;stage.add(deck);
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(92,42),
+  std({color:0x1c3a5c,emissive:0x2a6aa8,emissiveIntensity:.75,side:THREE.DoubleSide}));
+ back.position.set(0,30,20);back.rotation.y=Math.PI;stage.add(back);
+ for(const sx of[-48,48]){const truss=new THREE.Mesh(new THREE.BoxGeometry(3.4,52,3.4),M(0x565c64));
+  truss.position.set(sx,26,0);stage.add(truss);
+  const stack=new THREE.Mesh(new THREE.BoxGeometry(11,26,9),M(0x1e2024));
+  stack.position.set(sx*.92,16,-8);stage.add(stack);}
+ const roofB=new THREE.Mesh(new THREE.BoxGeometry(104,3,50),M(0x3a3e46));
+ roofB.position.y=53;stage.add(roofB);}
+const spotCones=[];
+for(let i=0;i<4;i++){const coneM=new THREE.Mesh(new THREE.ConeGeometry(15,86,18,1,true),
+ new THREE.MeshBasicMaterial({color:[0x7ac4ff,0xffd21f,0xff8ac4,0x8affc4][i],transparent:true,opacity:.15,
+  blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+ coneM.position.set(430-36+i*24,42,238);town.add(coneM);spotCones.push(coneM);}
+// siren tower (silent that night)
+const siren=new THREE.Group();siren.position.set(-40,0,268);town.add(siren);
+{const pole=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.5,44,8),M(0x8a9098));
+ pole.position.y=22;siren.add(pole);
+ for(let i=0;i<4;i++){const a=i*Math.PI/2;
+  const horn=new THREE.Mesh(new THREE.ConeGeometry(3.6,8,12,1,true),M(0xd8d2c2));
+  horn.position.set(Math.cos(a)*4.6,42,Math.sin(a)*4.6);
+  horn.rotation.set(Math.sin(a)*1.35,0,-Math.cos(a)*1.35);siren.add(horn);}
+ const box=new THREE.Mesh(new THREE.BoxGeometry(7,9,4),M(0x3a6a8a));
+ box.position.y=9;siren.add(box);}
+const sirenLight=new THREE.Mesh(new THREE.SphereGeometry(1.7,10,8),
+ std({color:0x5c2020,emissive:0xff2a2a,emissiveIntensity:.06}));
+sirenLight.position.set(-40,47.5,268);town.add(sirenLight);
+// surge water sheet entering town
+const surge=new THREE.Mesh(new THREE.PlaneGeometry(1500,620,60,24),
+ std({color:0x1a4a66,roughness:.14,metalness:.06,transparent:true,opacity:.94,
+  emissive:0x0c2c40,emissiveIntensity:.6}));
+surge.rotation.x=-Math.PI/2;surge.position.set(0,-30,60);town.add(surge);
+const surgeBase=surge.geometry.attributes.position.array.slice();
+// wave wall approaching coast (town local, from sea -z)
+const waveWallGeo=new THREE.PlaneGeometry(1500,48,72,10);
+const waveWall=new THREE.Mesh(waveWallGeo,
+ std({color:0x1e5a7c,roughness:.12,metalness:.05,emissive:0x10384e,emissiveIntensity:.7,side:THREE.DoubleSide}));
+waveWall.position.set(0,-60,-700);town.add(waveWall);
+const wwBase=waveWallGeo.attributes.position.array.slice();
+const waveFoam=new THREE.Mesh(new THREE.PlaneGeometry(1500,13),
+ new THREE.MeshBasicMaterial({map:softTex,color:0xeaf4fa,transparent:true,opacity:.85,depthWrite:false}));
+waveFoam.position.set(0,-60,-700);town.add(waveFoam);
+// town people
+const TOPS=[0xc45a3a,0x3a6ac4,0xe0d6c2,0x3aa06a,0xd8a83a,0x8a4a9c,0x4a4e56,0xc43a5a];
+const townPeople=Array.from({length:26},(_,i)=>person({top:TOPS[i%8],bottom:0x34383e,s:1.24+rng()*.2,
+ cap:i%5===0?0xd8d2c2:undefined}));
+const audience=Array.from({length:34},(_,i)=>person({top:TOPS[(i*3)%8],bottom:0x2e3238,s:1.22+rng()*.2}));
+const runners=Array.from({length:16},(_,i)=>person({top:TOPS[(i*5)%8],bottom:0x34383e,s:1.26+rng()*.18}));
+// ---------- memorial set x=-6000 ----------
+const MX=-6000;
+const memorial=new THREE.Group();memorial.position.x=MX;scene.add(memorial);
+{const sand=new THREE.Mesh(new THREE.PlaneGeometry(1300,520),std({map:sandTex,roughness:1,color:0xd4c2a2}));
+ sand.rotation.x=-Math.PI/2;sand.position.set(0,1.2,265);sand.receiveShadow=true;memorial.add(sand);
+ const grass=new THREE.Mesh(new THREE.PlaneGeometry(1300,600),std({map:grassTex,roughness:1}));
+ grass.rotation.x=-Math.PI/2;grass.position.set(0,2,560);grass.receiveShadow=true;memorial.add(grass);}
+for(let i=0;i<9;i++)palm(memorial,-520+i*125+(rng()-.5)*30,2,300+(rng()-.5)*40,.9+rng()*.4);
+const candlePts=[];
+{const candleGeo=new THREE.CylinderGeometry(1.15,1.3,6.5,9);
+ const candleMat=std({color:0xf2e8d4,roughness:.6,emissive:0xffd9a0,emissiveIntensity:.24});
+ const candles=new THREE.InstancedMesh(candleGeo,candleMat,120);
+ const d=new THREE.Object3D();
+ for(let i=0;i<120;i++){const row=(i/20)|0,col=i%20;
+  const x=-190+col*20+(rng()-.5)*7,z=210+row*17+(rng()-.5)*6;
+  d.position.set(x,5.2,z);d.scale.setScalar(.8+rng()*.55);d.rotation.y=rng()*3;d.updateMatrix();
+  candles.setMatrixAt(i,d.matrix);candlePts.push([x,9.6*d.scale.y,z]);}
+ memorial.add(candles);
+ const flowerCols=[0xe8e2f2,0xf2c4d8,0xf6e2a8,0xd84a5a];
+ for(let i=0;i<70;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(1.5+rng(),8,6),M(flowerCols[i%4]));
+  f.position.set(-210+rng()*420,3.4,196+rng()*110);f.scale.y=.55;memorial.add(f);}}
+const flames=Array.from({length:44},(_,i)=>{const s=new THREE.Sprite(
+ new THREE.SpriteMaterial({map:softTex,color:0xffc46a,transparent:true,opacity:.85,depthWrite:false}));
+ const p=candlePts[(i*2.7)|0];s.position.set(MX+p[0],p[1],p[2]);s.scale.set(5.5,8,1);
+ s.userData={ph:rng()*9};scene.add(s);return s;});
+const mourners=Array.from({length:12},(_,i)=>person({top:[0x2e3238,0x3a3e46,0x4a4238,0x2c3a4a][i%4],
+ bottom:0x26292e,s:1.26+rng()*.16}));
+// ---------- monitoring props (buoy + patrol boat) ----------
+const buoy=new THREE.Group();buoy.position.set(-430,0,330);scene.add(buoy);
+{const body=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(9,11,13,14),M(0xd86a2a)));
+ body.position.y=5;buoy.add(body);
+ const mast=new THREE.Mesh(new THREE.CylinderGeometry(.8,1,26,7),M(0x8a9098));
+ mast.position.y=23;buoy.add(mast);
+ const panel=new THREE.Mesh(new THREE.BoxGeometry(15,9,.8),M(0x1c3a5c));
+ panel.position.y=15;panel.rotation.x=-.5;buoy.add(panel);}
+const buoyLight=new THREE.Mesh(new THREE.SphereGeometry(2.2,10,8),
+ std({color:0xffd21f,emissive:0xffb84d,emissiveIntensity:1.4}));
+buoyLight.position.y=37;buoy.add(buoyLight);
+const patrol=boat(scene,0,0,0,0,0xe8e2d4);patrol.scale.setScalar(2.1);
+// ---------- brief map set x=9000: Selat Sunda ----------
+const mapG=new THREE.Group();mapG.position.x=9000;scene.add(mapG);
+const mapTex=tex(1024,1024,(x,w,h)=>{
+ const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a7ba6');g.addColorStop(1,'#124e72');
+ x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.strokeStyle='rgba(255,255,255,.13)';x.lineWidth=1;
+ for(let i=1;i<8;i++){x.beginPath();x.moveTo(i*w/8,0);x.lineTo(i*w/8,h);x.stroke();
+  x.beginPath();x.moveTo(0,i*h/8);x.lineTo(w,i*h/8);x.stroke();}
+ // Sumatera (upper-left) and Jawa (lower-right), strait diagonal between
+ const sum=[[.02,.02],[.42,.02],[.4,.16],[.3,.3],[.2,.44],[.12,.6],[.04,.72],[.02,.5]];
+ const jaw=[[.34,.98],[.4,.8],[.52,.68],[.68,.6],[.86,.56],[.98,.58],[.98,.98]];
+ x.fillStyle='#5d8a52';x.strokeStyle='rgba(240,230,200,.92)';x.lineWidth=4;
+ for(const poly of[sum,jaw]){x.beginPath();
+  poly.forEach((p,i)=>i?x.lineTo(p[0]*w,p[1]*h):x.moveTo(p[0]*w,p[1]*h));
+  x.closePath();x.fill();x.stroke();}
+ x.fillStyle='#fff';x.font='800 46px system-ui,sans-serif';x.textAlign='center';
+ x.fillText('SELAT SUNDA',.52*w,.2*h);
+ x.font='700 34px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.92)';
+ x.fillText('SUMATERA',.17*w,.2*h);x.fillText('JAWA',.78*w,.82*h);
+ x.font='800 32px system-ui,sans-serif';x.fillStyle='#ffd21f';
+ x.fillText('ANAK KRAKATAU',.42*w,.44*h);
+ x.fillText('ANYER · CARITA',.66*w,.5*h);
+ x.fillText('LAMPUNG',.3*w,.66*h);});
+mapTex.wrapS=mapTex.wrapT=THREE.ClampToEdgeWrapping;
+{const board=new THREE.Mesh(new THREE.PlaneGeometry(600,600),std({map:mapTex,roughness:.85}));
+ board.rotation.x=-Math.PI/2.6;board.position.y=60;mapG.add(board);}
+const mapPin=new THREE.Mesh(new THREE.SphereGeometry(9,16,12),new THREE.MeshBasicMaterial({color:0xffd21f}));
+mapPin.position.set(-48,96,26);mapG.add(mapPin);
+const mapRings=[];
+for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.RingGeometry(9,10.8,64),
+ new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));
+ r.rotation.x=-Math.PI/2.6;r.position.copy(mapPin.position);mapG.add(r);mapRings.push(r);}
+// mist sprites
+const mistSprites=Array.from({length:18},()=>{const s=sprite(0xaebfcc,.10);
+ const a=rng()*6.28,r=420+rng()*620;
+ s.position.set(Math.cos(a)*r,36+rng()*70,Math.sin(a)*r);
+ s.scale.set(430+rng()*320,120+rng()*80,1);
+ s.userData={a,r,ph:rng()*9,baseOp:.06+rng()*.07};return s;});
+// ---------- overlay ----------
+const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
+const x2=oc.getContext('2d');
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+ x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
+ x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
+ x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
+function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
+ x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(8,14,20,.82)';
+ x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
+ x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
+ lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+function pointerLabel(s,x,y,tx,ty,alpha,color='#ffd21f'){if(alpha<=0)return;
+ x2.save();x2.globalAlpha=alpha;x2.strokeStyle=color;x2.lineWidth=4;
+ x2.beginPath();x2.moveTo(x,y+34);x2.lineTo(tx,ty);x2.stroke();
+ x2.fillStyle=color;x2.beginPath();x2.arc(tx,ty,10,0,7);x2.fill();x2.restore();
+ x2.save();x2.globalAlpha=alpha;x2.font='800 44px system-ui,sans-serif';
+ const wdt=x2.measureText(s).width+52;x2.fillStyle='rgba(8,14,20,.8)';
+ x2.beginPath();x2.roundRect(x-wdt/2,y-38,wdt,76,18);x2.fill();
+ x2.strokeStyle='rgba(255,210,31,.85)';x2.lineWidth=3;x2.stroke();x2.restore();
+ txt(s,x,y,44,'#f6efe2','center',800,alpha);}
+const KEY=new Set(['tsunami','gempa','krakatau','sunda','kaldera','erupsi','waspada','anyer',
+ 'carita','tanjung','lesung','lereng','runtuh','hektare','longsor','longsoran','tektonik',
+ 'peringatan','banten','lampung','bnpb','meninggal','terluka','nontektonik','pvmbg','bmkg']);
+function subtitle(v){
+ let ph=null;for(const p of PHRASES){if(v>=p.s-.05&&v<=p.e+.35)ph=p;}
+ if(!ph)return;
+ let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
+ const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
+ const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
+ x2.font='800 46px system-ui,sans-serif';
+ const widths=words.map(w=>x2.measureText(w).width),gap=16;
+ const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+ x2.save();x2.fillStyle='rgba(8,14,20,.7)';x2.beginPath();
+ x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
+ let cx=540-total/2;
+ words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
+  const key=KEY.has(w.toLowerCase());
+  txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+  cx+=widths[i]+gap;});}
+const CUTS=[EV.s3,EV.s4,EV.s5,EV.s6,EV.s7,EV.s8,EV.s12,EV.s14,EV.s17,EV.s19,EV.s20,EV.s22,EV.s23];
+function overlay(v,t){
+ x2.clearRect(0,0,1080,1920);
+ if(v<EV.s3){const a=smooth(-1,-.2,v)*(1-smooth(EV.s2+1.6,EV.s3,v));
+  const g=x2.createLinearGradient(0,0,0,900);g.addColorStop(0,`rgba(5,10,16,${.6*a})`);g.addColorStop(1,'rgba(5,10,16,0)');
+  x2.fillStyle=g;x2.fillRect(0,0,1080,900);
+  txt('TSUNAMI',540,288,118,'#f6efe2','center',900,a);
+  txt('TANPA GEMPA',540,424,118,'#ffd21f','center',900,a);
+  txt('ANAK KRAKATAU · 22 DESEMBER 2018',540,556,42,'#d8e6f0','center',700,a);}
+ pointerLabel('ANAK KRAKATAU',540,360,540,880,win(v,EV.s3+.6,EV.s4));
+ card([['STATUS: WASPADA',76,'#ffd21f'],['erupsi sejak Juni 2018 · PVMBG',42,'#d8e6f0']],420,win(v,EV.s5+1.8,EV.s6));
+ pointerLabel('ANYER · CARITA',540,340,540,760,win(v,EV.s6+1.2,EV.s6+4.2));
+ pointerLabel('TANJUNG LESUNG',540,330,640,820,win(v,EV.s7+1.4,EV.s8));
+ card([['±21.00 WIB',92,'#ffd21f'],['lereng barat daya runtuh ke laut',42,'#d8e6f0']],420,win(v,EV.s8+1.6,EV.s9));
+ card([['±64 HEKTARE',92,'#ffd21f'],['tubuh gunung longsor ke laut',42,'#d8e6f0']],420,win(v,EV.s9+1.6,EV.s10));
+ card([['338 m → ±110 m',92,'#ffd21f'],['tinggi Anak Krakatau anjlok',42,'#d8e6f0']],420,win(v,EV.s10+1.8,EV.s11));
+ card([['TANPA GEMPA TEKTONIK',64,'#ff8a6a'],['sirene peringatan tidak berbunyi',42,'#d8e6f0']],420,win(v,EV.s12+1.4,EV.s13));
+ card([['SISTEM UNTUK GEMPA',66,'#ffd21f'],['bukan untuk longsoran gunung api',42,'#d8e6f0']],420,win(v,EV.s13+1.4,EV.s14));
+ card([['±24 MENIT',96,'#ffd21f'],['gelombang tiba di Banten & Lampung',40,'#d8e6f0']],420,win(v,EV.s14+1.8,EV.s15));
+ card([['437 MENINGGAL',88,'#ffd21f'],['14.059 terluka · data BNPB',44,'#d8e6f0']],420,win(v,EV.s17+2.2,EV.s18));
+ card([['1883 → 2018',92,'#ffd21f'],['tsunami vulkanik paling mematikan sejak 1883',38,'#d8e6f0']],420,win(v,EV.s19+2.2,EV.s20));
+ card([['InaTNT',96,'#7ad4ff'],['peringatan tsunami nontektonik · BMKG',40,'#d8e6f0']],420,win(v,EV.s20+2.4,EV.s21));
+ card([['LONGSORAN, BUKAN GEMPA',57,'#ffd21f'],['gunung yang runtuh diam-diam',42,'#d8e6f0']],420,win(v,EV.s22+2.2,EV.s23));
+ if(v>=EV.s3&&v<EV.s25)txt('ILUSTRASI · PENYEDERHANAAN',540,118,30,'rgba(246,239,226,.85)','center',600,.9);
+ if(v>=EV.s8&&v<EV.s21)txt('SUMBER: PVMBG · BMKG · BNPB',540,168,28,'rgba(246,239,226,.75)','center',600,.85);
+ subtitle(v);
+ if(v>=EV.s25){const a=smooth(EV.s25,EV.s25+1.1,v);
+  x2.save();x2.fillStyle=`rgba(5,9,14,${.42*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
+  txt('ANAK KRAKATAU 2018',540,620,88,'#f6efe2','center',900,a);
+  txt('TSUNAMI TANPA GEMPA',540,742,56,'#ffd21f','center',800,a);
+  txt('Visualisasi ilustratif,',540,906,50,'#ffd21f','center',600,a);
+  txt('bukan rekonstruksi berskala.',540,982,50,'#ffd21f','center',600,a);
+  txt('Ikuti Rekam Jejak IDN',540,1130,42,'#f6efe2','center',800,a);
+  txt('untuk kisah Indonesia berikutnya',540,1194,36,'#d8e6f0','center',600,a);
+  txt('Sumber: PVMBG · BMKG · BNPB',540,1330,30,'#d8cbb2','center',500,a);}
+ const marks=[['MISTERI',140,EV.s1],['RUNTUH',385,EV.s8],['PERINGATAN',665,EV.s12],['MENGENANG',930,EV.s17]];
+ x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
+ x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
+ marks.forEach(([d,mx,vt])=>{x2.fillStyle=v>=vt?'#ffd21f':'rgba(246,239,226,.55)';
+  x2.beginPath();x2.arc(mx,1821,9,0,7);x2.fill();
+  txt(d,mx,1774,29,v>=vt?'#ffd21f':'#c8d4de','center',800,.95);});
+ let fade=0;for(const c of CUTS){const d=Math.abs(v-c);if(d<.26)fade=Math.max(fade,1-d/.26);}
+ if(fade>0){x2.fillStyle=`rgba(3,7,11,${fade*.92})`;x2.fillRect(0,0,1080,1920);}
+}
+// ---------- camera shots [v0,v1,pos0,pos1,look0,look1] ----------
+const SHOTS=[
+ [-1,EV.s2,[-560,300,640],[-430,235,610],[-30,80,0],[-40,70,10]],                 // hook: flank collapsing
+ [EV.s2,EV.s3,[-430,235,610],[-250,180,690],[-40,70,10],[-60,55,30]],              // hook2 wave ring spreads
+ [EV.s3,EV.s4,[430,260,660],[560,215,540],[0,85,0],[0,80,0]],                      // bridge orbit intact
+ [EV.s4,EV.s5,[9000-40,660,720],[9000+30,575,635],[9000,50,-10],[9000-8,56,-14]], // map Selat Sunda brief
+ [EV.s5,EV.s6,[520,190,560],[395,150,640],[0,120,0],[0,130,0]],                    // eruption column
+ [EV.s6,EV.s7,[TX-185,64,-165],[TX-55,54,-95],[TX+45,30,320],[TX+70,28,335]],    // Anyer/Carita beach night
+ [EV.s7,EV.s8,[TX+205,82,-75],[TX+295,68,5],[TX+430,34,238],[TX+430,32,238]],// concert Tanjung Lesung
+ [EV.s8,EV.s9,[-520,250,560],[-400,195,610],[-60,85,40],[-70,70,50]],              // collapse close + shake
+ [EV.s9,EV.s10,[-300,560,420],[-140,610,330],[-40,40,30],[-30,30,20]],             // aerial scar
+ [EV.s10,EV.s11,[-720,150,240],[-640,128,330],[0,80,0],[0,66,0]],                  // height drop side
+ [EV.s11,EV.s12,[-160,640,520],[90,690,430],[0,20,0],[0,16,0]],                    // wave rings born
+ [EV.s12,EV.s13,[TX-125,46,115],[TX-95,42,175],[TX-40,38,268],[TX-40,39,268]],    // silent siren tower
+ [EV.s13,EV.s14,[TX-95,42,175],[TX+30,66,60],[TX-40,39,268],[TX,34,290]],    // siren + calm sea
+ [EV.s14,EV.s15,[TX-250,98,-600],[TX-180,84,-500],[TX+70,26,240],[TX+85,24,270]],// wave traveling to coast
+ [EV.s15,EV.s16,[TX-435,98,-175],[TX-330,82,-95],[TX+50,20,250],[TX+70,19,290]], // wave hits beach + shake
+ [EV.s16,EV.s17,[TX-310,122,30],[TX-215,100,140],[TX+120,24,380],[TX+150,22,400]],// surge, people run inland
+ [EV.s17,EV.s18,[MX-120,44,30],[MX-75,37,95],[MX+5,13,252],[MX+10,12,258]],      // memorial candles + card
+ [EV.s18,EV.s19,[MX-75,37,95],[MX+70,34,130],[MX+10,12,258],[MX-12,11,270]],      // mourners quiet
+ [EV.s19,EV.s20,[-820,420,820],[-640,360,880],[0,60,0],[0,52,0]],                  // caldera wide 1883->2018
+ [EV.s20,EV.s21,[-640,120,640],[-520,95,560],[-300,40,260],[-260,36,240]],          // buoy monitoring
+ [EV.s21,EV.s22,[560,210,620],[440,175,690],[0,70,0],[0,64,0]],                    // present-day volcano
+ [EV.s22,EV.s23,[-560,330,660],[-420,275,620],[-30,70,0],[-40,60,10]],             // payoff aerial rings
+ [EV.s23,EV.s24,[MX-210,82,-150],[MX-130,66,-60],[MX+20,26,300],[MX+28,25,315]], // dawn beach lesson
+ [EV.s24,EV.s25,[MX-130,66,-60],[MX-45,92,20],[MX+28,25,315],[MX,30,335]],      // CTA sunrise
+ [EV.s25,EV.s25+12,[-380,260,720],[-520,300,640],[0,64,0],[-16,60,0]],             // endcard drift dawn
+];
+function shotAt(v){let s=SHOTS[SHOTS.length-1];
+ for(const sh of SHOTS)if(v>=sh[0]&&v<sh[1]){s=sh;break;}
+ const f=ease(clamp((v-s[0])/(s[1]-s[0]),0,1));
+ return{pos:s[2].map((p,i)=>lerp(p,s[3][i],f)),look:s[4].map((p,i)=>lerp(p,s[5][i],f))};}
+// lighting keys [v, top,mid,bot,fog,sunI,sunCol,hemiI,exposure]
+const LIGHT=[
+ [-1,0x0c1a2e,0x24384e,0x3d4a56,0x14202e,1.5,0xbcd2e8,0.95,1.25],
+ [EV.s6,0x0e1e33,0x2a3c52,0x4a4640,0x18222e,1.35,0xbcd2e8,0.92,1.24],
+ [EV.s8,0x0c1a2e,0x24384e,0x3d4a56,0x14202e,1.5,0xbcd2e8,0.95,1.25],
+ [EV.s17,0x14243c,0x33455c,0x5c5048,0x1c2836,1.5,0xc4d4e8,1.0,1.26],
+ [EV.s21,0x2a4a6e,0x7a94ac,0xd8b890,0x8a9aa8,2.2,0xffe0b8,1.15,1.28],
+ [EV.s23,0x3d6a9e,0xd8b898,0xf8c890,0xc4b498,2.6,0xffc890,1.22,1.3],
+ [EV.s25,0x4a7ab0,0xe8c8a4,0xfbd9a0,0xd8c4a8,2.9,0xffd0a0,1.3,1.31],
+];
+function lightAt(v){let a=LIGHT[0],b=LIGHT[LIGHT.length-1];
+ for(let i=0;i<LIGHT.length-1;i++)if(v>=LIGHT[i][0]&&v<=LIGHT[i+1][0]){a=LIGHT[i];b=LIGHT[i+1];break;}
+ const f=smooth(a[0],b[0],v);
+ const mixC=i=>C(a[i]).lerp(C(b[i]),f);
+ skyU.top.value.copy(mixC(1));skyU.mid.value.copy(mixC(2));skyU.bot.value.copy(mixC(3));
+ scene.fog.color.copy(mixC(4));sun.intensity=lerp(a[5],b[5],f);sun.color.copy(mixC(6));
+ hemi.intensity=lerp(a[7],b[7],f);renderer.toneMappingExposure=lerp(a[8],b[8],f);
+ const dawn=smooth(EV.s20,EV.s25,v);
+ skyU.sunDir.value.set(lerp(.55,.72,dawn),lerp(.34,.2,dawn),-.55).normalize();
+ stars.material.opacity=.85*(1-smooth(EV.s20,EV.s24,v));}
+// collapse factor timeline: hook flash-forward, intact s3-s7, collapse s8, collapsed after
+function collapseF(v){
+ if(v<EV.s3)return .18+.72*smooth(EV.s1+.4,EV.s2+2.2,v);
+ if(v<EV.s8)return 0;
+ if(v<EV.s9)return smooth(EV.s8+.7,EV.s8+3.6,v);
+ return 1;}
+let _fc=0;
+const _d=new THREE.Object3D();
+function renderAt(t){const v=t-O;
+ const cam=shotAt(v);lightAt(v);
+ // camera shake: collapse impact + wave hit (overlay stays still)
+ let shX=0,shY=0;
+ for(const t0 of[EV.s1+1.2,EV.s8+2.0,EV.s15+1.6]){
+  const dt=v-t0;if(dt>0&&dt<2.6){const amp=7.5*Math.exp(-dt*2.1);
+   shX+=Math.sin(v*47)*amp;shY+=Math.cos(v*39)*amp*.8;}}
+ camera.position.set(cam.pos[0]+Math.sin(v*.4)*1.7+shX,cam.pos[1]+Math.sin(v*.31)*1.2+shY,cam.pos[2]);
+ camera.lookAt(cam.look[0],cam.look[1],cam.look[2]);
+ skyDome.position.set(camera.position.x,0,camera.position.z);
+ sun.position.set(cam.look[0]+520,640,cam.look[2]-420);
+ sun.target.position.set(cam.look[0],0,cam.look[2]);
+ animateSea(v);
+ glints.forEach((g,i)=>{g.material.opacity=.1+.09*Math.sin(v*1.3+i*1.7);});
+ foam.material.opacity=.13+.05*Math.sin(v*1.1);
+ foam.scale.setScalar(1+.012*Math.sin(v*.9));
+ // volcano state
+ const cf=collapseF(v);setCollapse(cf);
+ const erupting=(v>=EV.s5&&v<EV.s6)||(v>=EV.s8&&v<EV.s10)||v<EV.s3;
+ lavaDisc.material.emissiveIntensity=1.0+.5*Math.sin(v*2.6)+(erupting?.6:0);
+ lavaLight.intensity=erupting?2600+900*Math.sin(v*3.1):700;
+ ashSprites.forEach(sp=>{const u=sp.userData,f=(v*.05+u.ph)%1;
+  sp.position.set(crater.position.x+u.ox+f*70,crater.position.y+16+f*(erupting?230:120),
+   crater.position.z+u.oz-f*26);
+  const s=(erupting?66:44)+f*170;sp.scale.set(s,s*.62,1);
+  sp.material.opacity=(erupting?.32:.2)*(1-f);});
+ dustSprites.forEach(sp=>{const u=sp.userData;
+  const active=cf>.04&&cf<.99;
+  const f=(v*.16+u.ph)%1;
+  sp.position.set(Math.cos(u.a)*(150+f*170),26+f*66,Math.sin(u.a)*(150+f*170));
+  const s=70+f*150;sp.scale.set(s,s*.55,1);
+  sp.material.opacity=active?.4*(1-f)*Math.sin(cf*Math.PI):0;});
+ sparks.visible=erupting;
+ if(erupting){for(let i=0;i<SPARKS;i++){const f=(v*.34+(i*.754877)%1)%1,a=((i*.56984)%1)*6.283;
+   sparkPos[i*3]=crater.position.x+Math.cos(a)*f*32;
+   sparkPos[i*3+1]=crater.position.y+4+f*118-f*f*104;
+   sparkPos[i*3+2]=crater.position.z+Math.sin(a)*f*32;}
+  sparkGeo.attributes.position.needsUpdate=true;}
+ // debris sliding during collapse windows
+ const debrisOn=(v<EV.s3)||(v>=EV.s8&&v<EV.s10);
+ debris.visible=debrisOn;
+ if(debrisOn){debrisSeed.forEach((ds,i)=>{
+   const f=clamp(cf*1.25*ds.sp-(1-ds.h)*.3,0,1);
+   const r0=lerp(70,CONE_R*.92,1-ds.h),r1=CONE_R+52;
+   const r=lerp(r0,r1,ease(f)),y=lerp(ds.h*CONE_H,3,Math.pow(ease(f),.68));
+   _d.position.set(Math.cos(ds.a)*r,y,Math.sin(ds.a)*r);
+   _d.scale.setScalar(ds.s);_d.rotation.set(v*1.4+ds.ph,ds.ph,v*.9);
+   _d.updateMatrix();debris.setMatrixAt(i,_d.matrix);});
+  debris.instanceMatrix.needsUpdate=true;}
+ // wave rings: hook + s11 birth + payoff echo
+ const ringActs=[[EV.s1+.8,EV.s3],[EV.s11,EV.s12],[EV.s22,EV.s23]];
+ rings.forEach((r,i)=>{let op=0,rad=300;
+  for(const[a,b]of ringActs){if(v>=a&&v<b){const f=((v-a)*.14+i/5)%1;
+   rad=280+f*1250;op=.55*(1-f);}}
+  r.scale.set(rad,rad,1);r.material.opacity=op;});
+ // town acts
+ const townOn=v>=EV.s6&&v<EV.s17;
+ town.visible=townOn||v>=EV.s12&&v<EV.s17;
+ stage.visible=v>=EV.s7&&v<EV.s8;
+ spotCones.forEach((c,i)=>{c.visible=stage.visible;
+  c.rotation.z=Math.sin(v*1.6+i*1.7)*.5;c.rotation.x=Math.cos(v*1.3+i)*.3;
+  c.position.y=44;c.material.opacity=.11+.06*Math.sin(v*2.4+i*2);});
+ sirenLight.material.emissiveIntensity=.06; // silent all night: the point of the story
+ // wave wall + surge
+ const waveF=smooth(EV.s14+.4,EV.s15+1.8,v);
+ const surgeF=smooth(EV.s15+1.2,EV.s16+2.6,v);
+ waveWall.visible=townOn&&v>=EV.s14&&v<EV.s16+1;
+ waveFoam.visible=waveWall.visible;
+ if(waveWall.visible){const z=lerp(-540,150,ease(waveF));
+  waveWall.position.set(0,lerp(6,17,waveF),z);
+  waveFoam.position.set(0,lerp(30,44,waveF),z+9);
+  const p=waveWallGeo.attributes.position;
+  for(let i=0;i<p.count;i++){const bx=wwBase[i*3],by=wwBase[i*3+1];
+   p.setZ(i,Math.sin(bx*.02+v*3.2)*4.5+Math.cos(bx*.047+v*5)*2.4);
+   p.setY(i,by+Math.sin(bx*.016+v*2.6)*2.6*(by/34+.5));}
+  p.needsUpdate=true;waveWallGeo.computeVertexNormals();}
+ surge.visible=townOn&&surgeF>0;
+ if(surge.visible){surge.position.y=lerp(-26,7.5,ease(surgeF));
+  surge.position.z=lerp(-40,230,ease(surgeF));
+  const p=surge.geometry.attributes.position;
+  for(let i=0;i<p.count;i++){const bx=surgeBase[i*3],by=surgeBase[i*3+1];
+   p.setZ(i,Math.sin(bx*.02+v*2.8)*1.7+Math.cos(by*.03+v*2.2)*1.4);}
+  p.needsUpdate=true;surge.geometry.computeVertexNormals();}
+ boats.forEach((b,i)=>{if(b===patrol)return;
+  b.rotation.z=surgeF>0?Math.sin(v*1.8+i*2)*.24*surgeF:Math.sin(v*.9+i)*.02;
+  b.position.y=2+surgeF*6+Math.sin(v*1.4+i*1.7)*surgeF*2.2;});
+ palms.forEach((p,i)=>{p.rotation.z=surgeF>0?Math.sin(v*2.1+i)*.05*surgeF:Math.sin(v*.8+i)*.012;});
+ // people
+ townPeople.forEach((g,i)=>{const on=v>=EV.s6&&v<EV.s8;g.visible=on;if(!on)return;
+  if(i%3===0){const f=((v*.016+i*.13)%1);
+   place(g,TX+lerp(-520,520,f),3.4+Math.abs(Math.sin(v*6+g.userData.ph))*.5,238+(i%5)*13,Math.PI/2);
+   walkPose(g,v,.85,.7);}
+  else{place(g,TX-480+(i*47)%960,3.4,196+(i%4)*22,Math.sin(i*2.1)*.9-Math.PI/2*.4);idlePose(g,v);
+   if(i%4===1)g.userData.arms[1].rotation.x=-2.0+Math.sin(v*1.6+i)*.15;}});
+ audience.forEach((g,i)=>{const on=v>=EV.s7&&v<EV.s8;g.visible=on;if(!on)return;
+  const row=(i/9)|0,col=i%9;
+  place(g,TX+330+col*25+(row%2)*11,3.4,168-row*21,0);
+  idlePose(g,v,1.5);
+  g.position.y=3.4+Math.abs(Math.sin(v*3.4+g.userData.ph))*1.6;
+  if(i%3===0){g.userData.arms[0].rotation.x=-2.7+Math.sin(v*3.2+i)*.3;
+   g.userData.arms[1].rotation.x=-2.7+Math.cos(v*3.0+i)*.3;}});
+ runners.forEach((g,i)=>{const on=v>=EV.s15+1.2&&v<EV.s17;g.visible=on;if(!on)return;
+  const f=clamp(((v-(EV.s15+1.2))/9)+i*.018,0,1);
+  place(g,TX-420+(i*57)%840,3.4+Math.abs(Math.sin(v*8.6+g.userData.ph))*.8,
+   lerp(210,470,ease(f)),0);
+  walkPose(g,v,1.5,1.15);});
+ mourners.forEach((g,i)=>{const on=(v>=EV.s17&&v<EV.s19)||v>=EV.s23;g.visible=on;if(!on)return;
+  place(g,MX-260+(i*47)%520,3.4,330+(i%3)*34,Math.PI+Math.sin(i*1.9)*.4);
+  idlePose(g,v,.45);g.rotation.x=.1; // heads bowed toward candles/sea
+  if(i%4===0)g.userData.arms[0].rotation.x=-.7;});
+ flames.forEach(s=>{const on=v>=EV.s17&&v<EV.s19;
+  s.visible=on;if(!on)return;
+  const f=.82+.3*Math.sin(v*9+s.userData.ph)+.12*Math.sin(v*23+s.userData.ph*2);
+  s.scale.set(5.5*f,8.4*f,1);s.material.opacity=.7+.25*Math.sin(v*7+s.userData.ph);});
+ memorial.visible=(v>=EV.s17&&v<EV.s19)||v>=EV.s23;
+ // monitoring
+ buoy.visible=v>=EV.s20&&v<EV.s22;
+ if(buoy.visible){buoy.position.y=Math.sin(v*1.2)*2.2;
+  buoy.rotation.z=Math.sin(v*.9)*.07;buoy.rotation.x=Math.cos(v*.8)*.06;
+  buoyLight.material.emissiveIntensity=(Math.sin(v*4.4)>0)?1.8:.15;}
+ patrol.visible=v>=EV.s20&&v<EV.s22;
+ if(patrol.visible){const a=v*.07+2.4;
+  patrol.position.set(Math.cos(a)*520,2.5+Math.sin(v*1.3)*1.6,Math.sin(a)*520);
+  patrol.rotation.y=-a;patrol.rotation.z=Math.sin(v*1.1)*.04;}
+ // map
+ mapG.visible=v>=EV.s4&&v<EV.s5;
+ if(mapG.visible){mapPin.scale.setScalar(1+.3*Math.sin(v*6));
+  mapRings.forEach((r,i)=>{const f=((v-EV.s4)*.32+i/4)%1,s=1+f*2.8;
+   r.scale.set(s,s,1);r.material.opacity=.85*(1-f);});}
+ mistSprites.forEach(sp=>{const u=sp.userData,a=u.a+v*.004;
+  sp.position.x=Math.cos(a)*u.r;sp.position.z=Math.sin(a)*u.r;
+  sp.material.opacity=u.baseOp*(0.82+.3*Math.sin(v*.4+u.ph));});
+ overlay(v,t);
+ renderer.shadowMap.needsUpdate=(_fc++%3===0);
+ renderer.render(scene,camera);
+}
+window.renderAt=renderAt;window.ready=Promise.resolve();
+if(Q.get('t'))renderAt(+Q.get('t'));
+</script></body></html>
