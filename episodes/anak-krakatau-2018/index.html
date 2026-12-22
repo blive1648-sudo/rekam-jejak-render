@@ -409,8 +409,8 @@ const mapTex=tex(1024,1024,(x,w,h)=>{
   x.closePath();x.fill();x.stroke();}
  x.fillStyle='#fff';x.font='800 46px system-ui,sans-serif';x.textAlign='center';
  x.fillText('SELAT SUNDA',.52*w,.2*h);
- x.font='700 34px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.92)';
- x.fillText('SUMATERA',.17*w,.2*h);x.fillText('JAWA',.78*w,.82*h);
+ x.font='700 30px system-ui,sans-serif';x.fillStyle='rgba(255,255,255,.92)';
+ x.fillText('SUMATERA',.245*w,.2*h);x.fillText('JAWA',.685*w,.82*h);
  x.font='800 32px system-ui,sans-serif';x.fillStyle='#ffd21f';
  x.fillText('ANAK KRAKATAU',.42*w,.44*h);
  x.fillText('ANYER · CARITA',.66*w,.5*h);
@@ -433,7 +433,9 @@ const mistSprites=Array.from({length:18},()=>{const s=sprite(0xaebfcc,.10);
 // ---------- overlay ----------
 const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
 const x2=oc.getContext('2d');
-function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1,maxWidth=0){
+ if(maxWidth>0){x2.font=`${weight} ${size}px system-ui,sans-serif`;
+  const wdt=x2.measureText(s).width;if(wdt>maxWidth)size*=maxWidth/wdt;}
  x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
  x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
  x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
@@ -441,7 +443,7 @@ function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
  x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(8,14,20,.82)';
  x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
  x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
- lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+ lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha,800));}
 function pointerLabel(s,x,y,tx,ty,alpha,color='#ffd21f'){if(alpha<=0)return;
  x2.save();x2.globalAlpha=alpha;x2.strokeStyle=color;x2.lineWidth=4;
  x2.beginPath();x2.moveTo(x,y+34);x2.lineTo(tx,ty);x2.stroke();
@@ -498,7 +500,7 @@ function overlay(v,t){
  subtitle(v);
  if(v>=EV.s25){const a=smooth(EV.s25,EV.s25+1.1,v);
   x2.save();x2.fillStyle=`rgba(5,9,14,${.42*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
-  txt('ANAK KRAKATAU 2018',540,620,88,'#f6efe2','center',900,a);
+  txt('ANAK KRAKATAU 2018',540,620,88,'#f6efe2','center',900,a,900);
   txt('TSUNAMI TANPA GEMPA',540,742,56,'#ffd21f','center',800,a);
   txt('Visualisasi ilustratif,',540,906,50,'#ffd21f','center',600,a);
   txt('bukan rekonstruksi berskala.',540,982,50,'#ffd21f','center',600,a);
