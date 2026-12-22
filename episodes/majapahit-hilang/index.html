@@ -511,7 +511,12 @@ const sunDisc=sprite(0xffd9a0,.0,420);scene.add(sunDisc);
 // ---------- overlay ----------
 const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
 const x2=oc.getContext('2d');
-function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+// auto-fit: shrink font until measured width <= maxW, so text never clips the
+// 1080 frame even when the render machine's system font is wider than local
+function fitSize(s,size,weight,maxW){x2.font=`${weight} ${size}px system-ui,sans-serif`;
+const w=x2.measureText(s).width;return w>maxW?Math.max(20,Math.floor(size*maxW/w)):size;}
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1,maxW=920){
+size=fitSize(s,size,weight,maxW);
 x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
 x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
 x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
@@ -519,16 +524,18 @@ function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
 x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(16,12,8,.82)';
 x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
 x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
-lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+// card box is 90..990 wide: cap text at 800 so >=50px padding stays inside the card
+lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha,800));}
 function pointerLabel(s,x,y,tx,ty,alpha,color='#ffd21f'){if(alpha<=0)return;
 x2.save();x2.globalAlpha=alpha;x2.strokeStyle=color;x2.lineWidth=4;
 x2.beginPath();x2.moveTo(x,y+34);x2.lineTo(tx,ty);x2.stroke();
 x2.fillStyle=color;x2.beginPath();x2.arc(tx,ty,10,0,7);x2.fill();x2.restore();
-x2.save();x2.globalAlpha=alpha;x2.font='800 44px system-ui,sans-serif';
+const sz=fitSize(s,44,800,868);
+x2.save();x2.globalAlpha=alpha;x2.font=`800 ${sz}px system-ui,sans-serif`;
 const wdt=x2.measureText(s).width+52;x2.fillStyle='rgba(16,12,8,.8)';
 x2.beginPath();x2.roundRect(x-wdt/2,y-38,wdt,76,18);x2.fill();
 x2.strokeStyle='rgba(255,210,31,.85)';x2.lineWidth=3;x2.stroke();x2.restore();
-txt(s,x,y,44,'#f6efe2','center',800,alpha);}
+txt(s,x,y,sz,'#f6efe2','center',800,alpha);}
 const KEY=new Set(['majapahit','trowulan','mojokerto','penanggungan','welirang','anjasmara',
 'mongol','raden','wijaya','jayakatwang','hayam','wuruk','gajah','mada','sumpah','palapa',
 'nagarakretagama','mpu','prapanca','brantas','bajang','ratu','wringin','lawang','segaran',
@@ -539,15 +546,20 @@ if(!ph)return;
 let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
 const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
 const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
-x2.font='800 46px system-ui,sans-serif';
-const widths=words.map(w=>x2.measureText(w).width),gap=16;
-const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+let subSize=46,gap=16;
+x2.font=`800 ${subSize}px system-ui,sans-serif`;
+let widths=words.map(w=>x2.measureText(w).width);
+let total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+if(total>880){subSize=Math.max(28,Math.floor(46*880/total)); // pill padding 60, keep >=70px frame margin
+x2.font=`800 ${subSize}px system-ui,sans-serif`;
+widths=words.map(w=>x2.measureText(w).width);
+total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);}
 x2.save();x2.fillStyle='rgba(16,12,8,.7)';x2.beginPath();
 x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
 let cx=540-total/2;
 words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
 const key=KEY.has(w.toLowerCase());
-txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+txt(w,cx+widths[i]/2,1612,subSize,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
 cx+=widths[i]+gap;});}
 const CUTS=[EV.s3,EV.s5,EV.s7,EV.s9,EV.s11,EV.s14,EV.s16,EV.s18,EV.s19,EV.s21,EV.s22];
 function overlay(v,t){
@@ -555,9 +567,9 @@ x2.clearRect(0,0,1080,1920);
 if(v<EV.s3){const a=smooth(-1,-.2,v)*(1-smooth(EV.s2+1.2,EV.s3,v));
 const g=x2.createLinearGradient(0,0,0,880);g.addColorStop(0,`rgba(10,12,6,${.6*a})`);g.addColorStop(1,'rgba(10,12,6,0)');
 x2.fillStyle=g;x2.fillRect(0,0,1080,880);
-txt('98 WILAYAH,',540,296,104,'#f6efe2','center',900,a);
-txt('ISTANANYA HILANG?',540,428,96,'#ffd21f','center',900,a);
-txt('MAJAPAHIT · TROWULAN',540,556,42,'#e8dcc0','center',700,a);}
+txt('98 WILAYAH,',540,296,104,'#f6efe2','center',900,a,920);
+txt('ISTANANYA HILANG?',540,428,96,'#ffd21f','center',900,a,920);
+txt('MAJAPAHIT · TROWULAN',540,556,42,'#e8dcc0','center',700,a,920);}
 pointerLabel('TROWULAN · MOJOKERTO',540,360,540,880,win(v,EV.s3+1.4,EV.s4));
 card([['11 × 9 km',96,'#ffd21f'],['situs Trowulan · daftar tentatif UNESCO 2009',38,'#e8dcc0']],420,win(v,EV.s4+1.6,EV.s5));
 card([['1293',104,'#ffd21f'],['Raden Wijaya mengusir pasukan Mongol',40,'#e8dcc0']],420,win(v,EV.s5+2.0,EV.s6));
