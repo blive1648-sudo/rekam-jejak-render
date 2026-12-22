@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Gunung Agung 1963 — Upacara Seabad, Gunung Meletus · Rekam Jejak IDN</title>
+<style>html,body{margin:0;background:#181410;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const VO_OFFSET=1.0, DURATION=179.0, EV={"s1": 0.0, "s2": 7.102, "s3": 13.673, "s4": 20.285, "s5": 26.082, "s6": 30.617, "s7": 36.389, "s8": 43.211, "s9": 48.238, "s10": 54.136, "s11": 59.296, "s12": 65.138, "s13": 71.077, "s14": 75.698, "s15": 80.619, "s16": 86.436, "s17": 92.084, "s18": 97.323, "s19": 102.856, "s20": 108.087, "s21": 113.793, "s22": 119.356, "s23": 124.234, "s24": 129.92, "s25": 135.833, "s26": 140.777, "s27": 145.893, "s28": 151.396, "s29": 158.056, "s30": 164.024, "s31": 169.228};
+const RAW=`Bagaimana,0.000,0.432|jika,0.432,0.992|upacara,0.992,1.592|terbesar,1.592,2.112|seratus,2.112,2.712|tahun,2.712,2.992|sekali,2.992,3.452|justru,3.972,4.252|dimulai,4.252,4.692|saat,4.692,4.892|gunung,4.892,5.392|suci,5.392,5.672|meletus?,5.672,6.112/Ribuan,7.102,7.582|orang,7.582,7.842|berkumpul,7.842,8.462|di,8.462,8.622|Besakih,8.622,9.262|tetapi,9.762,10.202|lava,10.202,10.682|berhenti,10.682,11.202|beberapa,11.202,11.702|meter,11.702,12.022|dari,12.022,12.362|pura.,12.362,12.822/Mengapa,13.673,14.088|pura,14.088,14.508|itu,14.508,14.708|nyaris,14.708,15.268|tak,15.268,15.508|tersentuh,15.508,16.248|sementara,16.547,17.207|desa-desa,17.207,18.088|di,18.088,18.168|sekitarnya,18.168,18.668|hancur?,18.668,19.308/Mari,20.285,20.510|kita,20.510,20.730|bahas,20.730,21.170|soal,21.170,21.630|Gunung,21.630,21.990|Agung,21.990,22.470|tahun,22.470,22.850|seribu,22.850,23.050|sembilan,23.050,23.250|ratus,23.250,23.450|enam,23.450,23.650|puluh,23.650,23.850|tiga.,23.850,24.050/Gunung,26.082,26.527|Agung,26.527,27.007|gunung,27.267,27.627|tertinggi,27.627,28.327|dan,28.327,28.507|tersuci,28.507,29.207|di,29.207,29.467|Bali.,29.467,29.747/Di,30.617,30.889|lereng,30.889,31.369|barat,31.369,31.689|dayanya,31.689,32.209|berdiri,32.489,32.849|Besakih,32.849,33.509|pura,33.849,34.309|ibu,34.309,34.629|umat,34.629,34.969|Hindu,34.969,35.259|Bali.,35.259,35.549/Tahun,36.389,36.665|itu,36.665,36.925|Bali,36.925,37.485|menyiapkan,37.485,38.085|Eka,38.085,38.565|Dasa,38.565,38.955|Rudra,38.955,39.345|upacara,39.345,40.185|penyucian,40.185,40.765|seratus,40.765,41.145|tahun,41.145,41.705|sekali.,41.705,42.025/Namun,43.211,43.722|Agung,43.882,44.342|sudah,44.342,44.562|diam,44.562,44.902|sekitar,44.902,45.482|seratus,45.482,45.742|dua,45.742,46.002|puluh,46.002,46.262|tahun.,46.262,47.062/Pada,48.238,48.523|pertengahan,48.523,49.003|Februari,49.003,49.563|gempa,49.903,50.273|terasa,50.273,50.643|lalu,51.123,51.503|ledakan,51.503,52.143|terdengar,52.143,52.703|dari,52.703,52.863|kawah.,52.863,53.363/Lava,54.136,54.432|kental,54.432,54.892|mengalir,54.892,55.372|ke,55.372,55.472|utara,55.472,55.972|sejauh,55.972,56.832|tujuh,56.832,57.246|setengah,57.246,57.659|kilometer.,57.659,58.072/Sebagian,59.296,59.786|pemuka,59.786,60.146|agama,60.146,60.666|membaca,60.666,61.246|tanda,61.246,61.666|itu,61.666,62.006|dan,62.006,62.526|meminta,62.526,63.146|upacara,63.146,63.666|ditunda.,63.666,64.146/Tetapi,65.138,65.489|upacara,65.489,65.989|tetap,65.989,66.349|berjalan,66.349,66.969|sementara,66.969,67.949|abu,67.949,68.529|turun,68.529,68.989|di,68.989,69.169|halaman,69.169,69.509|pura.,69.509,69.989/Lalu,71.077,71.437|pada,71.437,71.737|tujuh,71.737,72.104|belas,72.104,72.470|Maret,72.470,72.837|Agung,72.857,73.317|meletus,73.317,73.677|sangat,73.677,74.217|dahsyat.,74.217,74.857/Kolom,75.698,76.005|abunya,76.005,76.345|naik,76.345,76.805|sembilan,76.805,77.115|belas,77.115,77.425|sampai,77.425,78.145|dua,78.145,78.485|puluh,78.485,78.825|enam,78.825,79.165|kilometer.,79.165,79.505/Awan,80.619,80.936|panas,80.936,81.316|meluncur,81.316,81.916|menuruni,81.916,82.396|lembah,82.396,82.836|menghancurkan,82.836,83.956|desa-desa,83.956,84.556|di,84.556,84.696|Bali,84.696,84.916|timur.,84.916,85.396/Hujan,86.436,86.848|deras,86.848,87.248|mengubah,87.248,87.808|abu,87.808,88.028|lepas,88.028,88.628|menjadi,88.628,89.288|lahar,89.288,90.128|yang,90.128,90.308|mematikan.,90.308,90.968/Enam,92.084,92.235|belas,92.235,92.405|Mei,92.405,92.865|letusan,93.205,93.545|kedua,93.545,93.965|kembali,94.225,94.725|meluncurkan,94.725,95.345|awan,95.345,95.705|panas.,95.705,96.205/Catatan,97.323,97.734|resmi,97.734,98.154|menyebut,98.154,98.614|lebih,98.974,99.334|dari,99.334,99.674|seribu,99.674,100.194|seratus,100.194,100.714|orang,100.714,101.254|meninggal.,101.254,101.954/Perkiraan,102.856,103.348|lain,103.348,103.588|mencapai,103.588,104.348|sekitar,104.348,105.028|seribu,105.028,105.408|sembilan,105.408,105.788|ratus,105.788,106.168|jiwa.,106.168,107.108/Angka,108.087,108.583|pastinya,108.583,109.163|berbeda,109.163,110.083|tetapi,110.183,110.603|dukanya,110.603,111.503|tidak,111.503,111.763|pernah,111.763,112.143|kecil.,112.143,112.663/Di,113.793,113.985|tengah,113.985,114.305|kehancuran,114.305,114.905|itu,114.905,115.225|Besakih,115.465,116.205|berdiri,116.205,116.725|nyaris,116.725,117.405|tanpa,117.405,117.865|kerusakan.,117.865,118.425/Aliran,119.356,119.686|lava,119.686,120.006|melewatinya,120.006,120.786|kadang,121.226,121.626|hanya,121.626,121.886|beberapa,121.886,122.526|meter,122.526,122.746|saja.,122.746,123.186/Secara,124.234,124.624|geologi,124.624,125.324|Besakih,125.484,126.044|berada,126.044,126.444|di,126.444,126.664|punggungan,126.664,127.484|di,127.484,127.744|antara,127.744,128.244|lembah-lembah.,128.244,129.124/Lava,129.920,130.346|dan,130.346,130.546|awan,130.546,130.846|panas,130.846,131.206|mengikuti,131.206,131.646|lembah,131.646,132.106|sehingga,132.226,132.826|terbelah,132.826,133.506|melewati,133.506,133.946|kedua,133.946,134.286|sisinya.,134.286,134.786/Bagi,135.833,136.135|warga,136.135,136.415|Bali,136.415,136.775|keselamatan,137.215,137.775|itu,137.775,138.175|tanda,138.175,138.955|para,138.955,139.315|dewa.,139.315,139.895/Kuasa,140.777,141.125|itu,141.125,141.325|ditunjukkan,141.325,142.105|tetapi,142.365,142.845|pura,142.845,143.325|leluhur,143.325,143.785|tidak,143.785,144.185|dihancurkan.,144.185,144.945/Dua,145.893,146.176|penjelasan,146.176,146.696|hidup,146.696,146.956|berdampingan,146.956,147.676|satu,147.916,148.196|dari,148.196,148.456|ilmu,148.456,148.856|satu,149.236,149.576|dari,149.576,149.876|iman.,149.876,150.316/Eka,151.396,151.668|Dasa,151.668,151.978|Rudra,151.978,152.458|digelar,152.458,152.958|penuh,152.958,153.298|lagi,153.298,153.618|tahun,153.618,154.318|seribu,154.318,154.541|sembilan,154.541,154.765|ratus,154.765,154.988|tujuh,154.988,155.211|puluh,155.211,155.435|sembilan.,155.435,155.658/Agung,158.056,158.467|mengingatkan,158.467,159.087|kita,159.087,159.427|gunung,159.987,160.347|suci,160.347,160.687|pun,160.687,160.947|tetap,160.947,161.627|gunung,161.627,162.067|api,162.067,162.407|aktif.,162.407,162.947/Ikuti,164.024,164.426|Rekam,164.426,165.006|Jejak,165.006,165.366|IDN,165.366,165.906|untuk,165.906,166.326|kisah,166.326,166.846|nyata,166.846,167.146|Indonesia,167.146,167.586|berikutnya.,167.586,168.306/Visualisasi,169.228,169.968|ilustratif,169.968,170.888|bukan,170.888,171.328|rekonstruksi,171.328,172.348|berskala.,172.348,172.948`;
+const PHRASES=RAW.split('/').map(p=>{const words=p.split('|').map(x=>{const a=x.split(',');return{w:a[0],s:+a[1],e:+a[2]};});return{words,s:words[0].s,e:words[words.length-1].e};});
+const O=VO_OFFSET,Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1);
+const W=1080,H=1920,RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.28;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xd8dcc8,0.00034);
+const camera=new THREE.PerspectiveCamera(46,W/H,0.3,9000);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,f)=>a+(b-a)*f;
+const smooth=(a,b,x)=>{const f=clamp((x-a)/(b-a),0,1);return f*f*(3-2*f);};
+const win=(v,a,b,f=.6)=>smooth(a,a+f,v)*(1-smooth(b-f,b,v));
+const ease=f=>f*f*(3-2*f);
+let seed=17031963;const rng=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const C=h=>new THREE.Color(h);
+const sun=new THREE.DirectionalLight(0xffe2b0,3.0);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-420,right:420,top:420,bottom:-420,near:1,far:2400});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xe2eef2,0x5a5a48,1.3);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xbcd8e8,.45);fill.position.set(360,300,560);scene.add(fill);
+const craterLight=new THREE.PointLight(0xff7a26,0,1500,1.5);craterLight.position.set(0,380,-520);scene.add(craterLight);
+const lavaLight=new THREE.PointLight(0xff6a1e,0,700,1.6);lavaLight.position.set(0,60,-60);scene.add(lavaLight);
+const skyU={top:{value:C(0x3a5a86)},mid:{value:C(0xbcd4de)},bot:{value:C(0xf2ddb4)},sunDir:{value:new THREE.Vector3(-.66,.34,-.5).normalize()},sunCol:{value:C(0xffd9a0)}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(3600,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 top,mid,bot,sunCol;uniform vec3 sunDir;varying vec3 vP;
+void main(){vec3 d=normalize(vP);float h=d.y;
+vec3 c=h>0.04?mix(mid,top,pow(smoothstep(.04,.62,h),.72)):mix(bot,mid,smoothstep(-.18,.04,h));
+float s=max(dot(d,sunDir),0.);
+c+=sunCol*(pow(s,240.)*1.25+pow(s,16.)*.17);
+gl_FragColor=vec4(c,1.);}`}));scene.add(skyDome);
+// ---------- procedural textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function speckle(x,w,h,n,cols,s0,s1){for(let i=0;i<n;i++){x.globalAlpha=.1+rng()*.45;x.fillStyle=cols[(rng()*cols.length)|0];
+const s=s0+rng()*(s1-s0);x.beginPath();x.ellipse(rng()*w,rng()*h,s,s*.62,rng()*3,0,7);x.fill();}x.globalAlpha=1;}
+const stoneTex=tex(256,256,(x,w,h)=>{x.fillStyle='#6a5f52';x.fillRect(0,0,w,h);
+for(let y=0;y<h;y+=32){for(let bx=((y/32)%2)*32-32;bx<w;bx+=64){
+x.fillStyle=['#756857','#61564a','#7d7060','#584e42'][(rng()*4)|0];x.fillRect(bx+2,y+2,60,28);
+x.fillStyle='rgba(0,0,0,.35)';x.fillRect(bx+2,y+26,60,4);}}
+speckle(x,w,h,2600,['#8a7c68','#4a4036','#9a8c74'],1,4);
+// carved scroll hints
+x.strokeStyle='rgba(30,24,18,.5)';x.lineWidth=3;
+for(let i=0;i<7;i++){x.beginPath();x.arc(28+i*36,128+((i%2)*36-18),13,0,5.2);x.stroke();}},2,2);
+const darkStoneTex=tex(256,256,(x,w,h)=>{x.fillStyle='#4a423a';x.fillRect(0,0,w,h);
+for(let y=0;y<h;y+=26){for(let bx=((y/26)%2)*26-26;bx<w;bx+=52){
+x.fillStyle=['#544a40','#403830','#5c5146'][(rng()*3)|0];x.fillRect(bx+2,y+2,48,22);}}
+speckle(x,w,h,2200,['#6a5e50','#332c26'],1,4);},2,2);
+const thatchTex=tex(256,256,(x,w,h)=>{x.fillStyle='#3d2f22';x.fillRect(0,0,w,h);
+for(let i=0;i<2600;i++){const px=rng()*w,py=rng()*h,l=18+rng()*36;
+x.strokeStyle=['rgba(122,96,62,.8)','rgba(70,54,36,.9)','rgba(160,128,84,.55)','rgba(46,36,24,.9)'][(rng()*4)|0];
+x.lineWidth=1.6;x.beginPath();x.moveTo(px,py);x.lineTo(px+(rng()-.5)*5,py+l);x.stroke();}
+for(let y=42;y<h;y+=52){x.fillStyle='rgba(16,12,8,.55)';x.fillRect(0,y,w,7);
+x.fillStyle='rgba(190,158,104,.35)';x.fillRect(0,y+7,w,3);}},3,2);
+const tileTex=tex(256,256,(x,w,h)=>{x.fillStyle='#7c4030';x.fillRect(0,0,w,h);
+for(let y=0;y<h;y+=18){x.fillStyle=y%36?'#8a4a34':'#6e3828';x.fillRect(0,y,w,15);
+x.fillStyle='rgba(36,16,10,.5)';x.fillRect(0,y+14,w,4);
+for(let cx=(y/18%2)*16;cx<w;cx+=32){x.fillStyle='rgba(36,16,10,.35)';x.fillRect(cx,y,3,15);}}
+speckle(x,w,h,1100,['#9a5c42','#5c2e20'],1,4);},3,2);
+const wallTex=tex(256,256,(x,w,h)=>{x.fillStyle='#e6dbc2';x.fillRect(0,0,w,h);
+speckle(x,w,h,900,['rgba(130,104,70,.22)','rgba(255,252,240,.45)'],1,5);
+x.fillStyle='#6a4a30';x.fillRect(0,0,w,14);x.fillRect(0,h-16,w,16);
+for(const wx of[36,156]){x.fillStyle='#5a3d28';x.fillRect(wx,52,56,96);
+x.fillStyle='#2c3840';x.fillRect(wx+7,59,42,82);
+x.fillStyle='rgba(190,220,235,.7)';x.fillRect(wx+11,64,15,34);
+x.strokeStyle='#5a3d28';x.lineWidth=5;x.beginPath();x.moveTo(wx+28,54);x.lineTo(wx+28,146);x.stroke();}
+x.fillStyle='#4a3423';x.fillRect(104,158,48,98);x.fillStyle='#c9a24d';
+x.beginPath();x.arc(140,210,4,0,7);x.fill();});
+const groundTex=tex(1024,1024,(x,w,h)=>{x.fillStyle='#6d8a52';x.fillRect(0,0,w,h);
+const cols=['#77975a','#5f7f4a','#86a564','#6f8f57','#97a86a','#7d9a5e'];
+for(let i=0;i<190;i++){x.fillStyle=cols[(rng()*cols.length)|0];x.globalAlpha=.7+rng()*.3;
+x.fillRect(rng()*w,rng()*h,50+rng()*180,40+rng()*130);}
+x.globalAlpha=1;speckle(x,w,h,9000,['#4e6c3c','#93b272','#5d7c48'],1,6);},9,9);
+const ashGroundTex=tex(512,512,(x,w,h)=>{x.fillStyle='#8a8478';x.fillRect(0,0,w,h);
+speckle(x,w,h,7000,['#767064','#9c968a','#625c52','#a8a294'],1,6);},6,6);
+const rockTex=tex(512,512,(x,w,h)=>{x.fillStyle='#5d6a52';x.fillRect(0,0,w,h);
+// gullies running down-slope (vertical streaks)
+for(let i=0;i<150;i++){const px=rng()*w;x.strokeStyle=['rgba(52,64,44,.75)','rgba(88,104,70,.7)','rgba(70,66,58,.8)','rgba(110,124,88,.55)'][(rng()*4)|0];
+x.lineWidth=2+rng()*7;x.beginPath();x.moveTo(px,rng()*h*.3);
+x.bezierCurveTo(px+(rng()-.5)*36,h*.4,px+(rng()-.5)*36,h*.7,px+(rng()-.5)*50,h);x.stroke();}
+speckle(x,w,h,6000,['#4a5a40','#7c8c64','#66604f'],1,5);},6,3);
+const lavaTex=tex(256,256,(x,w,h)=>{x.fillStyle='#2a1408';x.fillRect(0,0,w,h);
+for(let i=0;i<90;i++){const px=rng()*w,py=rng()*h;
+const g=x.createRadialGradient(px,py,1,px,py,14+rng()*30);
+g.addColorStop(0,'rgba(255,214,110,.95)');g.addColorStop(.4,'rgba(255,110,26,.85)');g.addColorStop(1,'rgba(120,30,6,0)');
+x.fillStyle=g;x.beginPath();x.arc(px,py,44,0,7);x.fill();}
+for(let i=0;i<130;i++){x.fillStyle='rgba(24,12,8,.85)';
+x.beginPath();x.ellipse(rng()*w,rng()*h,4+rng()*13,3+rng()*8,rng()*3,0,7);x.fill();}},1,6);
+const softTex=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.fillRect(0,0,w,h);});
+softTex.wrapS=softTex.wrapT=THREE.ClampToEdgeWrapping;
+const std=o=>new THREE.MeshStandardMaterial(o);
+const M=c=>std({color:c,roughness:.92});
+function shadowed(m){m.castShadow=true;m.receiveShadow=true;return m;}
+const stoneMat=std({map:stoneTex,roughness:.96});
+const darkStoneMat=std({map:darkStoneTex,roughness:.97});
+const thatchMat=std({map:thatchTex,roughness:1});
+const tileMat=std({map:tileTex,roughness:.95});
+const wallMat=std({map:wallTex,roughness:.94});
+const trunkMat=M(0x5a4230);
+// ---------- terrain: plain, ridge (Besakih), valleys, rice terraces, hills ----------
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),std({map:groundTex,roughness:1}));
+ground.rotation.x=-Math.PI/2;ground.position.set(0,-.3,-60);ground.receiveShadow=true;scene.add(ground);
+// ash blanket that fades in over the plain (opacity by era)
+const ashBlanket=new THREE.Mesh(new THREE.PlaneGeometry(1500,1200),
+ std({map:ashGroundTex,roughness:1,transparent:true,opacity:0}));
+ashBlanket.rotation.x=-Math.PI/2;ashBlanket.position.set(0,.12,-40);ashBlanket.receiveShadow=true;scene.add(ashBlanket);
+// ridge running north-south under Besakih (the interfluve that splits the flows)
+const ridge=new THREE.Group();scene.add(ridge);
+for(let i=0;i<7;i++){const z=250-i*78,wdt=210-i*13,hgt=7+i*4.6;
+ const seg=shadowed(new THREE.Mesh(new THREE.BoxGeometry(wdt,hgt,86),std({map:groundTex,roughness:1,color:0xb9c4a2})));
+ seg.position.set(0,hgt/2-.4,z);ridge.add(seg);
+ const lip=new THREE.Mesh(new THREE.BoxGeometry(wdt+4,2.2,88),darkStoneMat);
+ lip.position.set(0,hgt+.4,z);lip.receiveShadow=true;ridge.add(lip);}
+function ridgeY(z){return clamp(7+((250-z)/78)*4.6,6,36);}
+// valley floors east & west (darker, where flows run)
+for(const sx of[-1,1]){const val=new THREE.Mesh(new THREE.PlaneGeometry(240,980),
+  std({map:groundTex,roughness:1,color:0x8fa07c}));
+ val.rotation.x=-Math.PI/2;val.position.set(sx*265,.05,-30);val.receiveShadow=true;scene.add(val);}
+// rice terraces foreground east/west (stepped, water glints)
+const terraceMats=[0x7fae56,0x93bc62,0x6f9e4e,0xa8c476].map(c=>std({color:c,roughness:.75}));
+for(const sx of[-1,1])for(let i=0;i<6;i++){
+ const wdt=190-i*16;const step=shadowed(new THREE.Mesh(new THREE.BoxGeometry(wdt,3.2,34),terraceMats[i%4]));
+ step.position.set(sx*(300-i*9),1.4+i*3.1,330-i*36);scene.add(step);
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(wdt-8,26),
+  std({color:0xbcd8dc,roughness:.15,metalness:.35,transparent:true,opacity:.5}));
+ water.rotation.x=-Math.PI/2;water.position.set(sx*(300-i*9),3.15+i*3.1,330-i*36);scene.add(water);}
+// distant hills + sister peaks
+function hill(x,z,r,h,col){const geo=new THREE.ConeGeometry(r,h,30,4),p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){const px=p.getX(i),py=p.getY(i),pz=p.getZ(i);
+  if(py<h*.48){const j=1+Math.sin(Math.atan2(pz,px)*5+x)*.1;p.setX(i,px*j);p.setZ(i,pz*j);}}
+ geo.computeVertexNormals();
+ const m=shadowed(new THREE.Mesh(geo,std({map:rockTex,roughness:1,color:col})));
+ m.position.set(x,h/2-6,z);scene.add(m);return m;}
+hill(-880,-420,520,300,0x9db08e);hill(920,-380,560,330,0x93a888);
+hill(-1050,180,460,210,0xa8b898);hill(1080,220,480,225,0xa2b294);
+hill(-620,-860,640,380,0x8a9c84);hill(700,-900,680,400,0x84987e);
+// ---------- Gunung Agung: sacred stratovolcano ----------
+const volcano=new THREE.Group();volcano.position.set(0,0,-560);scene.add(volcano);
+{const geo=new THREE.ConeGeometry(430,380,96,24),p=geo.attributes.position,cols=[];
+ const cLow=C(0x5d7c4c),cMid=C(0x6a6a58),cHigh=C(0x7a7268),cTop=C(0x8a7c6e);
+ for(let i=0;i<p.count;i++){const px=p.getX(i),py=p.getY(i),pz=p.getZ(i);
+  const f=clamp((py+190)/380,0,1),ang=Math.atan2(pz,px);
+  const gully=1+Math.sin(ang*26+Math.sin(ang*7)*2.2)*.028*(1-f*.5)+Math.sin(ang*61)*.012;
+  if(f<.985){p.setX(i,px*gully);p.setZ(i,pz*gully);}
+  // crater bowl near apex
+  if(f>.93){const d=Math.hypot(px,pz);p.setY(i,py-Math.max(0,(46-d))*.55);}
+  const c=f<.42?cLow.clone().lerp(cMid,f/.42):(f<.75?cMid.clone().lerp(cHigh,(f-.42)/.33):cHigh.clone().lerp(cTop,(f-.75)/.25));
+  cols.push(c.r,c.g,c.b);}
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
+ geo.computeVertexNormals();
+ const cone=shadowed(new THREE.Mesh(geo,std({map:rockTex,vertexColors:true,roughness:1})));
+ cone.position.y=184;volcano.add(cone);
+ const craterRim=new THREE.Mesh(new THREE.TorusGeometry(34,5,10,36),std({map:darkStoneTex,roughness:1,color:0xa89888}));
+ craterRim.rotation.x=Math.PI/2;craterRim.position.y=347;craterRim.scale.set(.92,1,.6);volcano.add(craterRim);}
+const craterLava=new THREE.Mesh(new THREE.CircleGeometry(26,30),
+ new THREE.MeshBasicMaterial({color:0xff7a26}));
+craterLava.rotation.x=-Math.PI/2;craterLava.position.set(0,352,-560);craterLava.scale.set(1.25,.85,1);scene.add(craterLava);
+// ---------- lava ribbons (split flows + north flow) ----------
+function lavaRibbon(points,width){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+ const seg=64,pos=[],uv=[],idx=[];
+ for(let i=0;i<=seg;i++){const f=i/seg,c=curve.getPoint(f),tan=curve.getTangent(f);
+  const side=new THREE.Vector3(-tan.z,0,tan.x).normalize();
+  const wdt=width*(0.55+0.75*f)*(1+Math.sin(f*22)*.14);
+  pos.push(c.x-side.x*wdt,c.y,c.z-side.z*wdt,c.x+side.x*wdt,c.y,c.z+side.z*wdt);
+  uv.push(0,f*7,1,f*7);
+  if(i<seg){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geo.setIndex(idx);geo.computeVertexNormals();
+ const mat=std({map:lavaTex.clone(),emissive:0xff5a14,emissiveMap:lavaTex,emissiveIntensity:1.15,
+  roughness:.9,transparent:true,opacity:0});
+ mat.map.needsUpdate=true;
+ const m=new THREE.Mesh(geo,mat);m.receiveShadow=true;scene.add(m);return m;}
+// two flows split around the Besakih ridge (payoff visual)
+const lavaEast=lavaRibbon([[38,300,-520],[120,190,-420],[205,95,-300],[248,26,-150],[262,4,10],[252,3,190],[238,3,360]],17);
+const lavaWest=lavaRibbon([[-38,300,-520],[-125,185,-415],[-210,92,-295],[-252,24,-145],[-266,4,15],[-256,3,195],[-242,3,365]],17);
+// north-slope flow (Feb 1963, seen from the side)
+const lavaNorth=lavaRibbon([[30,345,-585],[150,265,-640],[285,175,-680],[420,95,-705],[560,34,-720],[700,8,-730]],15);
+// lahar river (east valley, brown flood)
+const lahar=lavaRibbon([[215,60,-330],[262,16,-180],[292,5,-20],[300,4,150],[292,4,330]],21);
+lahar.material=std({map:ashGroundTex,roughness:.55,color:0x5f4630,transparent:true,opacity:0});
+const laharRocks=[];
+for(let i=0;i<16;i++){const r=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(2.2+rng()*3.4,0),darkStoneMat));
+ r.userData={f:rng(),lane:(rng()-.5)*22,spin:rng()*6};scene.add(r);laharRocks.push(r);}
+const laharCurve=new THREE.CatmullRomCurve3([[215,62,-330],[262,18,-180],[292,7,-20],[300,6,150],[292,6,330]].map(p=>new THREE.Vector3(...p)));
+// measure line: lava edge a few metres from temple wall (hook + s22)
+const measureG=new THREE.Group();scene.add(measureG);
+{const lineMat=new THREE.MeshBasicMaterial({color:0xffd21f});
+ const bar=new THREE.Mesh(new THREE.BoxGeometry(46,1.1,1.1),lineMat);
+ bar.position.set(128,ridgeY(60)+4,60);measureG.add(bar);
+ for(const dx of[-23,23]){const tick=new THREE.Mesh(new THREE.BoxGeometry(1.1,9,1.1),lineMat);
+  tick.position.set(128+dx,ridgeY(60)+4,60);measureG.add(tick);}}
+// ---------- Pura Besakih: terraces, split gate, meru towers, bale, penjor ----------
+const temple=new THREE.Group();scene.add(temple);
+function box(w,h,d,mat,x,y,z,parent=temple,ry=0){const m=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat));
+ m.position.set(x,y,z);m.rotation.y=ry;parent.add(m);return m;}
+// six courtyards ascending toward the mountain
+const courtY=[];
+for(let i=0;i<6;i++){const z=196-i*62,wdt=196-i*15,y=ridgeY(z)+2+i*1.6;courtY.push(y);
+ box(wdt,4.5,64,stoneMat,0,y-2.2,z);                       // terrace platform
+ box(wdt,7,3.2,darkStoneMat,0,y+1.2,z+31);                 // front retaining wall
+ box(3.2,6,62,darkStoneMat,-wdt/2,y+.8,z);box(3.2,6,62,darkStoneMat,wdt/2,y+.8,z);
+ // courtyard floor (stone slabs)
+ const fl=new THREE.Mesh(new THREE.PlaneGeometry(wdt-6,58),std({map:stoneTex,roughness:.97,color:0xcabfa8}));
+ fl.rotation.x=-Math.PI/2;fl.position.set(0,y+.06,z);fl.receiveShadow=true;temple.add(fl);
+ // central stair to next terrace
+ for(let s=0;s<6;s++)box(20,1.5,4.6,darkStoneMat,0,y+.4+s*1.05,z-30-s*3.4);}
+// candi bentar (split gate) on main axis, lower + upper
+function splitGate(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);temple.add(g);
+ for(const sx of[-1,1]){let wdt=15*s,yy=0;
+  for(let i=0;i<7;i++){const hgt=(9-i*.55)*s;
+   const seg=shadowed(new THREE.Mesh(new THREE.BoxGeometry(wdt,hgt,13*s),i%2?darkStoneMat:stoneMat));
+   seg.position.set(sx*(7.5*s+wdt/2-.4*s),yy+hgt/2,0);g.add(seg);
+   // carved wing flare
+   const wing=shadowed(new THREE.Mesh(new THREE.BoxGeometry(3.4*s,hgt*.8,14.5*s),darkStoneMat));
+   wing.position.set(sx*(7.5*s+wdt+1.2*s),yy+hgt/2,0);g.add(wing);
+   yy+=hgt;wdt*=.86;}
+  const fin=shadowed(new THREE.Mesh(new THREE.ConeGeometry(3.2*s,7*s,6),darkStoneMat));
+  fin.position.set(sx*10.5*s,yy+3.2*s,0);g.add(fin);}
+ // guardian statues flanking
+ for(const sx of[-1,1]){const st=new THREE.Group();st.position.set(sx*26*s,0,7*s);g.add(st);
+  const base=shadowed(new THREE.Mesh(new THREE.BoxGeometry(6*s,3*s,6*s),darkStoneMat));base.position.y=1.5*s;st.add(base);
+  const body=shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(2.5*s,3.6*s,4,10),darkStoneMat));body.position.y=6.4*s;st.add(body);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(2.1*s,12,10),darkStoneMat);head.position.y=11.4*s;st.add(head);
+  const crown=shadowed(new THREE.Mesh(new THREE.ConeGeometry(2.2*s,4.4*s,8),darkStoneMat));crown.position.y=14.6*s;st.add(crown);}
+ return g;}
+splitGate(0,courtY[0],222,1.15);
+splitGate(0,courtY[3],196-3*62+30,.92);
+splitGate(0,courtY[5],196-5*62+30,.8);
+// meru towers: tiered thatch roofs over stone shrine
+function meru(x,y,z,tiers,s=1){const g=new THREE.Group();g.position.set(x,y,z);temple.add(g);
+ const base=shadowed(new THREE.Mesh(new THREE.BoxGeometry(15*s,10*s,15*s),darkStoneMat));base.position.y=5*s;g.add(base);
+ const door=new THREE.Mesh(new THREE.BoxGeometry(5*s,7.5*s,.8),M(0x2c2016));door.position.set(0,4.4*s,7.6*s);g.add(door);
+ const step=shadowed(new THREE.Mesh(new THREE.BoxGeometry(8*s,1.6*s,4.5*s),stoneMat));step.position.set(0,.8*s,9.4*s);g.add(step);
+ let yy=10*s,wdt=19*s;
+ for(let i=0;i<tiers;i++){const hgt=4.6*s;
+  const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(wdt*.74,hgt,4,1),thatchMat));
+  roof.rotation.y=Math.PI/4;roof.position.y=yy+hgt/2;g.add(roof);
+  const eave=new THREE.Mesh(new THREE.BoxGeometry(wdt,1.1*s,wdt),M(0x4a3826));
+  eave.position.y=yy+.4*s;g.add(eave);
+  yy+=hgt*.82;wdt*=.855;}
+ const fin=new THREE.Mesh(new THREE.SphereGeometry(1.5*s,10,8),std({color:0xc9a24d,roughness:.4,metalness:.6}));
+ fin.position.y=yy+1.4*s;g.add(fin);
+ return g;}
+meru(0,courtY[5],196-5*62-8,11,1.18);            // main 11-tier meru
+meru(-52,courtY[4],196-4*62-6,9,.95);
+meru(52,courtY[4],196-4*62-6,9,.95);
+meru(-62,courtY[3],196-3*62-4,7,.85);
+meru(62,courtY[3],196-3*62-4,7,.85);
+meru(-44,courtY[2],196-2*62-2,5,.75);
+meru(44,courtY[2],196-2*62-2,5,.75);
+meru(-70,courtY[1],196-62,5,.68);
+meru(70,courtY[1],196-62,5,.68);
+// bale pavilions (open, thatch hip roof)
+function bale(x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;temple.add(g);
+ const floor=shadowed(new THREE.Mesh(new THREE.BoxGeometry(26*s,2.2*s,19*s),stoneMat));floor.position.y=1.1*s;g.add(floor);
+ for(const[px,pz]of[[-11,-7.5],[11,-7.5],[-11,7.5],[11,7.5],[0,-7.5],[0,7.5]]){
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.85*s,.95*s,11*s,9),trunkMat);
+  post.position.set(px*s,7.4*s,pz*s);post.castShadow=true;g.add(post);}
+ const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(21*s,9*s,4,1),thatchMat));
+ roof.rotation.y=Math.PI/4;roof.scale.set(1.18,1,.88);roof.position.y=17.2*s;g.add(roof);
+ const ridge2=new THREE.Mesh(new THREE.BoxGeometry(12*s,1.6*s,3*s),M(0x4a3826));
+ ridge2.position.y=21.6*s;g.add(ridge2);return g;}
+bale(-58,courtY[0],186,1);bale(58,courtY[0],186,1);
+bale(-66,courtY[2],196-2*62+12,.9);bale(66,courtY[2],196-2*62+12,.9);
+bale(-38,courtY[5],196-5*62+10,.8);bale(38,courtY[5],196-5*62+10,.8);
+// penjor: curved bamboo poles with hanging ornaments along the axis
+const penjors=[];
+function penjor(x,y,z,s=1,flip=1){const g=new THREE.Group();g.position.set(x,y,z);temple.add(g);
+ const pts=[];for(let i=0;i<=10;i++){const f=i/10;
+  pts.push(new THREE.Vector3(flip*Math.pow(f,2.4)*17*s,f*46*s,0));}
+ const pole=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),20,.55*s,7),M(0xb8a06a));
+ pole.castShadow=true;g.add(pole);
+ const cols=[0xe8c84a,0xd86a8a,0x7ab86a,0xf2e8d8,0xe88a3a];
+ for(let i=0;i<9;i++){const f=.3+i*.082,px=flip*Math.pow(f,2.4)*17*s,py=f*46*s;
+  const orn=new THREE.Mesh(new THREE.ConeGeometry(1.5*s,4.6*s,7),M(cols[i%5]));
+  orn.rotation.x=Math.PI;orn.position.set(px,py-2.6*s,0);g.add(orn);
+  const leaf=new THREE.Mesh(new THREE.BoxGeometry(.5*s,6.5*s,1.7*s),M(0xc8b878));
+  leaf.position.set(px+flip*1.6*s,py-3.4*s,0);leaf.rotation.z=flip*.24;g.add(leaf);}
+ const base=shadowed(new THREE.Mesh(new THREE.BoxGeometry(4.4*s,3.4*s,4.4*s),darkStoneMat));
+ base.position.y=1.7*s;g.add(base);
+ g.userData.ph=rng()*9;penjors.push(g);return g;}
+for(let i=0;i<5;i++){const z=214-i*56,y=ridgeY(z)+2;
+ penjor(-34,y,z,1,-1);penjor(34,y,z,1,1);}
+// tedung ceremonial umbrellas + banten offering towers in courtyards
+const offerings=[];
+function offering(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);temple.add(g);
+ const tray=new THREE.Mesh(new THREE.CylinderGeometry(3.4*s,2.6*s,.9*s,12),M(0xc8a86a));
+ tray.position.y=.6*s;g.add(tray);
+ const cols=[0xf2d84b,0xe86a9a,0xf6f0e2,0x7ab86a,0xe88a3a,0xc84a6a];
+ for(let i=0;i<4;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry((2.5-i*.48)*s,2.6*s,11),M(cols[(i+((x*7)|0))%6]));
+  cone.position.y=(1.8+i*2.1)*s;cone.castShadow=true;g.add(cone);}
+ const top=new THREE.Mesh(new THREE.SphereGeometry(.85*s,9,8),M(0xf2d84b));
+ top.position.y=10.4*s;g.add(top);offerings.push(g);return g;}
+for(let i=0;i<26;i++){const ci=(rng()*6)|0,z=196-ci*62+(rng()-.5)*38;
+ offering((rng()-.5)*120,courtY[ci]+.2,z,.8+rng()*.55);}
+function tedung(x,y,z,col){const g=new THREE.Group();g.position.set(x,y,z);temple.add(g);
+ const pole=new THREE.Mesh(new THREE.CylinderGeometry(.4,.5,26,8),trunkMat);pole.position.y=13;g.add(pole);
+ const canopy=shadowed(new THREE.Mesh(new THREE.ConeGeometry(9.5,5.5,18,1,true),std({color:col,roughness:.85,side:THREE.DoubleSide})));
+ canopy.position.y=27.5;g.add(canopy);
+ const fringe=new THREE.Mesh(new THREE.CylinderGeometry(9.5,9.5,2.6,18,1,true),std({color:0xf2d84b,roughness:.9,side:THREE.DoubleSide}));
+ fringe.position.y=24.6;g.add(fringe);return g;}
+tedung(-24,courtY[5],196-5*62+16,0xf2d84b);tedung(24,courtY[5],196-5*62+16,0xf6f0e2);
+tedung(-30,courtY[3],196-3*62+18,0xc84a4a);tedung(30,courtY[3],196-3*62+18,0xf2d84b);
+tedung(-26,courtY[0],206,0xf6f0e2);tedung(26,courtY[0],206,0xc84a4a);
+// ---------- Balinese village houses (east + west valleys) ----------
+const houses=[];
+function house(x,z,ry,s=1){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);
+ const base=shadowed(new THREE.Mesh(new THREE.BoxGeometry(19*s,3*s,16*s),darkStoneMat));base.position.y=1.5*s;g.add(base);
+ const wallM=wallMat.clone();
+ const walls=shadowed(new THREE.Mesh(new THREE.BoxGeometry(16.5*s,9.5*s,13.5*s),wallM));walls.position.y=7.6*s;g.add(walls);
+ const roofM=(rng()<.55?thatchMat:tileMat).clone();
+ const roof=shadowed(new THREE.Mesh(new THREE.ConeGeometry(15.5*s,8.5*s,4,1),roofM));
+ roof.rotation.y=Math.PI/4;roof.scale.set(1.15,1,.95);roof.position.y=16.6*s;g.add(roof);
+ const porch=shadowed(new THREE.Mesh(new THREE.BoxGeometry(15*s,.8*s,6*s),roofM));
+ porch.position.set(0,9.6*s,9.4*s);porch.rotation.x=.18;g.add(porch);
+ for(const px of[-6.4,6.4]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.5*s,.5*s,9*s,8),trunkMat);
+  post.position.set(px*s,4.5*s,11.8*s);g.add(post);}
+ const gateL=shadowed(new THREE.Mesh(new THREE.BoxGeometry(2.6*s,7*s,2.6*s),darkStoneMat));
+ gateL.position.set(-5*s,3.5*s,15*s);g.add(gateL);
+ const gateR=gateL.clone();gateR.position.x=5*s;g.add(gateR);
+ const rec={g,x,z,wallM,roofM,roof,ashAt:rng(),roofY:20*s};
+ houses.push(rec);return rec;}
+for(let i=0;i<44;i++){const east=i<28;
+ const x=east?215+rng()*230:-(215+rng()*210),z=-260+rng()*560;
+ if(Math.abs(z-60)<26&&Math.abs(Math.abs(x)-262)<34)continue; // keep lava lane clear
+ house(x,z,(rng()-.5)*.7+(east?-.5:.5),.8+rng()*.45);}
+// small village shrine + bridge over lahar river (east)
+{const shrine=new THREE.Group();shrine.position.set(196,0,120);scene.add(shrine);
+ const b=shadowed(new THREE.Mesh(new THREE.BoxGeometry(9,12,9),darkStoneMat));b.position.y=6;shrine.add(b);
+ const r=shadowed(new THREE.Mesh(new THREE.ConeGeometry(8.4,6,4,1),thatchMat));
+ r.rotation.y=Math.PI/4;r.position.y=15;shrine.add(r);}
+const bridge=new THREE.Group();bridge.position.set(298,0,60);scene.add(bridge);
+{const deck=shadowed(new THREE.Mesh(new THREE.BoxGeometry(64,2.4,11),M(0x8a7a68)));
+ deck.position.y=8;bridge.add(deck);
+ for(const dx of[-26,0,26]){const pier=shadowed(new THREE.Mesh(new THREE.BoxGeometry(5,9,9),darkStoneMat));
+  pier.position.set(dx,3.6,0);bridge.add(pier);}
+ for(const dz of[-5,5]){const rail=new THREE.Mesh(new THREE.BoxGeometry(64,1.1,.7),trunkMat);
+  rail.position.set(0,11.4,dz);bridge.add(rail);
+  for(let i=0;i<9;i++){const post=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,3.4,7),trunkMat);
+   post.position.set(-30+i*7.5,9.8,dz);bridge.add(post);}}}
+// ---------- trees: frangipani, palms, tropical multi-blob ----------
+const trees=[];
+function frangipani(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+ const crown=new THREE.Group();g.add(crown);
+ for(let i=0;i<6;i++){const a=i/6*Math.PI*2+rng();
+  const br=new THREE.Mesh(new THREE.CylinderGeometry(.42*s,.85*s,8.5*s,7),M(0x7a6a58));
+  br.position.set(Math.cos(a)*2.6*s,5.6*s,Math.sin(a)*2.6*s);
+  br.rotation.z=Math.cos(a)*.62;br.rotation.x=-Math.sin(a)*.62;br.castShadow=true;crown.add(br);
+  const blob=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(3.4*s,1),M(i%2?0x4e7a3e:0x5d8a46)));
+  blob.position.set(Math.cos(a)*5.6*s,9.6*s,Math.sin(a)*5.6*s);blob.scale.y=.72;crown.add(blob);
+  for(let k=0;k<5;k++){const fl=new THREE.Mesh(new THREE.SphereGeometry(.5*s,7,6),M(k%2?0xf6f0e2:0xf2d84b));
+   fl.position.set(Math.cos(a)*5.6*s+(rng()-.5)*5*s,(10.6+rng()*1.6)*s,Math.sin(a)*5.6*s+(rng()-.5)*5*s);crown.add(fl);}}
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.95*s,1.4*s,5.5*s,9),M(0x7a6a58));
+ trunk.position.y=2.7*s;trunk.castShadow=true;g.add(trunk);
+ g.userData={crown,ph:rng()*9};trees.push(g);return g;}
+function palm(x,y,z,s=1,lean=.16){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+ const crown=new THREE.Group();let px=0,py=0;
+ for(let i=0;i<6;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry((.62-i*.06)*s,(.72-i*.06)*s,5.2*s,8),M(0x8a7a62));
+  px+=lean*2.4*s;py+=4.9*s;seg.position.set(px,py,0);seg.rotation.z=-lean;seg.castShadow=true;g.add(seg);}
+ crown.position.set(px+lean*2*s,py+2.6*s,0);g.add(crown);
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
+  const frond=new THREE.Mesh(new THREE.PlaneGeometry(13*s,2.3*s),
+   std({color:i%2?0x4e7a3e:0x5f9450,roughness:.9,side:THREE.DoubleSide}));
+  frond.position.set(Math.cos(a)*5.8*s,-Math.abs(Math.sin(a))*1.2*s,Math.sin(a)*5.8*s);
+  frond.rotation.y=-a;frond.rotation.z=.5;frond.castShadow=true;crown.add(frond);}
+ for(let i=0;i<5;i++){const nut=new THREE.Mesh(new THREE.SphereGeometry(.85*s,8,7),M(0x6a7a3a));
+  nut.position.set((rng()-.5)*2.4*s,-1.2*s,(rng()-.5)*2.4*s);crown.add(nut);}
+ g.userData={crown,ph:rng()*9};trees.push(g);return g;}
+function blobTree(x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.8*s,1.3*s,10*s,8),trunkMat);
+ trunk.position.y=5*s;trunk.castShadow=true;g.add(trunk);
+ const crown=new THREE.Group();g.add(crown);
+ const greens=[0x4e7a3e,0x5d8a46,0x42703a,0x6a9a50];
+ for(let i=0;i<6;i++){const r=(4.4+rng()*3.4)*s;
+  const blob=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),M(greens[(rng()*4)|0])));
+  blob.position.set((rng()-.5)*8*s,(12+rng()*5.5)*s,(rng()-.5)*8*s);blob.scale.y=.82;crown.add(blob);}
+ g.userData={crown,ph:rng()*9};trees.push(g);return g;}
+for(let i=0;i<12;i++){const ci=(rng()*6)|0;
+ frangipani((rng()<.5?-1:1)*(52+rng()*36),courtY[ci],196-ci*62+(rng()-.5)*40,.85+rng()*.4);}
+for(let i=0;i<34;i++){const east=rng()<.55;
+ palm(east?190+rng()*300:-(190+rng()*280),0,-300+rng()*640,.85+rng()*.6,(rng()-.5)*.4);}
+for(let i=0;i<56;i++){const x=(rng()-.5)*1050,z=-420+rng()*820;
+ if(Math.abs(x)<150&&z>-180&&z<300)continue;
+ if(Math.abs(Math.abs(x)-262)<40)continue;
+ blobTree(x,0,z,.7+rng()*.8);}
+for(let i=0;i<14;i++)blobTree((rng()-.5)*760,0,-330-rng()*90,1+rng()*.7); // forest at mountain foot
+// ---------- memorial: candles, dupa, petals (foreground west terrace) ----------
+const memorial=new THREE.Group();memorial.position.set(-150,0,300);scene.add(memorial);
+const candleFlames=[];
+{const slab=shadowed(new THREE.Mesh(new THREE.BoxGeometry(120,3,64),darkStoneMat));
+ slab.position.y=1.5;memorial.add(slab);
+ const back=shadowed(new THREE.Mesh(new THREE.BoxGeometry(120,16,4),stoneMat));
+ back.position.set(0,10,-30);memorial.add(back);
+ for(let r=0;r<4;r++)for(let i=0;i<16;i++){
+  const cx=-52+i*6.9+(r%2)*3,cz=-16+r*11;
+  const candle=new THREE.Mesh(new THREE.CylinderGeometry(.85,.95,3.6+rng()*2.4,9),M(0xf2e8d2));
+  candle.position.set(cx,4.8,cz);memorial.add(candle);
+  const fl=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffb84e,transparent:true,opacity:.95,depthWrite:false,blending:THREE.AdditiveBlending}));
+  fl.position.set(cx,8.1+rng(),cz);fl.scale.set(2.6,3.8,1);fl.userData.ph=rng()*9;
+  memorial.add(fl);candleFlames.push(fl);}
+ for(let i=0;i<90;i++){const petal=new THREE.Mesh(new THREE.CircleGeometry(.9+rng()*.8,7),
+   M([0xf6f0e2,0xf2d84b,0xe8a8c0][i%3]));
+  petal.rotation.x=-Math.PI/2;petal.position.set((rng()-.5)*110,3.15,(rng()-.5)*54);memorial.add(petal);}}
+// ---------- map set (ONE brief shot): Bali island, Agung-Besakih-Karangasem ----------
+const mapG=new THREE.Group();mapG.position.set(9000,0,0);scene.add(mapG);
+const mapTex=tex(1024,1024,(x,w,h)=>{x.fillStyle='#bcd4dc';x.fillRect(0,0,w,h);
+ speckle(x,w,h,1600,['#a8c4d2','#cfe2e8'],1,6);
+ // Bali island silhouette (stylised, east peak)
+ x.fillStyle='#e9e0c6';x.strokeStyle='#8a7a5c';x.lineWidth=7;x.beginPath();
+ const pts=[[120,470],[210,400],[330,352],[470,330],[610,338],[740,300],[850,330],[920,420],[905,520],[820,600],[700,648],[560,672],[420,660],[290,622],[185,562],[128,515]];
+ x.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))x.lineTo(p[0],p[1]);x.closePath();x.fill();x.stroke();
+ // green highlands east
+ x.fillStyle='rgba(110,150,90,.5)';x.beginPath();x.ellipse(735,455,150,105,-.3,0,7);x.fill();
+ x.fillStyle='rgba(110,150,90,.35)';x.beginPath();x.ellipse(470,465,190,80,.15,0,7);x.fill();
+ // Agung triangle + Besakih + Karangasem dots
+ x.fillStyle='#6a4a30';x.beginPath();x.moveTo(742,368);x.lineTo(792,452);x.lineTo(692,452);x.closePath();x.fill();
+ x.fillStyle='#ff7a26';x.beginPath();x.arc(742,380,13,0,7);x.fill();
+ const dot=(px,py,col,r=15)=>{x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();
+  x.strokeStyle='#fff8ec';x.lineWidth=5;x.stroke();};
+ dot(712,486,'#c8102e',17);dot(838,528,'#20304a',14);
+ x.strokeStyle='rgba(200,16,46,.75)';x.lineWidth=6;x.setLineDash([16,12]);
+ x.beginPath();x.moveTo(712,486);x.lineTo(838,528);x.stroke();x.setLineDash([]);
+ x.textAlign='center';
+ x.fillStyle='#20304a';x.font='900 74px system-ui,sans-serif';x.fillText('BALI',430,250);
+ x.font='900 52px system-ui,sans-serif';x.fillStyle='#5a3a20';x.fillText('GUNUNG AGUNG',700,322);
+ x.font='900 50px system-ui,sans-serif';x.fillStyle='#8a1420';x.fillText('BESAKIH',640,560);
+ x.font='800 44px system-ui,sans-serif';x.fillStyle='#20304a';x.fillText('KARANGASEM',790,618);
+ x.font='700 38px system-ui,sans-serif';x.fillStyle='#3c5a6e';x.fillText('Bali timur · lereng barat daya',512,760);});
+mapTex.wrapS=mapTex.wrapT=THREE.ClampToEdgeWrapping;
+{const board=new THREE.Mesh(new THREE.PlaneGeometry(560,560),std({map:mapTex,roughness:.85}));
+ board.rotation.x=-Math.PI/2.6;board.position.y=60;mapG.add(board);
+ const frame=new THREE.Mesh(new THREE.BoxGeometry(578,578,7),M(0x6a4a30));
+ frame.rotation.x=-Math.PI/2.6;frame.position.set(0,56,-9);mapG.add(frame);}
+const mapPin=new THREE.Mesh(new THREE.SphereGeometry(10,16,12),new THREE.MeshBasicMaterial({color:0xffd21f}));
+mapPin.position.set(96,92,26);mapG.add(mapPin);
+// ---------- people (generic faceless silhouettes, Balinese dress) ----------
+const SKINS=[0x8a5f43,0x9a6f4e,0x7c533a,0xa87a56];
+function person(o={}){const g=new THREE.Group();
+ const skin=M(o.skin??SKINS[(rng()*4)|0]),top=M(o.top??0xf2ecd8);
+ const legs=[];
+ for(const sx of[-.52,.52]){const leg=new THREE.Group();leg.position.set(sx,3.35,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.44,2.35,3,8),skin);
+  limb.position.y=-1.55;limb.castShadow=true;leg.add(limb);
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(.72,.34,1.5),skin);
+  foot.position.set(0,-3.18,.34);leg.add(foot);g.add(leg);legs.push(leg);}
+ if(o.sarong!==null){const skirt=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.18,1.66,2.95,14,1,true),M(o.sarong??0x6a3a2c)));
+  skirt.position.y=2.85;g.add(skirt);
+  const belt=new THREE.Mesh(new THREE.TorusGeometry(1.2,.22,6,16),M(o.belt??0xf2d84b));
+  belt.rotation.x=Math.PI/2;belt.position.y=4.3;g.add(belt);}
+ const torso=shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(1.08,1.7,4,12),top));
+ torso.position.y=5.15;torso.scale.set(1.12,1,.82);g.add(torso);
+ if(o.sash){const sash=new THREE.Mesh(new THREE.BoxGeometry(.8,3.2,.3),M(o.sash));
+  sash.position.set(-.34,5.25,.86);sash.rotation.z=.62;g.add(sash);}
+ const arms=[];
+ for(const sx of[-1.34,1.34]){const arm=new THREE.Group();arm.position.set(sx,6.05,0);
+  const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.38,2.05,3,8),o.bareArms?skin:top);
+  limb.position.y=-1.35;limb.castShadow=true;arm.add(limb);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.42,9,8),skin);
+  hand.position.y=-2.72;arm.add(hand);
+  arm.rotation.z=sx<0?.13:-.13;g.add(arm);arms.push(arm);}
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.92,14,12),skin);
+ head.position.y=7.55;head.castShadow=true;g.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.95,14,10,0,7,0,Math.PI/2.05),M(0x1e1a16));
+ hair.position.y=7.6;g.add(hair);
+ if(o.udeng){const hb=new THREE.Mesh(new THREE.TorusGeometry(.96,.34,8,18),M(o.udeng));
+  hb.rotation.x=Math.PI/2-.18;hb.position.y=7.95;g.add(hb);
+  const knot=new THREE.Mesh(new THREE.ConeGeometry(.42,1.1,8),M(o.udeng));
+  knot.position.set(.62,8.6,.3);knot.rotation.z=-.5;g.add(knot);}
+ if(o.bun){const bun=new THREE.Mesh(new THREE.SphereGeometry(.54,10,8),M(0x1e1a16));
+  bun.position.set(0,8.3,-.7);g.add(bun);
+  const flower=new THREE.Mesh(new THREE.SphereGeometry(.34,8,7),M(0xf2d84b));
+  flower.position.set(.55,8.45,-.55);g.add(flower);}
+ if(o.headTray){const tray=new THREE.Group();
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.4,.5,12),M(0xc8a86a));tray.add(plate);
+  const cols=[0xf2d84b,0xe86a9a,0xf6f0e2,0x7ab86a];
+  for(let i=0;i<3;i++){const cone=new THREE.Mesh(new THREE.ConeGeometry(1.35-i*.36,1.5,10),M(cols[i%4]));
+   cone.position.y=.9+i*1.15;tray.add(cone);}
+  tray.position.y=9.1;g.add(tray);}
+ if(o.bundle){const b=shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.55,12,10),M(o.bundle)));
+  b.scale.set(1.15,.92,.8);b.position.set(0,7.6,-1.25);g.add(b);}
+ if(o.bag){const bag=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.9,.8),M(o.bag));
+  bag.position.set(1.55,4.5,-.3);bag.rotation.z=.16;g.add(bag);}
+ if(o.bell){const bell=new THREE.Mesh(new THREE.ConeGeometry(.55,1.3,10),std({color:0xc9a24d,roughness:.35,metalness:.65}));
+  bell.rotation.x=Math.PI;bell.position.set(0,-3,.5);arms[1].add(bell);}
+ g.scale.setScalar(o.s??.82);
+ g.userData.legs=legs;g.userData.arms=arms;g.userData.ph=rng()*9;
+ scene.add(g);return g;}
+function walkPose(g,v,speed=1,amp=1){const u=g.userData,f=Math.sin(v*6.4*speed+u.ph);
+ u.legs[0].rotation.x=f*.82*amp;u.legs[1].rotation.x=-f*.82*amp;
+ u.arms[0].rotation.x=-f*.62*amp;u.arms[1].rotation.x=f*.62*amp;g.rotation.x=.07*amp;}
+function idlePose(g,v,amp=1){const u=g.userData;
+ u.legs[0].rotation.x*=.8;u.legs[1].rotation.x*=.8;
+ u.arms[0].rotation.x=Math.sin(v*1.4+u.ph)*.12*amp;
+ u.arms[1].rotation.x=Math.cos(v*1.25+u.ph)*.12*amp;g.rotation.x=0;}
+function prayPose(g,v){const u=g.userData;idlePose(g,v,.35);
+ u.arms[0].rotation.x=-2.25+Math.sin(v*1.1+u.ph)*.07;
+ u.arms[1].rotation.x=-2.25+Math.cos(v*1.1+u.ph)*.07;
+ u.arms[0].rotation.z=.42;u.arms[1].rotation.z=-.42;}
+function place(g,x,y,z,ry){g.position.set(x,y,z);g.rotation.y=ry;}
+const SARONGS=[0x6a3a2c,0x37474f,0x71563a,0x4a3a52,0x54432e,0x7a2e3a,0x2e4a3a];
+// ceremony crowd (white tops, sarongs, udeng / buns, head trays)
+const crowd=[];
+for(let i=0;i<52;i++){const woman=i%2===0;
+ crowd.push(person({top:i%5===4?0xe8dcc0:0xf6f0e2,sarong:SARONGS[i%7],
+  belt:[0xf2d84b,0xc84a6a,0xe88a3a][i%3],sash:woman?[0xf2d84b,0xe86a9a,0xc84a6a][i%3]:null,
+  udeng:woman?null:0xf6f0e2,bun:woman,headTray:woman&&i%4===0,
+  s:i%11===10?.54:.78+rng()*.1}));}
+// pemangku (priests, all white, bells)
+const priests=[];
+for(let i=0;i<6;i++)priests.push(person({top:0xfaf6ea,sarong:0xf2ecd8,belt:0xf2d84b,
+ udeng:0xfaf6ea,bell:i%2===0,bareArms:true,s:.84}));
+// villagers (fleeing / watching / mourning)
+const villagers=[];
+for(let i=0;i<34;i++){const woman=i%3===0;
+ villagers.push(person({top:[0xe4dcc8,0x7a8a7a,0x9a6a52,0x5d7290,0xb8a888,0x8a5a5a][i%6],
+  sarong:SARONGS[(i+2)%7],udeng:woman?null:[0xf2ecd8,0xc8b898][i%2],bun:woman,
+  bundle:i%2===0?[0xc8b898,0x9a7a5c,0x7a8a9a][i%3]:null,bag:i%4===3?0x8a5a34:null,
+  s:i%9===8?.54:.78+rng()*.09}));}
+// ---------- eruption particles: ash column, fountain, embers, ash fall, rain ----------
+function points(n,size,color,opacity,additive=false){const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+ const p=new THREE.Points(geo,new THREE.PointsMaterial({color,size,map:softTex,transparent:true,
+  opacity,depthWrite:false,blending:additive?THREE.AdditiveBlending:THREE.NormalBlending,sizeAttenuation:true}));
+ scene.add(p);return p;}
+const ashSprites=[];
+for(let i=0;i<64;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+  color:i%3?0x655c56:0x7a7068,transparent:true,opacity:0,depthWrite:false}));
+ sp.userData={ph:rng(),a:rng()*6.28,r:rng(),sp:.75+rng()*.6};scene.add(sp);ashSprites.push(sp);}
+const ashWarm=[];
+for(let i=0;i<30;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+  color:0x8a6a58,transparent:true,opacity:0,depthWrite:false}));
+ sp.userData={ph:rng(),a:rng()*6.28,r:rng(),sp:.9+rng()*.7};scene.add(sp);ashWarm.push(sp);}
+const FOUNTAIN=520,fountain=points(FOUNTAIN,5.2,0xffb84e,.95,true);
+const fountainSeed=Array.from({length:FOUNTAIN},()=>({ph:rng(),a:rng()*6.28,rad:rng()}));
+const EMBERS=700,embers=points(EMBERS,3.4,0xffb84e,.85,true);
+const emberSeed=Array.from({length:EMBERS},()=>({x:(rng()-.5)*760,z:-420+rng()*700,ph:rng(),sp:.05+rng()*.09}));
+const ASHFALL=1100,ashFall=points(ASHFALL,3.6,0xa8a294,.55);
+const ashSeed=Array.from({length:ASHFALL},()=>({x:(rng()-.5)*900,z:-420+rng()*760,ph:rng(),sp:.5+rng()}));
+const RAIN=1300,rain=points(RAIN,4.6,0xcfe2ee,.7);
+const rainSeed=Array.from({length:RAIN},()=>({x:60+rng()*620,z:-320+rng()*700,ph:rng(),sp:1.6+rng()}));
+// pyroclastic cloud rolling down east valley
+const pyroSprites=[];
+for(let i=0;i<42;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,
+  color:i%3?0x6a6058:0x7d7268,transparent:true,opacity:0,depthWrite:false}));
+ sp.userData={ph:rng(),lane:(rng()-.5)*130,h:rng()};scene.add(sp);pyroSprites.push(sp);}
+const pyroCurve=new THREE.CatmullRomCurve3([[60,300,-500],[190,170,-390],[270,80,-260],[305,34,-110],[318,22,60],[310,20,230]].map(p=>new THREE.Vector3(...p)));
+const blastFlash=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd9a0,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+blastFlash.position.set(0,395,-560);blastFlash.scale.set(720,520,1);scene.add(blastFlash);
+const lightning=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xdce8ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+lightning.position.set(90,640,-560);lightning.scale.set(420,300,1);scene.add(lightning);
+// birds + mist
+const birds=[];
+for(let i=0;i<9;i++){const b=new THREE.Group();
+ for(const sx of[-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(5.4,.18,1.7),M(0x3a4048));
+  wing.position.x=sx*2.7;b.add(wing);}
+ b.userData={r:260+rng()*240,h:150+rng()*70,sp:.02+rng()*.016,ph:rng()*9};
+ scene.add(b);birds.push(b);}
+const mistSprites=[];
+for(let i=0;i<14;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xf2e8d8,transparent:true,opacity:0,depthWrite:false}));
+ sp.userData={x:(rng()-.5)*800,z:-260+rng()*560,ph:rng()*9,base:150+rng()*130};
+ scene.add(sp);mistSprites.push(sp);}
+// dupa incense wisps at temple + memorial
+const dupaSprites=[];
+for(let i=0;i<18;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xe8e2d8,transparent:true,opacity:0,depthWrite:false}));
+ const atMem=i>=12;
+ sp.userData={x:atMem?-150+(rng()-.5)*90:(rng()-.5)*110,
+  y:atMem?8:courtY[(rng()*6)|0]+6,z:atMem?300+(rng()-.5)*36:196-((rng()*6)|0)*62+(rng()-.5)*34,
+  ph:rng(),sp:.1+rng()*.08};
+ scene.add(sp);dupaSprites.push(sp);}
+// ---------- overlay ----------
+const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
+const x2=oc.getContext('2d');
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+ x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
+ x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
+ x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
+function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
+ x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(10,12,20,.82)';
+ x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
+ x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
+ lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+function pointer(label,x,y,alpha){if(alpha<=0)return;
+ x2.save();x2.globalAlpha=alpha;x2.strokeStyle='#ffd21f';x2.lineWidth=4;
+ x2.beginPath();x2.moveTo(x,y+26);x2.lineTo(x,y+86);x2.stroke();
+ x2.fillStyle='#ffd21f';x2.beginPath();x2.arc(x,y+94,9,0,7);x2.fill();x2.restore();
+ txt(label,x,y,40,'#ffd21f','center',900,alpha);}
+const KEY=new Set(['besakih','lava','pura','agung','eka','dasa','rudra','gempa','kawah','februari','maret','mei','kolom','abu','awan','panas','lahar','meninggal','jiwa','geologi','punggungan','lembah','dewa','iman','ilmu','upacara','meletus','seratus','ribu','kilometer','meter']);
+function subtitle(v){
+ let ph=null;for(const p of PHRASES){if(v>=p.s-.05&&v<=p.e+.35)ph=p;}
+ if(!ph)return;
+ let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
+ const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
+ const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
+ x2.font='800 46px system-ui,sans-serif';
+ const widths=words.map(w=>x2.measureText(w).width),gap=16;
+ const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+ x2.save();x2.fillStyle='rgba(8,10,18,.7)';x2.beginPath();
+ x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
+ let cx=540-total/2;
+ words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
+  const key=KEY.has(w.toLowerCase());
+  txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+  cx+=widths[i]+gap;});}
+function overlay(v,t){
+ x2.clearRect(0,0,1080,1920);
+ if(v<EV.s4){const a=smooth(-1,-.2,v)*(1-smooth(EV.s4-.9,EV.s4,v));
+  const g=x2.createLinearGradient(0,0,0,880);g.addColorStop(0,`rgba(8,6,16,${.58*a})`);g.addColorStop(1,'rgba(8,6,16,0)');
+  x2.fillStyle=g;x2.fillRect(0,0,1080,880);
+  txt('UPACARA SEABAD,',540,292,96,'#f6efe2','center',900,a);
+  txt('GUNUNG MELETUS',540,414,96,'#ffd21f','center',900,a);
+  txt('BESAKIH · BALI · 1963',540,540,44,'#f0d8c0','center',700,a);}
+ card([['GUNUNG AGUNG',88,'#ffd21f'],['gunung tertinggi & tersuci di Bali',42,'#d8ecdc']],430,win(v,EV.s5+.5,EV.s6));
+ card([['EKA DASA RUDRA',84,'#ffd21f'],['upacara penyucian · 100 tahun sekali',42,'#d8ecdc']],430,win(v,EV.s7+.5,EV.s8));
+ card([['FEBRUARI 1963',88,'#ffd21f'],['gempa, lalu ledakan dari kawah',42,'#d8ecdc']],430,win(v,EV.s9+.5,EV.s10));
+ card([['7,5 KM',96,'#ffd21f'],['lava kental mengalir ke utara',44,'#d8ecdc']],430,win(v,EV.s10+.5,EV.s11));
+ card([['17 MARET 1963',88,'#ffd21f'],['letusan dahsyat Gunung Agung',42,'#d8ecdc']],430,win(v,EV.s13+.4,EV.s14));
+ card([['19–26 KM',100,'#ffd21f'],['tinggi kolom abu',46,'#d8ecdc']],430,win(v,EV.s14+.4,EV.s15));
+ card([['16 MEI 1963',88,'#ffd21f'],['letusan kedua',44,'#d8ecdc']],430,win(v,EV.s17+.4,EV.s18));
+ card([['>1.100 RESMI',84,'#ffd21f'],['~1.900 perkiraan lain · angka berbeda',40,'#d8ecdc']],430,win(v,EV.s18+.5,EV.s21));
+ pointer('BEBERAPA METER',700,360,win(v,EV.s22+.4,EV.s23));
+ pointer('PUNGGUNGAN',430,340,win(v,EV.s23+.4,EV.s24));
+ pointer('LEMBAH',800,420,win(v,EV.s23+.4,EV.s24));
+ card([['1979',100,'#ffd21f'],['Eka Dasa Rudra digelar penuh lagi',42,'#d8ecdc']],430,win(v,EV.s28+.5,EV.s29));
+ if(v>=EV.s4&&v<EV.s31)txt('ILUSTRASI · PENYEDERHANAAN',540,118,30,'rgba(246,239,226,.85)','center',600,.9);
+ subtitle(v);
+ if(v>=EV.s31){const a=smooth(EV.s31,EV.s31+1.1,v);
+  x2.save();x2.fillStyle=`rgba(6,8,16,${.52*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
+  txt('GUNUNG AGUNG 1963',540,600,84,'#f6efe2','center',900,a);
+  txt('UPACARA SEABAD, GUNUNG MELETUS',540,706,46,'#ffd21f','center',800,a);
+  txt('Visualisasi ilustratif,',540,892,50,'#ffd21f','center',600,a);
+  txt('bukan rekonstruksi berskala.',540,968,50,'#ffd21f','center',600,a);
+  txt('Ikuti Rekam Jejak IDN',540,1112,44,'#f6efe2','center',800,a);
+  txt('untuk kisah nyata Indonesia berikutnya',540,1178,37,'#d8ecdc','center',600,a);
+  txt('Sumber: Smithsonian GVP · Self & Rampino 2012',540,1304,31,'#d8cbb2','center',500,a);
+  txt('PVMBG/MAGMA ESDM · Oregon State Volcano World',540,1352,31,'#d8cbb2','center',500,a);}
+ const marks=[['UPACARA',150,EV.s7],['MELETUS',420,EV.s13],['KORBAN',690,EV.s18],['BESAKIH SELAMAT',905,EV.s21]];
+ x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
+ x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
+ marks.forEach(([d,mx,vt])=>{x2.fillStyle=v>=vt?'#ffd21f':'rgba(246,239,226,.55)';
+  x2.beginPath();x2.arc(mx,1821,9,0,7);x2.fill();
+  txt(d,mx,1774,29,v>=vt?'#ffd21f':'#c8d8cc','center',800,.95);});
+ let fade=0;for(let i=2;i<=31;i++){const d=Math.abs(v-EV['s'+i]);if(d<.26)fade=Math.max(fade,1-d/.26);}
+ const dm=Math.abs(v-(EV.s6+2.6));if(dm<.26)fade=Math.max(fade,1-dm/.26);
+ if(fade>0){x2.fillStyle=`rgba(4,4,10,${fade*.92})`;x2.fillRect(0,0,1080,1920);}
+}
+// ---------- camera shots [v0,v1,pos0,pos1,look0,look1] ----------
+const SHOTS=[
+ [-1,EV.s2,[152,84,438],[112,72,398],[0,58,-140],[0,55,-150]],                 // hook: Besakih+ceremony, Agung erupting
+ [EV.s2,EV.s3,[300,66,300],[248,52,252],[60,26,40],[70,24,30]],                  // lava stops metres from temple wall
+ [EV.s3,EV.s4,[-215,80,420],[-150,66,372],[0,52,-90],[0,50,-110]],               // crowd + temple, question
+ [EV.s4,EV.s5,[-150,66,372],[-235,96,300],[0,50,-110],[0,80,-300]],              // bridge orbit temple->mountain
+ [EV.s5,EV.s6,[372,168,120],[308,144,28],[0,185,-560],[0,195,-560]],             // Agung hero
+ [EV.s6,EV.s6+2.6,[9000-80,800,880],[9000+60,740,820],[9000,30,-20],[9000-4,36,-24]], // map brief 2.6s
+ [EV.s6+2.6,EV.s7,[120,42,392],[86,34,348],[0,34,150],[0,36,120]],               // Besakih split gate
+ [EV.s7,EV.s8,[-128,58,300],[-92,48,258],[10,34,60],[6,36,30]],                  // ceremony courtyard, offerings
+ [EV.s8,EV.s9,[395,120,215],[335,104,150],[0,180,-560],[0,195,-560]],            // quiet 120 years, thin smoke
+ [EV.s9,EV.s10,[300,300,-120],[248,272,-190],[0,345,-560],[0,350,-560]],         // crater explosions, tremor
+ [EV.s10,EV.s11,[640,305,-975],[565,268,-905],[170,135,-645],[185,128,-650]],      // north lava flow 7,5 km
+ [EV.s11,EV.s12,[-110,52,320],[-80,44,282],[0,36,110],[0,38,80]],                // pemangku dilemma
+ [EV.s12,EV.s13,[96,40,330],[70,34,292],[-6,34,120],[-4,36,90]],                 // ash on offerings
+ [EV.s13,EV.s14,[235,120,520],[180,102,462],[0,110,-260],[0,120,-280]],          // PEAK eruption wide, shake
+ [EV.s14,EV.s15,[330,210,190],[272,300,120],[0,330,-560],[0,470,-560]],          // ash column 19-26 km tilt
+ [EV.s15,EV.s16,[560,105,330],[492,88,272],[285,26,-60],[292,24,-90]],           // pyroclastic down east valley, village
+ [EV.s16,EV.s17,[472,68,332],[418,57,282],[304,10,92],[302,9,74]],              // rain + lahar river + bridge
+ [EV.s17,EV.s18,[-255,115,505],[-200,98,452],[0,105,-260],[0,115,-280]],         // second eruption 16 Mei
+ [EV.s18,EV.s19,[-150,58,520],[-150,46,468],[-150,16,300],[-150,15,300]],        // memorial wide, mourners
+ [EV.s19,EV.s20,[-96,30,402],[-118,24,378],[-158,10,300],[-162,9,298]],          // candles close
+ [EV.s20,EV.s21,[-215,44,455],[-188,38,420],[-150,14,300],[-148,15,302]],        // petals, dawn grief
+ [EV.s21,EV.s22,[300,165,470],[238,138,415],[0,44,-40],[0,42,-60]],              // Besakih intact amid ash aerial
+ [EV.s22,EV.s23,[258,54,212],[218,45,182],[74,24,50],[80,23,46]],                // lava edge metres from wall
+ [EV.s23,EV.s24,[430,235,430],[362,205,372],[0,30,-60],[0,28,-80]],              // ridge between valleys labels
+ [EV.s24,EV.s25,[-420,245,455],[-352,212,400],[0,30,-60],[0,28,-80]],            // flows split both sides
+ [EV.s25,EV.s26,[-150,72,380],[-112,60,338],[0,52,-20],[0,54,-40]],              // morning light, prayer
+ [EV.s26,EV.s27,[132,66,300],[98,56,262],[0,58,-60],[0,60,-80]],                 // meru golden detail
+ [EV.s27,EV.s28,[205,110,520],[160,94,470],[0,66,-180],[0,68,-200]],             // temple + calm mountain, two explanations
+ [EV.s28,EV.s29,[-175,66,430],[-128,54,386],[0,44,40],[0,46,10]],                // 1979 ceremony again
+ [EV.s29,EV.s30,[400,172,180],[338,150,110],[0,190,-560],[0,200,-560]],           // sacred but active volcano
+ [EV.s30,EV.s31,[185,100,515],[142,86,468],[0,62,-150],[0,60,-165]],             // CTA temple+mountain
+ [EV.s31,EV.s31+9,[142,86,468],[96,74,430],[0,60,-165],[-4,58,-180]],            // endcard drift
+];
+function shotAt(v){let s=SHOTS[SHOTS.length-1];
+ for(const sh of SHOTS)if(v>=sh[0]&&v<sh[1]){s=sh;break;}
+ const f=ease(clamp((v-s[0])/(s[1]-s[0]),0,1));
+ return{pos:s[2].map((p,i)=>lerp(p,s[3][i],f)),look:s[4].map((p,i)=>lerp(p,s[5][i],f))};}
+// lighting keys [v, top,mid,bot,fog,sunI,sunCol,hemiI,exposure]
+const LIGHT=[
+ [-1,0x46527a,0xb08a7a,0xf09a58,0x9a8474,1.75,0xffb478,.88,1.27],
+ [EV.s4,0x4a90c4,0xbcd9e8,0xf2ddb4,0xdce6d4,3.05,0xffe0b0,1.36,1.3],
+ [EV.s8,0x5a8ab8,0xc2d4dc,0xf6dcb0,0xdce2cc,2.8,0xffdfae,1.28,1.29],
+ [EV.s11,0x5a6474,0xa8a294,0xd8c4a4,0xb0a894,1.55,0xf2d8ae,.95,1.24],
+ [EV.s13,0x2c3040,0x5c524e,0xc86a3e,0x6a5a52,.55,0xff9a5a,.6,1.24],
+ [EV.s16,0x46525e,0x8a9494,0xb8b4a4,0x94988e,1.05,0xd8dcce,.85,1.22],
+ [EV.s17,0x323644,0x655a54,0xd07844,0x746258,.7,0xffa868,.66,1.24],
+ [EV.s18,0x5a5a7e,0xc8a888,0xf4b878,0xc4b098,1.5,0xffbe78,.95,1.25],
+ [EV.s21,0x6a90b4,0xc8d8dc,0xf2ddb4,0xd4d8c8,2.45,0xffe2b0,1.22,1.29],
+ [EV.s25,0x4a90c4,0xc2dcea,0xf8dfae,0xe2e8d4,3.0,0xffe2b0,1.36,1.31],
+ [EV.s28,0x4290c8,0xbcd9e8,0xf2ddb4,0xdce6d4,3.15,0xffe0b0,1.4,1.31],
+];
+function lightAt(v){let a=LIGHT[0],b=LIGHT[LIGHT.length-1];
+ for(let i=0;i<LIGHT.length-1;i++)if(v>=LIGHT[i][0]&&v<=LIGHT[i+1][0]){a=LIGHT[i];b=LIGHT[i+1];break;}
+ const f=smooth(a[0],b[0],v);
+ const mixC=i=>C(a[i]).lerp(C(b[i]),f);
+ skyU.top.value.copy(mixC(1));skyU.mid.value.copy(mixC(2));skyU.bot.value.copy(mixC(3));
+ scene.fog.color.copy(mixC(4));sun.intensity=lerp(a[5],b[5],f);sun.color.copy(mixC(6));
+ hemi.intensity=lerp(a[7],b[7],f);renderer.toneMappingExposure=lerp(a[8],b[8],f);
+ return lerp(a[5],b[5],f);}
+function ashAt(v){ // eruption intensity 0..1 (hook is flash-forward)
+ if(v<EV.s4)return .88;
+ if(v<EV.s8)return .07;
+ if(v<EV.s9)return lerp(.07,.16,smooth(EV.s8,EV.s9,v));
+ if(v<EV.s11)return .48;
+ if(v<EV.s13)return .56;
+ if(v<EV.s16)return 1;
+ if(v<EV.s17)return .58;
+ if(v<EV.s18)return .96;
+ if(v<EV.s21)return .34;
+ if(v<EV.s25)return .44;
+ if(v<EV.s28)return .12;
+ return .06;}
+let _fc=0;
+function renderAt(t){const v=t-O;
+ const cam=shotAt(v);const sunI=lightAt(v);
+ const ashI=ashAt(v);
+ // camera shake: eruption peaks + tremor (scene camera only, overlay stable)
+ let shake=0;
+ for(const[vt,amp,dec]of[[EV.s1+1.6,.55,2.6],[EV.s9+.8,.5,2.2],[EV.s13+.35,1.9,1.7],[EV.s17+.35,1.5,1.8]]){
+  if(v>vt&&v<vt+2.4)shake+=Math.exp(-(v-vt)*dec)*amp;}
+ if(v>=EV.s13&&v<EV.s16)shake+=.22; if(v>=EV.s17&&v<EV.s18)shake+=.18;
+ camera.position.set(cam.pos[0]+Math.sin(v*.4)*1.7+Math.sin(v*47)*shake,
+   cam.pos[1]+Math.sin(v*.31)*1.15+Math.cos(v*53)*shake*.7,cam.pos[2]);
+ camera.lookAt(cam.look[0],cam.look[1],cam.look[2]);
+ skyDome.position.set(camera.position.x,0,camera.position.z);
+ sun.position.set(cam.look[0]-520,640,cam.look[2]-340);
+ sun.target.position.set(cam.look[0],0,cam.look[2]);
+ craterLight.intensity=clamp((ashI-.3)*1.6,0,1.15)*(26000+8000*Math.sin(v*9.3)+5000*Math.sin(v*23.7));
+ lavaLight.intensity=clamp(ashI-.35,0,1)*5200*(0.85+0.15*Math.sin(v*7));
+ craterLava.material.color.setHSL(.055,1,.34+.3*clamp(ashI,0,1)+.05*Math.sin(v*3.2));
+ blastFlash.material.opacity=(v>=EV.s13?Math.exp(-(v-EV.s13)*1.6)*.9:0)+(v>=EV.s17?Math.exp(-(v-EV.s17)*1.6)*.75:0);
+ lightning.material.opacity=(v>=EV.s13&&v<EV.s16&&Math.sin(v*2.7)>.965)?.55:0;
+ // lava flows
+ const splitOn=v<EV.s4?1:(v>=EV.s21?lerp(1,.25,smooth(EV.s25,EV.s28,v)):0);
+ for(const fl of[lavaEast,lavaWest]){fl.material.opacity=.96*splitOn;
+  fl.visible=splitOn>.02;fl.material.map.offset.y=-v*.045;
+  fl.material.emissiveIntensity=.9+.3*Math.sin(v*3.1);}
+ const northOn=(v>=EV.s9&&v<EV.s13)?smooth(EV.s9,EV.s10,v):0;
+ lavaNorth.material.opacity=.96*northOn;lavaNorth.visible=northOn>.02;
+ lavaNorth.material.map.offset.y=-v*.04;
+ const laharOn=(v>=EV.s16&&v<EV.s18)?smooth(EV.s16,EV.s16+1.2,v)*(1-smooth(EV.s17+.5,EV.s18,v)):0;
+ lahar.material.opacity=.92*laharOn;lahar.visible=laharOn>.02;
+ laharRocks.forEach(r=>{r.visible=laharOn>.05;if(!r.visible)return;
+  const f=(v*.028+r.userData.f)%1,c=laharCurve.getPoint(f);
+  r.position.set(c.x+r.userData.lane,c.y+1.2,c.z);
+  r.rotation.set(v*.9+r.userData.spin,v*.7,r.userData.spin);});
+ bridge.rotation.z=laharOn*.045;bridge.position.y=-laharOn*2.2;
+ measureG.visible=(v>=EV.s2&&v<EV.s3)||(v>=EV.s22&&v<EV.s23);
+ // ash blanket + houses ash cover (persists after peak, cleaned by 1979)
+ const ashCover=v<EV.s4?.55:(v<EV.s11?0:(v<EV.s13?.3:(v<EV.s21?.85:(v<EV.s28?.6:0))));
+ ashBlanket.material.opacity=ashCover*.5;
+ for(const hs of houses){const c=clamp(ashCover*1.4-hs.ashAt*.4,0,1);
+  hs.wallM.color.copy(C(0xffffff)).lerp(C(0x8a8478),c*.8);
+  hs.roofM.color.copy(C(0xffffff)).lerp(C(0x6e685e),c*.85);
+  hs.roof.rotation.z=(v>=EV.s15&&v<EV.s28&&hs.ashAt>.82)?.13:0;}
+ // ash column
+ ashSprites.forEach(s=>{const u=s.userData,cyc=((v*.05*u.sp+u.ph)%1+1)%1;
+  const hgt=cyc*(90+ashI*430),rad=(14+cyc*(55+ashI*120))*u.r;
+  s.position.set(Math.cos(u.a+v*.1)*rad+cyc*ashI*95,368+hgt,-560+Math.sin(u.a)*rad*.7);
+  const sc=(70+cyc*300)*(.45+ashI*.7);s.scale.set(sc,sc*.72,1);
+  s.material.opacity=Math.min(.82,ashI*.78+.12)*(1-cyc*.5)*smooth(0,.08,cyc);
+  s.visible=ashI>.05;});
+ ashWarm.forEach(s=>{const u=s.userData,cyc=((v*.07*u.sp+u.ph)%1+1)%1;
+  const rad=(10+cyc*80)*u.r;
+  s.position.set(Math.cos(u.a+v*.16)*rad,368+cyc*(70+150*ashI),-560+Math.sin(u.a)*rad*.7);
+  const sc=(52+cyc*165)*(.5+ashI*.6);s.scale.set(sc,sc*.74,1);
+  s.material.opacity=.14*clamp(ashI,0,1)*(1-cyc)*smooth(0,.1,cyc);s.visible=ashI>.08;});
+ // fountain + embers + ash fall + rain
+ {const pp=fountain.geometry.attributes.position,erupt=clamp((ashI-.42)*1.7,0,1.2);
+  for(let i=0;i<FOUNTAIN;i++){const sd=fountainSeed[i],cyc=((v*.5+sd.ph)%1+1)%1;
+   const hh=(120+190*erupt)*cyc*(1-cyc*.42),rr=(3+cyc*cyc*95*sd.rad)*erupt;
+   pp.setXYZ(i,Math.cos(sd.a)*rr,368+hh,-560+Math.sin(sd.a)*rr*.82);}
+  pp.needsUpdate=true;fountain.material.opacity=.95*clamp(erupt,0,1);fountain.visible=erupt>.05;}
+ {const pp=embers.geometry.attributes.position;
+  for(let i=0;i<EMBERS;i++){const s2=emberSeed[i],cyc=(v*s2.sp+s2.ph)%1;
+   pp.setXYZ(i,s2.x+Math.sin(v*2.2+i)*8+cyc*36,10+cyc*130,s2.z+Math.cos(v*1.7+i)*6);}
+  pp.needsUpdate=true;embers.material.opacity=.8*clamp((ashI-.4)*1.6,0,1);embers.visible=ashI>.45;}
+ {const pp=ashFall.geometry.attributes.position;
+  const fallI=v<EV.s4?.7:(v<EV.s11?0:(v<EV.s13?.55:(v<EV.s16?.9:(v<EV.s18?.6:(v<EV.s21?.3:0)))));
+  for(let i=0;i<ASHFALL;i++){const s2=ashSeed[i],cyc=(v*.055*s2.sp+s2.ph)%1;
+   pp.setXYZ(i,s2.x+Math.sin(v*1.3+i)*10+cyc*60,235-cyc*235,s2.z);}
+  pp.needsUpdate=true;ashFall.material.opacity=.5*fallI;ashFall.visible=fallI>.03;}
+ {const pp=rain.geometry.attributes.position;
+  const rainI=(v>=EV.s16&&v<EV.s17)?smooth(EV.s16,EV.s16+.8,v)*(1-smooth(EV.s17-.6,EV.s17,v)):0;
+  for(let i=0;i<RAIN;i++){const s2=rainSeed[i],cyc=(v*.34*s2.sp+s2.ph)%1;
+   pp.setXYZ(i,s2.x+cyc*26,215-cyc*215,s2.z);}
+  pp.needsUpdate=true;rain.material.opacity=.55*rainI;rain.visible=rainI>.03;}
+ // pyroclastic cloud east valley
+ const pyroOn=(v>=EV.s13&&v<EV.s16)?smooth(EV.s13+.4,EV.s14,v)*(1-smooth(EV.s15+.4,EV.s16,v))
+   :((v>=EV.s17&&v<EV.s18)?smooth(EV.s17+.3,EV.s17+1.2,v):0);
+ pyroSprites.forEach(s=>{const u=s.userData,f=((v*.045+u.ph)%1+1)%1,c=pyroCurve.getPoint(f);
+  s.position.set(c.x+u.lane*(0.3+f),c.y+16+u.h*46*f,c.z+Math.sin(v+u.ph*9)*8);
+  const sc=64+f*190;s.scale.set(sc,sc*.66,1);
+  s.material.opacity=.38*pyroOn*(1-f*.45)*smooth(0,.1,f);
+  s.visible=pyroOn>.03;});
+ mapG.visible=v>=EV.s6&&v<EV.s6+2.6;
+ if(mapG.visible){skyU.top.value.copy(C(0x8fb4c8));skyU.mid.value.copy(C(0xd8e2dc));skyU.bot.value.copy(C(0xe9e0c6));scene.fog.color.copy(C(0xd8e2dc));
+  mapPin.scale.setScalar(1+.3*Math.sin(v*6));}
+ // living motion: trees, penjor, candles, dupa, birds, mist
+ trees.forEach(tr=>{tr.userData.crown.rotation.z=Math.sin(v*1.25+tr.userData.ph)*.024;
+  tr.userData.crown.rotation.x=Math.cos(v*1.05+tr.userData.ph)*.017;});
+ penjors.forEach(p=>{p.rotation.z=Math.sin(v*1.15+p.userData.ph)*.016;});
+ candleFlames.forEach(fl=>{const s=2.4+Math.sin(v*11+fl.userData.ph)*.55;
+  fl.scale.set(s,s*1.5,1);fl.material.opacity=.82+.18*Math.sin(v*13+fl.userData.ph);});
+ dupaSprites.forEach(sp=>{const u=sp.userData,cyc=(v*u.sp+u.ph)%1;
+  sp.position.set(u.x+Math.sin(v*.9+u.ph*9)*3+cyc*7,u.y+cyc*30,u.z);
+  const sc=7+cyc*22;sp.scale.set(sc,sc*.8,1);
+  sp.material.opacity=.26*(1-cyc)*smooth(0,.15,cyc);});
+ birds.forEach(b=>{const u=b.userData,a=v*u.sp+u.ph;
+  b.visible=sunI>1.9&&ashI<.3;
+  b.position.set(Math.cos(a)*u.r,u.h+Math.sin(v*1.7+u.ph)*7,Math.sin(a)*u.r*.8-60);
+  b.rotation.y=-a;
+  b.children[0].rotation.z=Math.sin(v*10+u.ph)*.7;
+  b.children[1].rotation.z=-Math.sin(v*10+u.ph)*.7;});
+ mistSprites.forEach(sp=>{const u=sp.userData;
+  const amt=(v>=EV.s18&&v<EV.s21)?.13:((v>=EV.s25&&v<EV.s28)?.1:0);
+  sp.position.set(u.x+Math.sin(v*.14+u.ph)*28,26+Math.sin(u.ph)*9,u.z);
+  sp.scale.set(u.base,u.base*.32,1);sp.material.opacity=amt;sp.visible=amt>0;});
+ // ---- people choreography ----
+ const ceremonyEra=v<EV.s8||(v>=EV.s11&&v<EV.s13)||v>=EV.s25;
+ crowd.forEach((g,i)=>{
+  g.visible=ceremonyEra;if(!g.visible)return;
+  if(i<18){ // procession up the central axis with offerings
+   const f=((v*.016+i*.056)%1),z=lerp(262,-96,f);
+   const x=(i%2?13:-13)+Math.sin(i*5.1)*3;
+   place(g,x,ridgeY(z)+3.4+Math.abs(Math.sin(v*5.6+g.userData.ph))*.4,z,Math.PI);
+   walkPose(g,v,.82,.72);
+   if(i%4===0){g.userData.arms[0].rotation.x=-2.9;g.userData.arms[1].rotation.x=-2.9;}} // steadying head tray
+  else{const ci=i%6,z=196-ci*62+((i*37)%41)-20;
+   const x=((i*53)%131)-65+(Math.abs(((i*53)%131)-65)<17?26:0);
+   place(g,x,courtY[ci]+.2,z,Math.PI+Math.sin(i*3.3)*.35);
+   if(i%3===0)prayPose(g,v);else idlePose(g,v,.8);}});
+ priests.forEach((g,i)=>{
+  g.visible=(v>=EV.s7&&v<EV.s8)||(v>=EV.s11&&v<EV.s13)||v>=EV.s25;if(!g.visible)return;
+  const ci=i<3?5:3,z=196-ci*62+8+((i%3)-1)*13;
+  place(g,((i%3)-1)*19,courtY[ci]+.2,z,Math.PI);
+  prayPose(g,v);
+  if(i%2===0)g.userData.arms[1].rotation.x=-1.7+Math.sin(v*3.1+i)*.35;}); // bell ringing
+ villagers.forEach((g,i)=>{
+  const watching=v>=EV.s8&&v<EV.s13;
+  const fleeing=(v>=EV.s13&&v<EV.s18);
+  const mourning=v>=EV.s18&&v<EV.s21;
+  const returning=v>=EV.s21&&v<EV.s25;
+  g.visible=watching||fleeing||mourning||returning;if(!g.visible)return;
+  if(fleeing){const f=((v*.02+i*.079)%1),z=lerp(-190,410,f);
+   place(g,338+(i%4)*13+Math.sin(i*6.7)*4,Math.abs(Math.sin(v*6.4+g.userData.ph))*.46,z,0);
+   walkPose(g,v,1.05,.95);}
+  else if(mourning){const row=(i/12)|0;
+   place(g,-150+((i%12)-5.5)*13.5,0,352+row*17,Math.PI);
+   if(i%3===0){prayPose(g,v);g.scale.y=g.scale.x*.8;}else{g.scale.y=g.scale.x;idlePose(g,v,.5);}}
+  else if(returning){const f=((v*.011+i*.097)%1),z=lerp(380,-60,f);
+   place(g,330+(i%3)*15,Math.abs(Math.sin(v*5.8+g.userData.ph))*.4,z,Math.PI);
+   walkPose(g,v,.85,.75);}
+  else{g.scale.y=g.scale.x;
+   const x=228+((i*61)%190),z=-180+((i*83)%360);
+   place(g,x,0,z,Math.atan2(-x,-560-z));
+   idlePose(g,v,.85);
+   if(i%5===0)g.userData.arms[1].rotation.x=-2.5+Math.sin(v*1.6+i)*.15;}}); // pointing at crater
+ overlay(v,t);
+ renderer.shadowMap.needsUpdate=(_fc++%3===0);
+ renderer.render(scene,camera);
+}
+window.renderAt=renderAt;window.ready=Promise.resolve();
+if(Q.get('t'))renderAt(+Q.get('t'));
+</script></body></html>
