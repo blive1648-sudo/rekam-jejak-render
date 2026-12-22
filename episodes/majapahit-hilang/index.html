@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Majapahit — Ke Mana Perginya Imperium? · Rekam Jejak IDN</title>
+<style>html,body{margin:0;background:#141a12;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const VO_OFFSET=1.0, DURATION=186.1, EV={"s1": 0.0, "s2": 9.585, "s3": 13.179, "s4": 21.384, "s5": 29.343, "s6": 37.52, "s7": 44.135, "s8": 51.694, "s9": 59.002, "s10": 68.39, "s11": 75.598, "s12": 83.308, "s13": 91.458, "s14": 98.569, "s15": 104.105, "s16": 112.412, "s17": 121.8, "s18": 127.998, "s19": 134.826, "s20": 141.57, "s21": 149.279, "s22": 158.012, "s23": 165.429, "s24": 171.542, "s25": 176.629};
+const RAW=`Bagaimana,0.0,0.518|sebuah,0.518,0.938|imperium,0.938,1.638|yang,1.638,1.878|disebut,1.878,2.358|menguasai,2.358,3.018|sembilan,3.018,3.325|puluh,3.325,3.632|delapan,3.632,3.938|wilayah,3.938,4.998|bisa,4.998,5.298|hilang,5.298,5.858|tanpa,5.858,6.598|meninggalkan,6.598,7.218|satu,7.218,7.658|istana,7.658,8.078|utuh?,8.078,8.578/Mari,9.585,9.811|kita,9.811,10.031|bahas,10.031,10.571|soal,10.571,11.171|Majapahit.,11.171,12.191/Ibu,13.179,13.425|kotanya,13.425,13.865|diyakini,13.865,14.505|di,14.505,14.765|Trowulan,14.765,15.425|Mojokerto,15.685,16.245|Jawa,16.405,16.605|Timur,16.605,17.085|di,17.465,17.565|kaki,17.565,17.785|Penanggungan,17.785,18.625|Welirang,18.765,19.425|dan,19.605,19.705|Anjasmara.,19.705,20.625/Situsnya,21.384,21.938|sebelas,21.938,22.418|kali,22.418,22.898|sembilan,22.898,23.378|kilometer,23.378,23.858|berisi,24.338,24.678|kanal,24.678,25.318|waduk,25.438,25.918|pasar,26.058,26.378|permukiman,26.718,27.338|dan,27.578,27.658|tempat,27.658,28.078|suci.,28.078,28.438/Majapahit,29.343,29.991|lahir,29.991,30.431|tahun,30.431,30.711|1293,30.711,32.731|setelah,32.731,33.671|Raden,33.671,33.991|Wijaya,33.991,34.411|mengusir,34.411,35.131|pasukan,35.131,35.551|Mongol,35.551,35.871|dari,35.871,36.211|Jawa.,36.211,36.671/Ia,37.52,37.726|memakai,37.726,38.146|pasukan,38.146,38.506|itu,38.506,38.826|mengalahkan,38.826,39.506|Jayakatwang,39.506,40.326|lalu,40.326,40.926|berbalik,40.926,41.466|menyerang,41.466,41.886|sekutu,41.886,42.426|sementaranya.,42.426,43.066/Puncaknya,44.135,44.663|pada,44.663,44.903|masa,44.903,45.303|Hayam,45.303,45.753|Wuruk,45.753,46.203|raja,46.363,46.803|dari,46.803,47.023|tahun,47.023,47.323|1350,47.323,48.483|sampai,48.483,48.983|1389.,48.983,50.363/Di,51.694,52.021|sisinya,52.021,52.371|Mahapatih,52.671,53.291|Gajah,53.291,53.661|Mada,53.661,54.031|terkenal,54.031,54.771|lewat,54.771,55.071|Sumpah,55.071,55.531|Palapa,55.531,56.011|tekad,56.351,56.771|menyatukan,56.771,57.351|Nusantara.,57.351,58.131/Tahun,59.002,59.332|1365,59.332,60.972|Mpu,61.332,61.792|Prapanca,61.792,62.252|menulis,62.252,62.812|Nagarakretagama,62.812,63.972|pujian,63.972,64.792|istana,64.792,65.292|berisi,65.292,65.792|daftar,65.792,66.412|wilayah,66.412,66.932|taklukan.,66.932,67.452/Tetapi,68.39,68.882|pujian,69.042,69.522|istana,69.522,69.982|bukan,69.982,70.422|peta,70.422,70.892|modern,70.892,71.362|luas,71.802,72.142|pengaruhnya,72.142,72.702|masih,72.702,73.102|diperdebatkan,73.102,73.942|sejarawan.,73.942,74.582/Sawah,75.598,76.024|lembah,76.024,76.304|Brantas,76.304,76.724|memberi,76.724,77.224|beras,77.224,77.744|pelabuhannya,78.004,78.664|menghubungkan,78.664,79.284|rempah,79.284,79.984|kain,80.144,80.564|keramik,80.704,81.244|dan,81.244,81.464|pedagang,81.464,82.004|asing.,82.004,82.464/Bata,83.308,83.576|merah,83.576,83.876|membentuk,83.876,84.616|gerbang,84.616,85.056|Bajang,85.056,85.436|Ratu,85.436,86.056|Wringin,86.336,86.756|Lawang,86.756,87.376|candi,87.536,88.096|dinding,88.236,88.676|dan,88.836,88.956|kolam,88.956,89.476|Segaran,89.476,89.936|raksasa.,89.936,90.676/Kolam,91.458,91.775|itu,91.775,92.075|panjangnya,92.075,92.875|375,92.875,93.975|meter,93.975,94.635|lebarnya,95.095,95.735|175,95.735,96.475|meter.,96.475,97.395/Lalu,98.569,98.995|mengapa,99.175,99.755|kota,99.755,100.135|sebesar,100.135,100.615|ini,100.615,100.915|tidak,100.915,101.395|runtuh,101.395,102.095|dalam,102.095,102.335|satu,102.335,102.655|malam?,102.655,103.155/Gajah,104.105,104.453|Mada,104.453,104.843|wafat,104.843,105.423|tahun,105.423,105.763|1364,105.763,107.483|Hayam,108.083,108.453|Wuruk,108.453,108.823|menyusul,108.823,109.383|dua,109.383,109.59|puluh,109.59,109.797|lima,109.797,110.003|tahun,110.003,110.643|kemudian.,110.643,111.343/Perebutan,112.412,112.79|takhta,112.79,113.2|meledak,113.2,113.78|menjadi,113.78,114.14|Perang,114.14,114.56|Paregreg,114.56,115.06|tahun,115.06,115.4|1404,115.4,116.76|sampai,116.76,117.1|1406,117.1,118.34|perang,118.34,119.04|saudara,119.04,119.48|yang,119.48,119.68|menguras,119.68,120.26|istana.,120.26,120.84/Wilayah,121.8,122.259|bawahan,122.259,122.679|lepas,122.679,123.359|pelabuhan,123.639,124.219|pesisir,124.219,124.679|utara,124.679,125.139|tumbuh,125.139,125.699|kaya,125.699,126.119|dari,126.119,126.399|perdagangan.,126.399,127.079/Islam,127.998,128.323|menyebar,128.323,128.903|lewat,128.903,129.283|pedagang,129.283,129.943|dan,129.943,130.103|guru,130.103,130.503|lalu,131.203,131.503|Demak,131.503,132.043|muncul,132.043,132.463|sebagai,132.463,132.783|kekuatan,132.783,133.423|baru.,133.423,133.803/Tahun,134.826,135.114|1478,135.114,136.734|ibu,137.254,137.394|kota,137.394,137.614|lama,137.614,137.834|diserang,137.834,138.454|pusat,138.794,139.074|kekuasaan,139.074,139.714|berpindah,139.714,140.214|ke,140.214,140.494|Daha.,140.494,140.774/Sisa,141.57,141.932|Majapahit,141.932,142.652|bertahan,142.652,143.152|lemah,143.152,143.672|sampai,143.672,144.152|jatuh,144.152,144.772|ke,144.772,144.892|Demak,144.892,145.352|sekitar,145.352,145.832|tahun,145.832,146.252|1527.,146.252,147.772/Jadi,149.279,149.61|Majapahit,150.01,150.65|tidak,150.65,150.87|hilang,150.87,151.23|semalam,151.23,151.75|ia,152.39,152.53|terkikis,152.53,153.31|perang,153.31,153.59|saudara,153.59,154.25|pergeseran,154.53,155.07|dagang,155.07,155.65|dan,155.65,155.89|kekuasaan,155.89,156.63|baru.,156.63,156.93/Yang,158.012,158.21|tertinggal,158.21,158.93|bata,158.93,159.35|merah,159.35,159.89|kolam,160.07,160.35|raksasa,160.35,161.15|dan,161.55,161.63|kota,161.63,162.05|tersembunyi,162.05,162.73|di,162.73,162.91|bawah,162.91,163.29|desa,163.29,163.73|dan,163.73,163.89|sawah.,163.89,164.43/Imperiumnya,165.429,166.112|pergi,166.112,166.492|jejaknya,166.972,167.412|masih,167.412,167.872|menunggu,167.872,168.372|digali,168.372,169.022|bata,169.022,169.672|demi,169.672,169.852|bata.,169.852,170.432/Ikuti,171.542,171.937|Rekam,171.937,172.497|Jejak,172.497,172.857|IDN,172.857,173.437|untuk,173.437,173.897|kisah,173.897,174.477|Indonesia,174.477,174.877|berikutnya.,174.877,175.597/Visualisasi,176.629,177.336|ilustratif,177.336,178.276|bukan,178.276,178.736|rekonstruksi,178.736,179.656|berskala.,179.656,180.276`;
+const PHRASES=RAW.split('/').map(p=>{const words=p.split('|').map(x=>{const a=x.split(',');return{w:a[0],s:+a[1],e:+a[2]};});return{words,s:words[0].s,e:words[words.length-1].e};});
+const O=VO_OFFSET,Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1);
+const W=1080,H=1920,RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.3;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xdfe6cc,0.0004);
+const camera=new THREE.PerspectiveCamera(46,W/H,0.3,16000);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,f)=>a+(b-a)*f;
+const smooth=(a,b,x)=>{const f=clamp((x-a)/(b-a),0,1);return f*f*(3-2*f);};
+const win=(v,a,b,f=.6)=>smooth(a,a+f,v)*(1-smooth(b-f,b,v));
+const ease=f=>f*f*(3-2*f);
+let seed=12931527;const rng=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const C=h=>new THREE.Color(h);
+const sun=new THREE.DirectionalLight(0xffe2b0,3.0);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-620,right:620,top:620,bottom:-620,near:1,far:3000});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xe2eef2,0x5a6046,1.35);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xbcd8e8,.45);fill.position.set(420,320,620);scene.add(fill);
+const skyU={top:{value:C(0x3f86c0)},mid:{value:C(0xbcdcee)},bot:{value:C(0xf8dfae)},sunDir:{value:new THREE.Vector3(-.72,.3,-.55).normalize()},sunCol:{value:C(0xffd9a0)}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(5200,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 top,mid,bot,sunCol;uniform vec3 sunDir;varying vec3 vP;
+void main(){vec3 d=normalize(vP);float h=d.y;
+vec3 c=h>0.04?mix(mid,top,pow(smoothstep(.04,.62,h),.72)):mix(bot,mid,smoothstep(-.18,.04,h));
+float s=max(dot(d,sunDir),0.);
+c+=sunCol*(pow(s,240.)*1.25+pow(s,16.)*.17);
+gl_FragColor=vec4(c,1.);}`}));scene.add(skyDome);
+// ---------- procedural textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function speckle(x,w,h,n,cols,s0,s1){for(let i=0;i<n;i++){x.globalAlpha=.12+rng()*.5;x.fillStyle=cols[(rng()*cols.length)|0];
+const s=s0+rng()*(s1-s0);x.beginPath();x.ellipse(rng()*w,rng()*h,s,s*.62,rng()*3,0,7);x.fill();}x.globalAlpha=1;}
+const brickTex=tex(512,512,(x,w,h)=>{x.fillStyle='#7c3a28';x.fillRect(0,0,w,h);
+const bh=32,bw=104;for(let r=0;r<h/bh;r++){const off=(r%2)*bw/2;
+for(let c=-1;c<w/bw+1;c++){x.fillStyle=['#9a4a30','#8c4030','#a85438','#7e3826','#93452e'][(rng()*5)|0];
+x.fillRect(c*bw+off+3,r*bh+3,bw-6,bh-6);
+x.fillStyle='rgba(255,214,180,.16)';x.fillRect(c*bw+off+3,r*bh+3,bw-6,5);
+x.fillStyle='rgba(40,16,8,.28)';x.fillRect(c*bw+off+3,r*bh+bh-8,bw-6,5);}}
+speckle(x,w,h,5200,['#5e2a1c','#c47a58','#6e3424'],1,5);},2,2);
+const grassTex=tex(512,512,(x,w,h)=>{x.fillStyle='#6d9a52';x.fillRect(0,0,w,h);
+speckle(x,w,h,9000,['#578243','#7fae5e','#4a7038','#93bc72','#a8a86a'],2,7);},16,16);
+const forestTex=tex(512,512,(x,w,h)=>{x.fillStyle='#3d6b3a';x.fillRect(0,0,w,h);
+speckle(x,w,h,10000,['#2c5228','#4c7f42','#5d8f4c','#375f31','#6da257'],2,10);},8,3);
+const thatchTex=tex(256,256,(x,w,h)=>{x.fillStyle='#8a6f42';x.fillRect(0,0,w,h);
+for(let i=0;i<3200;i++){x.strokeStyle=['#755c34','#9c7f4e','#a98c58','#65502c'][(rng()*4)|0];
+x.globalAlpha=.5+rng()*.5;x.lineWidth=1.4;const cx=rng()*w,cy=rng()*h;
+x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+(rng()-.5)*6,cy+14+rng()*22);x.stroke();}
+x.globalAlpha=1;for(let r=0;r<6;r++){x.fillStyle='rgba(40,30,16,.35)';x.fillRect(0,r*h/6,w,4);}},3,2);
+const tileTex=tex(512,256,(x,w,h)=>{x.fillStyle='#9a4a34';x.fillRect(0,0,w,h);
+for(let r=0;r<8;r++)for(let c=0;c<16;c++){x.fillStyle=['#a8543a','#8c4030','#b45f42','#7e382a'][(r+c)%4];
+x.fillRect(c*32+2,r*32+2,28,28);x.fillStyle='rgba(255,220,190,.18)';x.fillRect(c*32+2,r*32+2,28,5);}
+speckle(x,w,h,1200,['#6e2f22','#c47a58'],1,4);},3,2);
+const wallTex=tex(256,256,(x,w,h)=>{x.fillStyle='#a8845c';x.fillRect(0,0,w,h);
+for(let r=0;r<16;r++)for(let c2=0;c2<16;c2++){x.fillStyle=(r+c2)%2?'#96744c':'#b89368';
+x.fillRect(c2*w/16+1,r*h/16+1,w/16-2,h/16-2);}
+speckle(x,w,h,900,['#7d5f3c','#c4a878'],1,4);},2,1);
+const woodTex=tex(256,256,(x,w,h)=>{x.fillStyle='#6e5136';x.fillRect(0,0,w,h);
+for(let i=0;i<9;i++){x.fillStyle=i%2?'#7d5c3e':'#654a30';x.fillRect(0,i*h/9,w,h/9-3);}
+speckle(x,w,h,1200,['#543e28','#8a6a46'],1,4);},1,1);
+const dirtTex=tex(512,512,(x,w,h)=>{x.fillStyle='#9a825e';x.fillRect(0,0,w,h);
+speckle(x,w,h,9000,['#846c4a','#b09a6c','#74603f','#c2aa7e'],1,6);},10,10);
+const lontarTex=tex(1024,256,(x,w,h)=>{x.fillStyle='#c8a868';x.fillRect(0,0,w,h);
+speckle(x,w,h,2400,['#b89458','#dcbc7e','#a8844c'],1,5);
+x.strokeStyle='rgba(70,44,20,.85)';
+for(let r=0;r<7;r++){let cx=36;const cy=34+r*30;
+while(cx<w-50){const seg=14+rng()*30;x.lineWidth=2.4;x.beginPath();
+x.moveTo(cx,cy);x.bezierCurveTo(cx+seg*.3,cy-9-rng()*7,cx+seg*.6,cy+8+rng()*6,cx+seg,cy-2);x.stroke();
+if(rng()>.55){x.beginPath();x.arc(cx+seg*.5,cy-11,3.4,0,7);x.stroke();}
+cx+=seg+12+rng()*16;}}
+x.fillStyle='rgba(90,56,24,.5)';x.fillRect(0,0,w,7);x.fillRect(0,h-7,w,7);});
+lontarTex.wrapS=lontarTex.wrapT=THREE.ClampToEdgeWrapping;
+const softTex=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.fillRect(0,0,w,h);});
+softTex.wrapS=softTex.wrapT=THREE.ClampToEdgeWrapping;
+const std=o=>new THREE.MeshStandardMaterial(o);
+function shadowed(m){m.castShadow=true;m.receiveShadow=true;return m;}
+const brickMat=std({map:brickTex,roughness:.95});
+const brickDark=std({map:brickTex,roughness:1,color:0xb99a8a});
+const grassMat=std({map:grassTex,roughness:1,color:0xb8c8a4});
+const forestMat=std({map:forestTex,roughness:1,color:0xaebfa2});
+const thatchMat=std({map:thatchTex,roughness:1});
+const tileMat=std({map:tileTex,roughness:.92});
+const wallMat=std({map:wallTex,roughness:1});
+const woodMat=std({map:woodTex,roughness:.95});
+const dirtMat=std({map:dirtTex,roughness:1});
+const stoneMat=std({color:0x8a8074,roughness:1});
+const goldMat=std({color:0xd8a83a,roughness:.38,metalness:.55});
+const waterMat=std({color:0x2e7d8c,roughness:.16,metalness:.08,transparent:true,opacity:.92,emissive:0x0d3038,emissiveIntensity:.5});
+function box(w,h,d,mat,x=0,y=0,z=0,ry=0){const m=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat));
+m.position.set(x,y,z);m.rotation.y=ry;return m;}
+function cyl(rt,rb,h,mat,x=0,y=0,z=0,seg=14){const m=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat));
+m.position.set(x,y,z);return m;}
+function cone(r,h,mat,x=0,y=0,z=0,seg=16){const m=shadowed(new THREE.Mesh(new THREE.ConeGeometry(r,h,seg),mat));
+m.position.set(x,y,z);return m;}
+// tiered joglo-ish roof: stacked 4-sided cones
+function tierRoof(w,d,h,mat,tiers=3){const g=new THREE.Group();
+for(let i=0;i<tiers;i++){const f=1-i*.24;const r=cone(Math.max(w,d)*.72*f,h/tiers*1.5,mat,0,(i+.55)*h/tiers,0,4);
+r.rotation.y=Math.PI/4;r.scale.set(w/Math.max(w,d),1,d/Math.max(w,d));g.add(r);}
+const fin=cyl(.5,1.1,5,goldMat,0,h+2.4,0,8);g.add(fin);return g;}
+function house(w=30,d=24,wallH=15,roofMat=thatchMat,wallM=wallMat){const g=new THREE.Group();
+g.add(box(w,wallH,d,wallM,0,wallH/2,0));
+g.add(box(w+3,2.4,d+3,brickDark,0,1.2,0)); // brick plinth
+const roof=tierRoof(w+9,d+9,wallH*.95,roofMat,3);roof.position.y=wallH;g.add(roof);
+// door + windows (dark insets with warm glow)
+const door=box(5.4,9.5,.7,std({color:0x3a2a1a,roughness:1}),0,5.4,d/2+.35);g.add(door);
+[-w*.3,w*.3].forEach(wx=>{g.add(box(5.6,6,.7,std({color:0x2e2418,roughness:1}),wx,wallH*.58,d/2+.35));
+g.add(box(4.4,4.8,.8,std({color:0xffc46a,emissive:0xff9a30,emissiveIntensity:.55,roughness:1}),wx,wallH*.58,d/2+.42));});
+// porch posts
+[-w*.42,w*.42].forEach(px=>g.add(cyl(.65,.8,wallH*.82,woodMat,px,wallH*.41,d/2+4.4,8)));
+g.add(box(w*.96,1.1,6,thatchMat,0,wallH*.86,d/2+2.6));
+return g;}
+// paduraksa gate (Bajang Ratu): tapered red-brick tower, stepped crown, narrow door
+function paduraksa(s=1){const g=new THREE.Group();
+const base=box(46*s,10*s,34*s,brickMat,0,5*s,0);g.add(base);
+let y=10*s;const tiers=[[40,30,26],[34,26,22],[28,22,19],[22,18,16],[16,14,13]];
+tiers.forEach(([tw,td,th],i)=>{const m=box(tw*s,th*s,td*s,i%2?brickDark:brickMat,0,y+th*s/2,0);g.add(m);
+g.add(box((tw+3.4)*s,2.6*s,(td+3.4)*s,brickDark,0,y+th*s,0));y+=th*s;});
+g.add(cone(9*s,13*s,brickMat,0,y+6.5*s,0,4)).children;
+g.children[g.children.length-1].rotation.y=Math.PI/4;
+g.add(cyl(.7*s,1.4*s,8*s,goldMat,0,y+15*s,0,8));
+// doorway through base + steps + carved lintel band
+g.add(box(9*s,17*s,36*s,std({color:0x241610,roughness:1}),0,8.5*s,0));
+g.add(box(15*s,3.4*s,3*s,stoneMat,0,18.6*s,17.6*s));
+for(let i=0;i<4;i++)g.add(box((17-i*2.6)*s,1.7*s,4.6*s,stoneMat,0,.85*s+i*1.7*s,(19+i*3.4)*s));
+// side relief panels
+[-1,1].forEach(sd=>{g.add(box(11*s,20*s,1.4*s,brickDark,sd*15.5*s,22*s,15.4*s));
+g.add(cyl(3.6*s,3.6*s,1.6*s,goldMat,sd*15.5*s,27*s,16.2*s,18)).children;
+g.children[g.children.length-1].rotation.x=Math.PI/2;});
+return g;}
+// candi bentar split gate (Wringin Lawang): two mirrored stepped halves
+function splitGate(s=1){const g=new THREE.Group();
+[-1,1].forEach(sd=>{let y=0;const tiers=[[26,30,20],[22,26,17],[18,22,15],[14,18,12],[10,14,10]];
+tiers.forEach(([tw,td,th],i)=>{g.add(box(tw*s,th*s,td*s,i%2?brickDark:brickMat,sd*(13+ (26-tw)/2)*s,y+th*s/2,0));
+g.add(box((tw+3)*s,2.4*s,(td+3)*s,brickDark,sd*(13+(26-tw)/2)*s,y+th*s,0));y+=th*s;});
+const tip=cone(6.4*s,10*s,brickMat,sd*21*s,y+5*s,0,4);tip.rotation.y=Math.PI/4;g.add(tip);});
+for(let i=0;i<3;i++)g.add(box(30*s,1.6*s,5*s,stoneMat,0,.8*s+i*1.6*s,(17+i*3.6)*s));
+return g;}
+// tiered candi shrine
+function candi(s=1){const g=new THREE.Group();
+g.add(box(52*s,8*s,52*s,brickDark,0,4*s,0));let y=8*s;
+[[44,17],[36,15],[28,13],[20,11]].forEach(([tw,th],i)=>{
+g.add(box(tw*s,th*s,tw*s,i%2?brickDark:brickMat,0,y+th*s/2,0));
+g.add(box((tw+4)*s,2.8*s,(tw+4)*s,brickDark,0,y+th*s,0));y+=th*s;});
+const tip=cone(9*s,15*s,brickMat,0,y+7.5*s,0,4);tip.rotation.y=Math.PI/4;g.add(tip);
+g.add(box(9*s,14*s,2*s,std({color:0x241610,roughness:1}),0,14*s,22.4*s));
+for(let i=0;i<5;i++)g.add(box((16-i*1.8)*s,1.7*s,5*s,stoneMat,0,.85*s+i*1.7*s,(28+i*3.8)*s));
+return g;}
+function tree(s=1){const g=new THREE.Group();
+const trunk=cyl(1.1*s,2*s,17*s,woodMat,0,8.5*s,0,8);trunk.rotation.z=(rng()-.5)*.14;g.add(trunk);
+for(let i=0;i<4;i++){const br=cyl(.4*s,.8*s,11*s,woodMat,0,15*s,0,6);
+br.rotation.z=.7+rng()*.5;br.rotation.y=i*1.7;br.position.x=Math.cos(i*1.7)*3.4*s;br.position.z=Math.sin(i*1.7)*3.4*s;g.add(br);}
+const greens=[0x3f7a3a,0x4c8a42,0x356b34,0x5d9a4c];
+for(let i=0;i<7;i++){const r=(6.5+rng()*5.5)*s;
+const m=shadowed(new THREE.Mesh(new THREE.SphereGeometry(r,10,8),
+std({map:forestTex,roughness:1,color:greens[i%4]})));
+const a=i*2.4;m.position.set(Math.cos(a)*6.4*s,(19+rng()*7)*s,Math.sin(a)*6.4*s);
+m.scale.y=.72;g.add(m);}
+return g;}
+function palm(s=1){const g=new THREE.Group();
+let x=0,y=0;for(let i=0;i<5;i++){const seg=cyl(.7*s,1*s,7*s,woodMat,x,y+3.5*s,0,7);
+seg.rotation.z=-.1;g.add(seg);x+=.72*s;y+=6.8*s;}
+for(let i=0;i<9;i++){const fr=box(19*s,.5*s,2.6*s,std({map:forestTex,roughness:1,color:0x4c8a42}),x+8*s,y+2.6*s,0);
+fr.rotation.y=i/9*Math.PI*2;fr.rotation.z=-.42;
+const holder=new THREE.Group();holder.position.set(x,y,0);fr.position.set(8.6*s,2.4*s,0);
+holder.add(fr);holder.rotation.y=i/9*Math.PI*2;g.add(holder);}
+for(let i=0;i<4;i++)g.add(shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.5*s,8,7),std({color:0x7a6a34,roughness:1}))));
+g.children.slice(-4).forEach((c,i)=>c.position.set(x+Math.cos(i*1.8)*1.8*s,y-.6*s,Math.sin(i*1.8)*1.8*s));
+return g;}
+// generic faceless person, animated limbs
+const SKIN=[0x8a5c3c,0x9a6c46,0x7a4e32];
+function person(cloth=0x7a4a8c,sash=0xd8a83a,hat=0){const g=new THREE.Group();
+const legL=new THREE.Group(),legR=new THREE.Group();legL.position.set(-1.15,6.4,0);legR.position.set(1.15,6.4,0);
+[legL,legR].forEach(l=>{l.add(cyl(.78,.92,6.4,std({color:0x4a3826,roughness:1}),0,-3.2,0,8));g.add(l);});
+const torso=cyl(1.85,2.5,5.6,std({color:cloth,roughness:.95}),0,9.2,0,12);g.add(torso);
+g.add(box(4.6,1.5,4.2,std({color:sash,roughness:.8}),0,7.1,0));
+const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-2.35,11.4,0);armR.position.set(2.35,11.4,0);
+[armL,armR].forEach(a=>{a.add(cyl(.55,.68,5.6,std({color:SKIN[(rng()*3)|0],roughness:1}),0,-2.8,0,8));g.add(a);});
+const head=shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.72,14,12),std({color:SKIN[(rng()*3)|0],roughness:.9})));
+head.position.y=13.9;g.add(head);
+if(hat===1){g.add(cone(3.4,2.2,std({map:thatchTex,roughness:1,color:0xd8c090}),0,15.5,0,14));} // caping
+else if(hat===2){const hc=cyl(1.9,2.05,1.9,std({color:0x2e2a3a,roughness:1}),0,15.2,0,12);g.add(hc);
+g.add(box(1,2.6,.5,std({color:0x2e2a3a,roughness:1}),1.7,14.4,0));} // udeng
+else{const hair=shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.8,14,10,0,Math.PI*2,0,1.65),std({color:0x1c1410,roughness:1})));
+hair.position.y=14.15;g.add(hair);g.add(shadowed(new THREE.Mesh(new THREE.SphereGeometry(.95,10,8),std({color:0x1c1410,roughness:1})))).children;
+g.children[g.children.length-1].position.set(0,15.9,-.7);}
+g.userData={arms:[armL,armR],legs:[legL,legR],ph:rng()*9};
+g.scale.setScalar(.62);return g;}
+function place(g,x,y,z,ry=0){g.position.set(x,y,z);g.rotation.y=ry;}
+function walkPose(g,v,sp=1,amp=.75){const u=g.userData,s=Math.sin(v*6.4*sp+u.ph);
+u.legs[0].rotation.x=s*amp;u.legs[1].rotation.x=-s*amp;
+u.arms[0].rotation.x=-s*amp*.8;u.arms[1].rotation.x=s*amp*.8;}
+function idlePose(g,v,amp=1){const u=g.userData;
+u.legs[0].rotation.x=0;u.legs[1].rotation.x=0;
+u.arms[0].rotation.x=Math.sin(v*1.25+u.ph)*.13*amp;
+u.arms[1].rotation.x=Math.cos(v*1.1+u.ph)*.13*amp;}
+function banner(color=0xb03a2e,h=34){const g=new THREE.Group();
+g.add(cyl(.55,.75,h,woodMat,0,h/2,0,8));
+const cloth=box(11,15,.5,std({color,roughness:.9,side:THREE.DoubleSide}),5.6,h-8.6,0);
+g.add(cloth);g.add(shadowed(new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),goldMat))).children;
+g.children[g.children.length-1].position.y=h+1;
+g.userData.cloth=cloth;return g;}
+// jung ship: curved hull, two masts, tanja sails
+function jung(s=1){const g=new THREE.Group();
+const hullShape=new THREE.Shape();
+hullShape.moveTo(-42,0);hullShape.quadraticCurveTo(-40,13,-26,15);hullShape.lineTo(26,15);
+hullShape.quadraticCurveTo(42,13,46,22);hullShape.lineTo(38,4);hullShape.quadraticCurveTo(0,-7,-34,3);hullShape.closePath();
+const hull=shadowed(new THREE.Mesh(new THREE.ExtrudeGeometry(hullShape,{depth:15,bevelEnabled:true,bevelSize:2.4,bevelThickness:2.4,bevelSegments:2}),woodMat));
+hull.position.z=-7.5;g.add(hull);
+g.add(box(66,2.2,14.6,std({map:woodTex,roughness:1,color:0xc8a878}),-1,15.6,0));
+g.add(box(15,9,13,wallMat,-27,20.5,0));
+const cab=tierRoof(19,16,8,thatchMat,2);cab.position.set(-27,25,0);g.add(cab);
+[[8,52],[-14,42]].forEach(([mx,mh])=>{g.add(cyl(.8,1.15,mh,woodMat,mx,15+mh/2,0,8));
+const sail=box(24,mh*.56,.55,std({color:0xe4d4ae,roughness:1,side:THREE.DoubleSide}),mx+1,15+mh*.62,0);
+sail.rotation.z=.1;g.add(sail);
+for(let i=0;i<4;i++)g.add(box(24.4,.8,.7,woodMat,mx+1,15+mh*.62+(i-1.5)*mh*.15,0));});
+for(let i=0;i<7;i++){const sack=shadowed(new THREE.Mesh(new THREE.SphereGeometry(3.1,9,8),
+std({color:[0xb08a54,0x9a4a30,0xc8a868,0x7a5c34][i%4],roughness:1})));
+sack.position.set(-6+i*5.4,18.6,(i%2?3.4:-3.4));sack.scale.y=.78;g.add(sack);}
+g.scale.setScalar(s);return g;}
+function sprite(color,opacity,size){const m=new THREE.Sprite(new THREE.SpriteMaterial(
+{map:softTex,color,transparent:true,opacity,depthWrite:false}));
+m.scale.set(size,size*.62,1);return m;}
+// ---------- TROWULAN CITY ----------
+const city=new THREE.Group();scene.add(city);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),grassMat);
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;city.add(ground);
+// dirt roads cross
+[[0,60,900,26,0],[40,-60,26,900,0],[-190,190,640,20,.5]].forEach(([x,z,w,d,r])=>{
+const road=new THREE.Mesh(new THREE.PlaneGeometry(w,d),dirtMat);
+road.rotation.x=-Math.PI/2;road.rotation.z=r;road.position.set(x,.35,z);road.receiveShadow=true;city.add(road);});
+// mountains Penanggungan/Welirang/Anjasmara backdrop
+[[-620,-1050,430,520],[60,-1180,560,660],[720,-1020,470,560]].forEach(([x,z,r,h])=>{
+const m=cone(r,h,forestMat,x,h/2-14,z,22);m.castShadow=false;city.add(m);
+const cap=cone(r*.34,h*.3,std({map:forestTex,roughness:1,color:0x8aa888}),x,h*.83,z,18);cap.castShadow=false;city.add(cap);});
+// Kolam Segaran: brick-rimmed rectangular pool
+const pool=new THREE.Group();pool.position.set(-205,0,215);city.add(pool);
+const poolWater=new THREE.Mesh(new THREE.PlaneGeometry(315,148),waterMat);
+poolWater.rotation.x=-Math.PI/2;poolWater.position.y=3.4;poolWater.receiveShadow=true;pool.add(poolWater);
+[[0,-79,335,10],[0,79,335,10],[-163,0,10,148],[163,0,10,148]].forEach(([x,z,w,d])=>
+pool.add(box(w,8.5,d,brickMat,x,4.2,z)));
+const poolGlint=new THREE.Mesh(new THREE.PlaneGeometry(150,26),
+new THREE.MeshBasicMaterial({map:softTex,color:0xcfeef2,transparent:true,opacity:.34,depthWrite:false}));
+poolGlint.rotation.x=-Math.PI/2;poolGlint.position.y=4.1;pool.add(poolGlint);
+// canal east + small boats
+const canal=new THREE.Mesh(new THREE.PlaneGeometry(64,1050),waterMat);
+canal.rotation.x=-Math.PI/2;canal.position.set(430,1.6,-40);canal.receiveShadow=true;city.add(canal);
+[398,462].forEach(x=>city.add(box(9,5,1050,brickDark,x,2.5,-40)));
+const canalBoats=[];
+[-260,40,300].forEach((z,i)=>{const b=new THREE.Group();
+b.add(box(13,4.5,44,woodMat,0,2.4,0));b.add(cone(6.5,13,woodMat,0,4,z>0?27:-27,4)).children;
+b.children[1].rotation.x=z>0?Math.PI/2:-Math.PI/2;
+const sh=tierRoof(15,20,7,thatchMat,2);sh.position.set(0,5,-4);b.add(sh);
+b.position.set(430+(i%2?9:-9),1.8,z);city.add(b);canalBoats.push(b);});
+// gates, candi, palace pavilion
+const bajang=paduraksa(1.05);bajang.position.set(125,0,-35);city.add(bajang);
+const wringin=splitGate(1.0);wringin.position.set(-95,0,-215);wringin.rotation.y=.22;city.add(wringin);
+const brahu=candi(.92);brahu.position.set(265,0,-215);city.add(brahu);
+const tikus=candi(.55);tikus.position.set(-330,0,-120);city.add(tikus);
+const palace=new THREE.Group();palace.position.set(35,0,-360);city.add(palace);
+palace.add(box(150,7,105,brickDark,0,3.5,0));
+[[-62,-40],[62,-40],[-62,40],[62,40],[-62,0],[62,0],[0,-40],[0,40]].forEach(([x,z])=>
+palace.add(cyl(2.1,2.6,34,woodMat,x,24,z,10)));
+const palaceRoof=tierRoof(168,122,52,tileMat,4);palaceRoof.position.y=41;palace.add(palaceRoof);
+palace.add(box(96,26,3,wallMat,0,20,-44));
+// throne dais + two seats (memorial act reuses)
+const throne=new THREE.Group();throne.position.set(0,7,-26);palace.add(throne);
+throne.add(box(44,4,24,brickMat,0,2,0));
+[-11,11].forEach(x=>{throne.add(box(13,3,13,goldMat,x,5.5,0));
+throne.add(box(13,19,2.6,std({color:0x8c2e2e,roughness:.85}),x,14,-5.4));
+throne.add(cyl(1,1,6,goldMat,x,26,-5.4,8));});
+// perimeter brick walls with gaps
+const walls=new THREE.Group();city.add(walls);
+[[-300,-300,420,0],[330,-300,300,0],[-420,-40,0,520],[470,60,0,420],[-260,360,520,0],[300,360,360,0]]
+.forEach(([x,z,w,d])=>{const len=w||d;const seg=box(w||11,17,d||11,brickMat,x,8.5,z);
+walls.add(seg);walls.add(box(w?w+4:15,3,d?d+4:15,brickDark,x,18.4,z));
+for(let i=0;i<Math.floor(len/95);i++){const t=-len/2+48+i*95;
+walls.add(box(15,25,15,brickDark,w?x+t:x,12.5,d?z+t:z));}});
+// ancient houses (toggle for disappearance / present day)
+const ancientHouses=new THREE.Group();city.add(ancientHouses);
+const houseSpots=[];
+for(let gx=-4;gx<=4;gx++)for(let gz=-3;gz<=3;gz++){
+const x=gx*96+(rng()-.5)*34,z=gz*104-40+(rng()-.5)*32;
+if(Math.abs(x-125)<78&&Math.abs(z+35)<80)continue;
+if(x>-400&&x<-20&&z>110&&z<330)continue; // pool
+if(Math.abs(x-35)<105&&z<-290)continue; // palace
+if(Math.abs(x+95)<70&&Math.abs(z+215)<66)continue;
+if(Math.abs(x-265)<66&&Math.abs(z+215)<66)continue;
+if(x>360)continue;
+houseSpots.push([x,z]);}
+houseSpots.forEach(([x,z],i)=>{const h=house(26+rng()*13,21+rng()*9,13+rng()*5,
+i%5===0?tileMat:thatchMat);h.position.set(x,0,z);h.rotation.y=(rng()-.5)*.7+(i%3)*.5;
+ancientHouses.add(h);});
+// market stalls near road
+const market=new THREE.Group();city.add(market);
+for(let i=0;i<9;i++){const x=-300+i*62,z=118+(i%2)*30;const st=new THREE.Group();
+st.add(box(30,3,18,woodMat,0,7,0));
+[[-13,-7],[13,-7],[-13,7],[13,7]].forEach(([px,pz])=>st.add(cyl(.6,.8,17,woodMat,px,8.5,pz,7)));
+const rf=tierRoof(38,26,10,i%2?thatchMat:tileMat,2);rf.position.y=17;st.add(rf);
+for(let k=0;k<6;k++){const sack=shadowed(new THREE.Mesh(new THREE.SphereGeometry(3,9,8),
+std({color:[0xd8a83a,0xb03a2e,0x7a9a3a,0xc87a3a,0x8c5a2e,0xe4d4ae][k],roughness:1})));
+sack.position.set(-11+k*4.6,10.6,(k%2?3.6:-3.6));sack.scale.y=.72;st.add(sack);}
+st.position.set(x,0,z);st.rotation.y=(rng()-.5)*.3;market.add(st);}
+// rice fields west/south + water sheen
+const rice=new THREE.Group();city.add(rice);
+const riceCols=[0x7fae4c,0x93bc5c,0xc8b45c,0x6d9a52,0xa8c86a];
+for(let i=0;i<16;i++){const x=-560+(i%4)*118,z=330+Math.floor(i/4)*96;
+const p=new THREE.Mesh(new THREE.PlaneGeometry(108,86),
+std({map:grassTex,roughness:.85,color:riceCols[i%5]}));
+p.rotation.x=-Math.PI/2;p.position.set(x,.55,z);p.receiveShadow=true;rice.add(p);
+rice.add(box(110,1.6,3,dirtMat,x,.8,z-44));rice.add(box(3,1.6,88,dirtMat,x-55,.8,z));}
+for(let i=0;i<8;i++){const x=180+(i%4)*118,z=470+Math.floor(i/4)*96;
+const p=new THREE.Mesh(new THREE.PlaneGeometry(108,86),
+std({map:grassTex,roughness:.85,color:riceCols[(i+2)%5]}));
+p.rotation.x=-Math.PI/2;p.position.set(x,.55,z);p.receiveShadow=true;rice.add(p);}
+// trees + palms scattered
+const trees=new THREE.Group();city.add(trees);
+for(let i=0;i<46;i++){const x=(rng()-.5)*1180,z=(rng()-.5)*980-30;
+if(x>-390&&x<-20&&z>120&&z<320)continue;if(Math.abs(x-125)<62&&Math.abs(z+35)<62)continue;
+const t=rng()>.42?tree(.85+rng()*.9):palm(.8+rng()*.7);t.position.set(x,0,z);t.rotation.y=rng()*6.3;trees.add(t);}
+// banners along main road
+const roadBanners=[];
+for(let i=0;i<7;i++){const b=banner(i%2?0xb03a2e:0xd8a83a,36);
+b.position.set(-320+i*105,0,92);city.add(b);roadBanners.push(b);}
+// modern village overlay (present day) + excavation
+const modern=new THREE.Group();modern.visible=false;city.add(modern);
+const modernCols=[0xe8dcc4,0xcfe0e4,0xf0d4b8,0xdce8cc,0xe8c8c8];
+houseSpots.slice(0,26).forEach(([x,z],i)=>{
+const h=new THREE.Group();const w=27+rng()*10,d=22+rng()*8,hh=14+rng()*4;
+h.add(box(w,hh,d,std({color:modernCols[i%5],roughness:.95}),0,hh/2,0));
+const rf=tierRoof(w+8,d+8,11,tileMat,2);rf.position.y=hh;h.add(rf);
+h.add(box(5,9,.7,std({color:0x3a2e24,roughness:1}),0,4.5,d/2+.35));
+[-w*.3,w*.3].forEach(wx=>h.add(box(5.4,5.4,.7,std({color:0x33454e,roughness:.4}),wx,hh*.6,d/2+.35)));
+h.position.set(x,0,z);h.rotation.y=(rng()-.5)*.5;modern.add(h);});
+for(let i=0;i<8;i++){const px=-350+i*100;
+modern.add(cyl(.7,.9,34,woodMat,px,17,86,8));modern.add(box(13,1.2,1.2,woodMat,px,31,86));}
+const excavation=new THREE.Group();excavation.visible=false;city.add(excavation);
+excavation.add(box(120,3,74,dirtMat,40,1,300));
+excavation.add(box(104,4.5,58,std({color:0x6e5638,roughness:1}),40,2.2,300));
+for(let i=0;i<26;i++){const br=box(11,4.4,5.4,brickMat,-6+rng()*96,5.4+rng()*2.4,276+rng()*48,rng()*3);
+excavation.add(br);}
+[[-24,262],[104,262],[-24,338],[104,338]].forEach(([x,z])=>excavation.add(cyl(.6,.8,15,woodMat,x,7.5,z,7)));
+const tarp=box(132,1.4,80,std({color:0x2e6b8c,roughness:.9,transparent:true,opacity:.88}),40,16.5,300);
+tarp.rotation.z=.045;excavation.add(tarp);
+// ---------- PORT / DEMAK (x=3000) ----------
+const PORT=3000;const port=new THREE.Group();port.position.x=PORT;scene.add(port);
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(1500,1100),waterMat);
+sea.rotation.x=-Math.PI/2;sea.position.set(0,1.2,330);sea.receiveShadow=true;port.add(sea);
+const quay=new THREE.Mesh(new THREE.PlaneGeometry(1500,620),dirtMat);
+quay.rotation.x=-Math.PI/2;quay.position.set(0,.4,-260);quay.receiveShadow=true;port.add(quay);
+port.add(box(1100,7,26,brickDark,0,3.5,52));
+const ships=[];
+[[-230,185,1.25,.24],[30,255,1.45,-.14],[300,170,1.05,.4]].forEach(([x,z,s,r])=>{
+const sh=jung(s);sh.position.set(x,3,z);sh.rotation.y=r;port.add(sh);ships.push(sh);});
+for(let i=0;i<8;i++){const wh=house(38,28,17,i%3?thatchMat:tileMat);
+wh.position.set(-430+i*122,0,-150-(i%2)*88);wh.rotation.y=(rng()-.5)*.24;port.add(wh);}
+// spice sacks + crates on quay
+for(let i=0;i<22;i++){const sack=shadowed(new THREE.Mesh(new THREE.SphereGeometry(4.2,9,8),
+std({color:[0xb08a54,0xb03a2e,0xd8a83a,0x7a5c34,0xc87a3a][i%5],roughness:1})));
+sack.position.set(-420+rng()*840,4.6,-6+rng()*44);sack.scale.y=.74;port.add(sack);}
+for(let i=0;i<12;i++)port.add(box(11,11,11,woodMat,-400+rng()*800,5.5,-16+rng()*40,rng()*.8));
+// mosque silhouette (Demak act)
+const mosque=new THREE.Group();mosque.position.set(300,0,-330);port.add(mosque);
+mosque.add(box(86,30,70,std({color:0xe8dcc4,roughness:.95}),0,15,0));
+const mroof=tierRoof(102,86,40,tileMat,3);mroof.position.y=30;mosque.add(mroof);
+const dome=shadowed(new THREE.Mesh(new THREE.SphereGeometry(15,18,13,0,Math.PI*2,0,Math.PI/2),
+std({color:0x2e7d6b,roughness:.55})));dome.position.y=66;mosque.add(dome);
+mosque.add(cyl(.8,1.3,13,goldMat,0,86,0,8));
+mosque.add(cyl(4.6,6,74,brickMat,-62,37,18,12));
+const mtip=cone(8,17,tileMat,-62,82,18,12);mosque.add(mtip);
+[-26,0,26].forEach(x=>mosque.add(box(10,19,1,std({color:0x2e3d42,roughness:.6}),x,13,35.5)));
+for(let i=0;i<16;i++){const t=rng()>.5?tree(.9+rng()*.7):palm(.85+rng()*.6);
+t.position.set((rng()-.5)*1050,0,-420+rng()*300);port.add(t);}
+// ---------- BATTLEFIELD (x=-3000) ----------
+const FIELD=-3000;const field=new THREE.Group();field.position.x=FIELD;scene.add(field);
+const fground=new THREE.Mesh(new THREE.PlaneGeometry(1500,1100),std({map:grassTex,roughness:1,color:0xb0b088}));
+fground.rotation.x=-Math.PI/2;fground.receiveShadow=true;field.add(fground);
+const fieldBanners=[];
+[-1,1].forEach(sd=>{for(let i=0;i<6;i++){const b=banner(sd<0?0xb03a2e:0x2e4a7a,38);
+b.position.set(sd*108,0,-235+i*92);b.rotation.y=sd<0?.5:-.5+Math.PI;field.add(b);fieldBanners.push(b);}
+for(let i=0;i<5;i++){const tent=cone(21,25,std({map:thatchTex,roughness:1,color:0xd8c8a4}),sd*330,12.5,-240+i*120,10);
+field.add(tent);}});
+for(let i=0;i<18;i++){const t=tree(.9+rng()*.8);t.position.set((rng()-.5)*1200,0,-480+rng()*160);field.add(t);}
+// ---------- MANUSCRIPT (x=6000) ----------
+const MS=6000;const ms=new THREE.Group();ms.position.x=MS;scene.add(ms);
+const msFloor=new THREE.Mesh(new THREE.PlaneGeometry(1200,900),woodMat);
+msFloor.rotation.x=-Math.PI/2;msFloor.receiveShadow=true;ms.add(msFloor);
+ms.add(box(760,420,26,std({color:0x3a2c1e,roughness:1}),0,210,-270));
+[-300,-150,0,150,300].forEach(x=>ms.add(cyl(7,9,330,woodMat,x,165,-120,12)));
+const msRoof=tierRoof(820,420,120,tileMat,3);msRoof.position.set(0,335,-90);ms.add(msRoof);
+const table=new THREE.Group();table.position.set(0,0,60);ms.add(table);
+table.add(box(300,12,120,woodMat,0,42,0));
+[[-135,-48],[135,-48],[-135,48],[135,48]].forEach(([x,z])=>table.add(box(13,42,13,woodMat,x,21,z)));
+// lontar leaves fanned
+const leaves=[];
+for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.BoxGeometry(215,2.2,44),
+std({map:lontarTex,roughness:.9}));
+leaf.position.set((i-2)*16,50+i*2.6,(i-2)*21);leaf.rotation.y=(i-2)*.14;leaf.scale.set(1.18,1,1.35);
+leaf.castShadow=true;leaf.receiveShadow=true;table.add(leaf);leaves.push(leaf);
+const scriptPlane=new THREE.Mesh(new THREE.PlaneGeometry(248,56),std({map:lontarTex,roughness:.9}));
+scriptPlane.rotation.x=-Math.PI/2;scriptPlane.rotation.z=(i-2)*.14;
+scriptPlane.position.set((i-2)*16,51.6+i*2.6,(i-2)*21);scriptPlane.receiveShadow=true;table.add(scriptPlane);
+table.add(cyl(1.6,1.6,47,woodMat,(i-2)*16-104,51+i*2.6,(i-2)*21,8)).children;
+table.children[table.children.length-1].rotation.x=Math.PI/2;}
+const candleFlames=[];
+[-190,190].forEach(x=>{ms.add(cyl(3.4,5,30,goldMat,x,15,120,12));
+const fl=sprite(0xffb84a,.95,26);fl.position.set(x,40,120);ms.add(fl);candleFlames.push(fl);
+const glow=sprite(0xff9a30,.32,95);glow.position.set(x,42,120);ms.add(glow);candleFlames.push(glow);});
+// ---------- DAHA (x=-6000) ----------
+const DAHA=-6000;const daha=new THREE.Group();daha.position.x=DAHA;scene.add(daha);
+const dground=new THREE.Mesh(new THREE.PlaneGeometry(1300,1000),grassMat);
+dground.rotation.x=-Math.PI/2;dground.receiveShadow=true;daha.add(dground);
+const dahaGate=paduraksa(.72);dahaGate.position.set(90,0,30);daha.add(dahaGate);
+const dahaCourt=new THREE.Group();dahaCourt.position.set(-40,0,-190);daha.add(dahaCourt);
+dahaCourt.add(box(120,6,84,brickDark,0,3,0));
+[[-48,-30],[48,-30],[-48,30],[48,30]].forEach(([x,z])=>dahaCourt.add(cyl(1.8,2.2,27,woodMat,x,19.5,z,10)));
+const dRoof=tierRoof(136,98,40,tileMat,3);dRoof.position.y=33;dahaCourt.add(dRoof);
+for(let i=0;i<12;i++){const h=house(25+rng()*10,20+rng()*8,13+rng()*4);
+h.position.set(-330+(i%6)*128,0,150+Math.floor(i/6)*130);h.rotation.y=(rng()-.5)*.6;daha.add(h);}
+for(let i=0;i<14;i++){const t=rng()>.5?tree(.9+rng()*.7):palm(.85+rng()*.6);
+t.position.set((rng()-.5)*980,0,(rng()-.5)*760);daha.add(t);}
+const dahaBanners=[];
+for(let i=0;i<5;i++){const b=banner(0x2e7d6b,34);b.position.set(-220+i*105,0,84);daha.add(b);dahaBanners.push(b);}
+// ---------- MAP (x=9000, one brief shot) ----------
+const MAPX=9000;const mapG=new THREE.Group();mapG.position.x=MAPX;scene.add(mapG);
+const mapTexC=tex(1024,1024,(x,w,h)=>{x.fillStyle='#a8c4b4';x.fillRect(0,0,w,h);
+speckle(x,w,h,3000,['#98b4a4','#bcd2c2'],2,7);
+x.fillStyle='#7fae6a';x.strokeStyle='#5d8a4c';x.lineWidth=5;
+const blob=(cx,cy,rx,ry,rot)=>{x.save();x.translate(cx,cy);x.rotate(rot);x.beginPath();
+for(let a=0;a<=6.4;a+=.42){const rr=1+.16*Math.sin(a*3+cx);
+const px=Math.cos(a)*rx*rr,py=Math.sin(a)*ry*rr;a===0?x.moveTo(px,py):x.lineTo(px,py);}
+x.closePath();x.fill();x.stroke();x.restore();};
+blob(300,330,215,120,-.5);blob(560,560,300,74,.16);blob(760,320,150,190,.4);
+blob(880,620,90,130,-.3);blob(430,760,120,52,.1);blob(640,800,105,46,-.08);
+x.fillStyle='rgba(246,239,226,.9)';x.font='800 40px system-ui,sans-serif';x.textAlign='center';
+x.fillText('JAWA',560,545);x.font='700 30px system-ui,sans-serif';x.fillText('SUMATERA',270,300);
+x.fillText('KALIMANTAN',770,300);x.fillText('SULAWESI',890,610);});
+mapTexC.wrapS=mapTexC.wrapT=THREE.ClampToEdgeWrapping;
+const mapPlane=new THREE.Mesh(new THREE.PlaneGeometry(760,760),std({map:mapTexC,roughness:1}));
+mapPlane.rotation.x=-Math.PI/2;mapPlane.receiveShadow=true;mapG.add(mapPlane);
+const mapPin=cone(17,52,std({color:0xb03a2e,roughness:.6}),86,26,96,14);
+mapPin.rotation.x=Math.PI;mapG.add(mapPin);
+const mapRings=[];
+for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.RingGeometry(26,31,40),
+new THREE.MeshBasicMaterial({color:0xb03a2e,transparent:true,opacity:.8,side:THREE.DoubleSide,depthWrite:false}));
+r.rotation.x=-Math.PI/2;r.position.set(86,3,96);mapG.add(r);mapRings.push(r);}
+// ---------- people groups ----------
+const clothCols=[0x7a4a8c,0xb03a2e,0x2e6b8c,0xc87a3a,0x4a7a4c,0x8c2e5a,0xd8a83a,0x5a4a8c];
+function makePeople(n,hatFn){const arr=[];for(let i=0;i<n;i++){
+const p=person(clothCols[i%clothCols.length],clothCols[(i+3)%clothCols.length],hatFn?hatFn(i):(i%3===0?2:0));
+scene.add(p);arr.push(p);}return arr;}
+const citizens=makePeople(16,i=>i%4===0?1:(i%3===0?2:0));
+const courtiers=makePeople(10,()=>2);
+const farmers=makePeople(8,()=>1);
+const merchants=makePeople(14,i=>i%3===0?1:2);
+const soldiersA=makePeople(12,()=>2),soldiersB=makePeople(12,()=>2);
+soldiersA.concat(soldiersB).forEach(g=>g.scale.setScalar(.95));
+courtiers.forEach(g=>g.scale.setScalar(.85));
+const scribe=makePeople(1,()=>0)[0];scribe.scale.setScalar(1.25);
+const visitors=makePeople(10,i=>i%2?1:0);
+// hero silhouettes (labelled, generic)
+const heroKing=person(0x8c2e2e,0xd8a83a,2);heroKing.scale.setScalar(1.28);scene.add(heroKing);
+const heroMada=person(0x2e2a3a,0xd8a83a,2);heroMada.scale.setScalar(1.3);scene.add(heroMada);
+// ---------- atmosphere ----------
+const mistSprites=[];
+for(let i=0;i<22;i++){const sp=sprite(0xf2f0e2,.16,260+rng()*260);
+sp.userData={a:rng()*6.3,r:300+rng()*520,h:44+rng()*110,ph:rng()*9,baseOp:.1+rng()*.14};
+scene.add(sp);mistSprites.push(sp);}
+const cloudSprites=[];
+for(let i=0;i<14;i++){const sp=sprite(0xffffff,.5,340+rng()*380);
+sp.position.set((rng()-.5)*2600,430+rng()*260,-700+rng()*900);
+sp.userData={ph:rng(),sp:9+rng()*13};scene.add(sp);cloudSprites.push(sp);}
+const smokeSprites=[];
+for(let i=0;i<34;i++){const sp=sprite(0x5a544c,.4,60+rng()*70);
+sp.userData={ph:rng(),ox:(rng()-.5)*520,oz:(rng()-.5)*420,zone:i%3};
+scene.add(sp);smokeSprites.push(sp);}
+const flameSprites=[];
+for(let i=0;i<20;i++){const sp=sprite(0xff8a30,.9,34+rng()*38);
+const hs=houseSpots[(rng()*houseSpots.length)|0]||[0,0];
+sp.userData={x:hs[0]+(rng()-.5)*22,z:hs[1]+(rng()-.5)*18,ph:rng()*9};
+scene.add(sp);flameSprites.push(sp);}
+const birds=[];
+for(let i=0;i<9;i++){const b=new THREE.Group();
+const wm=std({color:0x2e3438,roughness:1,side:THREE.DoubleSide});
+const w1=box(11,.5,3.4,wm,-5.5,0,0),w2=box(11,.5,3.4,wm,5.5,0,0);
+b.add(w1,w2);b.userData={r:340+rng()*420,h:210+rng()*150,sp:.05+rng()*.05,ph:rng()*9};
+scene.add(b);birds.push(b);}
+function points(n,color,size,opacity){const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+const pts=new THREE.Points(geo,new THREE.PointsMaterial({color,size,transparent:true,opacity,
+map:softTex,depthWrite:false}));scene.add(pts);return pts;}
+const dust=points(340,0xffe8b8,3.4,.3);
+const embers=points(300,0xffa040,4.2,.85);
+const sunDisc=sprite(0xffd9a0,.0,420);scene.add(sunDisc);
+// ---------- overlay ----------
+const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
+const x2=oc.getContext('2d');
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
+x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
+x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
+function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
+x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(16,12,8,.82)';
+x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
+x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
+lines.forEach((l,i)=>txt(l[0],540,y-h/2+72+i*88,l[1]||58,l[2]||'#f6efe2','center',900,alpha));}
+function pointerLabel(s,x,y,tx,ty,alpha,color='#ffd21f'){if(alpha<=0)return;
+x2.save();x2.globalAlpha=alpha;x2.strokeStyle=color;x2.lineWidth=4;
+x2.beginPath();x2.moveTo(x,y+34);x2.lineTo(tx,ty);x2.stroke();
+x2.fillStyle=color;x2.beginPath();x2.arc(tx,ty,10,0,7);x2.fill();x2.restore();
+x2.save();x2.globalAlpha=alpha;x2.font='800 44px system-ui,sans-serif';
+const wdt=x2.measureText(s).width+52;x2.fillStyle='rgba(16,12,8,.8)';
+x2.beginPath();x2.roundRect(x-wdt/2,y-38,wdt,76,18);x2.fill();
+x2.strokeStyle='rgba(255,210,31,.85)';x2.lineWidth=3;x2.stroke();x2.restore();
+txt(s,x,y,44,'#f6efe2','center',800,alpha);}
+const KEY=new Set(['majapahit','trowulan','mojokerto','penanggungan','welirang','anjasmara',
+'mongol','raden','wijaya','jayakatwang','hayam','wuruk','gajah','mada','sumpah','palapa',
+'nagarakretagama','mpu','prapanca','brantas','bajang','ratu','wringin','lawang','segaran',
+'paregreg','islam','demak','daha','bata','merah','imperium']);
+function subtitle(v){
+let ph=null;for(const p of PHRASES){if(v>=p.s-.05&&v<=p.e+.35)ph=p;}
+if(!ph)return;
+let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
+const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
+const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
+x2.font='800 46px system-ui,sans-serif';
+const widths=words.map(w=>x2.measureText(w).width),gap=16;
+const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+x2.save();x2.fillStyle='rgba(16,12,8,.7)';x2.beginPath();
+x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
+let cx=540-total/2;
+words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
+const key=KEY.has(w.toLowerCase());
+txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+cx+=widths[i]+gap;});}
+const CUTS=[EV.s3,EV.s5,EV.s7,EV.s9,EV.s11,EV.s14,EV.s16,EV.s18,EV.s19,EV.s21,EV.s22];
+function overlay(v,t){
+x2.clearRect(0,0,1080,1920);
+if(v<EV.s3){const a=smooth(-1,-.2,v)*(1-smooth(EV.s2+1.2,EV.s3,v));
+const g=x2.createLinearGradient(0,0,0,880);g.addColorStop(0,`rgba(10,12,6,${.6*a})`);g.addColorStop(1,'rgba(10,12,6,0)');
+x2.fillStyle=g;x2.fillRect(0,0,1080,880);
+txt('98 WILAYAH,',540,296,104,'#f6efe2','center',900,a);
+txt('ISTANANYA HILANG?',540,428,96,'#ffd21f','center',900,a);
+txt('MAJAPAHIT · TROWULAN',540,556,42,'#e8dcc0','center',700,a);}
+pointerLabel('TROWULAN · MOJOKERTO',540,360,540,880,win(v,EV.s3+1.4,EV.s4));
+card([['11 × 9 km',96,'#ffd21f'],['situs Trowulan · daftar tentatif UNESCO 2009',38,'#e8dcc0']],420,win(v,EV.s4+1.6,EV.s5));
+card([['1293',104,'#ffd21f'],['Raden Wijaya mengusir pasukan Mongol',40,'#e8dcc0']],420,win(v,EV.s5+2.0,EV.s6));
+pointerLabel('HAYAM WURUK',540,340,540,900,win(v,EV.s7+1.2,EV.s8));
+card([['1350–1389',92,'#ffd21f'],['masa puncak Hayam Wuruk',42,'#e8dcc0']],420,win(v,EV.s7+3.4,EV.s8));
+pointerLabel('GAJAH MADA',540,340,540,920,win(v,EV.s8+1.2,EV.s9));
+card([['SUMPAH PALAPA',72,'#ffd21f'],['tekad menyatukan Nusantara',42,'#e8dcc0']],420,win(v,EV.s8+3.6,EV.s9));
+card([['1365',96,'#ffd21f'],['Nagarakretagama · Mpu Prapanca',42,'#e8dcc0']],420,win(v,EV.s9+2.0,EV.s10));
+card([['98 WILAYAH?',80,'#ffd21f'],['daftar pujian istana · masih diperdebatkan',38,'#e8dcc0']],420,win(v,EV.s10+1.6,EV.s11));
+pointerLabel('GAPURA BAJANG RATU',540,330,540,860,win(v,EV.s12+1.0,EV.s12+4.2));
+pointerLabel('WRINGIN LAWANG',540,330,470,820,win(v,EV.s12+4.0,EV.s13));
+card([['375 × 175 m',92,'#ffd21f'],['Kolam Segaran · dinding bata merah',40,'#e8dcc0']],420,win(v,EV.s13+.9,EV.s14));
+card([['TIDAK SEMALAM',76,'#ffd21f'],['mengapa kota ini runtuh perlahan?',42,'#e8dcc0']],420,win(v,EV.s14+1.2,EV.s15));
+card([['1364 · 1389',88,'#ffd21f'],['Gajah Mada, lalu Hayam Wuruk wafat',40,'#e8dcc0']],420,win(v,EV.s15+1.8,EV.s16));
+card([['PAREGREG 1404–1406',66,'#ffd21f'],['perang saudara menguras istana',42,'#e8dcc0']],420,win(v,EV.s16+2.0,EV.s17));
+pointerLabel('DEMAK',540,340,560,860,win(v,EV.s18+2.6,EV.s19));
+card([['1478',104,'#ffd21f'],['ibu kota lama diserang · pindah ke Daha',40,'#e8dcc0']],420,win(v,EV.s19+1.4,EV.s20));
+card([['±1527',100,'#ffd21f'],['sisa Majapahit jatuh ke Demak',42,'#e8dcc0']],420,win(v,EV.s20+2.2,EV.s21));
+card([['TERKIKIS, BUKAN HILANG',62,'#ffd21f'],['perang saudara · dagang bergeser',40,'#e8dcc0']],420,win(v,EV.s21+2.0,EV.s22));
+if(v>=EV.s3&&v<EV.s25)txt('ILUSTRASI · PENYEDERHANAAN',540,118,30,'rgba(246,239,226,.85)','center',600,.9);
+if(v>=EV.s4&&v<EV.s21)txt('SUMBER: UNESCO · BRITANNICA · NAGARAKRETAGAMA',540,168,28,'rgba(246,239,226,.75)','center',600,.85);
+subtitle(v);
+if(v>=EV.s25){const a=smooth(EV.s25,EV.s25+1.1,v);
+x2.save();x2.fillStyle=`rgba(8,10,6,${.42*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
+txt('MAJAPAHIT',540,620,104,'#f6efe2','center',900,a);
+txt('KE MANA PERGINYA IMPERIUM?',540,742,50,'#ffd21f','center',800,a);
+txt('Visualisasi ilustratif,',540,906,50,'#ffd21f','center',600,a);
+txt('bukan rekonstruksi berskala.',540,982,50,'#ffd21f','center',600,a);
+txt('Ikuti Rekam Jejak IDN',540,1130,42,'#f6efe2','center',800,a);
+txt('untuk kisah Indonesia berikutnya',540,1194,36,'#e8dcc0','center',600,a);
+txt('Sumber: UNESCO · Britannica · Museum Trowulan',540,1330,30,'#d8cbb2','center',500,a);}
+const marks=[['MISTERI',150,EV.s1],['PUNCAK',420,EV.s7],['RUNTUH',690,EV.s16],['JEJAK',930,EV.s22]];
+x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
+x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
+marks.forEach(([d,mx,vt])=>{x2.fillStyle=v>=vt?'#ffd21f':'rgba(246,239,226,.55)';
+x2.beginPath();x2.arc(mx,1821,9,0,7);x2.fill();
+txt(d,mx,1774,29,v>=vt?'#ffd21f':'#d8d0bc','center',800,.95);});
+let fade=0;for(const c of CUTS){const d=Math.abs(v-c);if(d<.26)fade=Math.max(fade,1-d/.26);}
+if(fade>0){x2.fillStyle=`rgba(6,8,4,${fade*.92})`;x2.fillRect(0,0,1080,1920);}
+}
+// ---------- camera shots [v0,v1,pos0,pos1,look0,look1] ----------
+const SHOTS=[
+[-1,EV.s2,[-520,430,640],[-240,330,700],[-20,40,-60],[30,36,-40]],                 // hook aerial capital alive->mist
+[EV.s2,EV.s3,[205,86,235],[150,64,300],[125,52,-35],[122,48,-35]],                  // bridge Bajang Ratu close
+[EV.s3,EV.s4,[MAPX-60,560,620],[MAPX+70,500,540],[MAPX,20,40],[MAPX+20,16,60]],    // map brief Trowulan pin
+[EV.s4,EV.s5,[-560,380,560],[-180,300,640],[-60,20,-40],[40,24,-60]],              // site extent canals market
+[EV.s5,EV.s6,[PORT+215,84,475],[PORT+95,64,405],[PORT-50,24,130],[PORT-10,26,140]], // Mongol-era junks coast
+[EV.s6,EV.s7,[FIELD-158,56,242],[FIELD-72,46,198],[FIELD+24,20,-52],[FIELD+36,21,-62]], // battlefield banners
+[EV.s7,EV.s8,[192,108,-34],[138,86,-84],[30,32,-300],[30,30,-306]],                // palace court Hayam Wuruk
+[EV.s8,EV.s9,[-158,44,214],[-112,38,182],[-28,25,28],[-18,26,22]],                    // Gajah Mada road banners citizens
+[EV.s9,EV.s10,[MS-125,102,318],[MS-48,82,262],[MS+6,48,62],[MS+12,47,60]],          // lontar manuscript
+[EV.s10,EV.s11,[MS+128,96,300],[MS+52,78,248],[MS,47,60],[MS-8,47,60]],          // debate over manuscript
+[EV.s11,EV.s12,[-560,150,540],[-300,104,610],[-320,14,420],[-150,18,360]],         // rice Brantas farmers
+[EV.s12,EV.s13,[330,170,330],[60,120,430],[90,44,-60],[-60,40,-120]],              // gates brick city sweep
+[EV.s13,EV.s14,[-520,330,560],[-300,250,620],[-205,10,215],[-195,12,210]],         // Segaran aerial
+[EV.s14,EV.s15,[-420,260,620],[-140,190,700],[0,36,-60],[30,34,-80]],              // dusk question city
+[EV.s15,EV.s16,[182,86,-52],[132,68,-100],[30,30,-302],[30,28,-308]],               // memorial empty thrones
+[EV.s16,EV.s17,[FIELD+165,60,252],[FIELD+80,48,205],[FIELD-22,20,-52],[FIELD-34,21,-62]], // Paregreg two camps
+[EV.s17,EV.s18,[PORT+360,132,470],[PORT+195,98,405],[PORT+10,26,120],[PORT-20,28,90]], // coastal port grows
+[EV.s18,EV.s19,[PORT+90,86,-40],[PORT+190,70,-120],[PORT+300,44,-330],[PORT+300,42,-330]], // Demak mosque merchants
+[EV.s19,EV.s20,[-380,185,520],[-130,135,575],[30,36,-40],[60,34,-60]],             // old capital attacked fire
+[EV.s20,EV.s21,[DAHA+262,128,392],[DAHA+140,94,330],[DAHA+6,32,-70],[DAHA-14,30,-95]], // Daha remnant falls
+[EV.s21,EV.s22,[-540,400,660],[-220,310,720],[-10,30,-40],[30,28,-50]],            // payoff ghost city over fields
+[EV.s22,EV.s23,[-215,118,575],[-42,88,522],[42,14,298],[46,13,296]],              // present village excavation
+[EV.s23,EV.s24,[240,70,240],[176,54,300],[125,50,-35],[124,48,-35]],               // Bajang Ratu sunset
+[EV.s24,EV.s25,[-260,210,620],[60,170,680],[40,36,-40],[70,34,-50]],               // CTA sunrise gate+pool
+[EV.s25,EV.s25+12,[-90,240,640],[-260,270,600],[30,40,-40],[0,38,-50]],            // endcard drift
+];
+function shotAt(v){let s=SHOTS[SHOTS.length-1];
+for(const sh of SHOTS)if(v>=sh[0]&&v<sh[1]){s=sh;break;}
+const f=ease(clamp((v-s[0])/(s[1]-s[0]),0,1));
+return{pos:s[2].map((p,i)=>lerp(p,s[3][i],f)),look:s[4].map((p,i)=>lerp(p,s[5][i],f))};}
+const LIGHT=[
+[-1,0x3f86c0,0xbcdcee,0xf8dfae,0xdfe6cc,3.0,0xffd9a0,1.34,1.31],
+[EV.s5,0x4a90c4,0xc2dcea,0xf2ddb4,0xdce6d4,3.15,0xffe0b0,1.4,1.31],
+[EV.s9,0x46688a,0xa8c0cc,0xe8d8b0,0xc8d2c2,2.9,0xffd9a0,1.45,1.34],
+[EV.s11,0x3d8ac2,0xb8dcee,0xf6e2ae,0xdce8da,3.25,0xffe6b4,1.42,1.32],
+[EV.s14,0x4a5a8e,0xd8a888,0xf8b878,0xe0c8a8,2.3,0xffb870,1.12,1.26],
+[EV.s15,0x5a6a7e,0xaeb8bc,0xd8c8ae,0xc4c8bc,2.0,0xe8d8c0,1.05,1.22],
+[EV.s16,0x6a5a52,0xc4a888,0xe8b078,0xd8bfa4,2.35,0xffc890,1.1,1.25],
+[EV.s18,0x3d84b8,0xb4d8e8,0xf8e2ae,0xe0e6d2,3.1,0xffe6b4,1.38,1.31],
+[EV.s19,0x4a3a3e,0xa87868,0xf08858,0xc8a088,2.1,0xff9860,1.0,1.24],
+[EV.s22,0x3d84b8,0xb4d8e8,0xf8e2ae,0xe0e6d2,3.2,0xffe6b4,1.42,1.33],
+[EV.s23,0x4a6a9e,0xd8b8a8,0xf8c890,0xe2d4bc,2.5,0xffb870,1.18,1.28],
+[EV.s24,0x5a86b8,0xe8c8a4,0xfbd9a0,0xe6dcc2,2.9,0xffc890,1.3,1.31],
+];
+function lightAt(v){let a=LIGHT[0],b=LIGHT[LIGHT.length-1];
+for(let i=0;i<LIGHT.length-1;i++)if(v>=LIGHT[i][0]&&v<=LIGHT[i+1][0]){a=LIGHT[i];b=LIGHT[i+1];break;}
+const f=smooth(a[0],b[0],v);
+const mixC=i=>C(a[i]).lerp(C(b[i]),f);
+skyU.top.value.copy(mixC(1));skyU.mid.value.copy(mixC(2));skyU.bot.value.copy(mixC(3));
+scene.fog.color.copy(mixC(4));sun.intensity=lerp(a[5],b[5],f);sun.color.copy(mixC(6));
+hemi.intensity=lerp(a[7],b[7],f);renderer.toneMappingExposure=lerp(a[8],b[8],f);
+const dawn=smooth(EV.s22,EV.s24,v);
+skyU.sunDir.value.set(lerp(-.72,.78,dawn),lerp(.3,.16,dawn),-.5).normalize();
+sunDisc.material.opacity=.8*smooth(EV.s23,EV.s24+1,v);}
+let _fc=0;
+function renderAt(t){const v=t-O;
+const cam=shotAt(v);lightAt(v);
+let shake=0;
+if(v>=EV.s16&&v<EV.s17)shake=.9; if(v>=EV.s19&&v<EV.s20)shake=1.5;
+camera.position.set(cam.pos[0]+Math.sin(v*.4)*1.7+Math.sin(v*31)*shake,
+cam.pos[1]+Math.sin(v*.31)*1.2+Math.cos(v*27)*shake*.7,cam.pos[2]);
+camera.lookAt(cam.look[0],cam.look[1],cam.look[2]);
+skyDome.position.set(camera.position.x,0,camera.position.z);
+sun.position.set(cam.look[0]-520,580,cam.look[2]-340);
+sun.target.position.set(cam.look[0],0,cam.look[2]);
+sunDisc.position.set(cam.look[0]+900,240,cam.look[2]-900);
+// disappearance: hook mist swallows houses; present day swaps village
+const hookGone=v>=EV.s1+5.6&&v<EV.s2;
+ancientHouses.visible=!hookGone&&!(v>=EV.s22);
+market.visible=!hookGone&&!(v>=EV.s22)&&!(v>=EV.s8&&v<EV.s9);
+modern.visible=v>=EV.s22;excavation.visible=v>=EV.s22;
+mosque.visible=v>=EV.s18&&v<EV.s19;
+mapG.visible=v>=EV.s3&&v<EV.s4;
+if(mapG.visible){mapPin.scale.setScalar(1+.25*Math.sin(v*6));
+mapRings.forEach((r,i)=>{const f=((v-EV.s3)*.3+i/3)%1,s=1+f*4.4;
+r.scale.set(s,s,1);r.material.opacity=.85*(1-f);});}
+// water glints + boats + ships
+poolGlint.position.x=Math.sin(v*.22)*95;poolGlint.material.opacity=.26+.12*Math.sin(v*.8);
+canalBoats.forEach((b,i)=>{b.position.z=[-260,40,300][i]+Math.sin(v*.07+i*2.2)*130;
+b.position.y=1.8+Math.sin(v*1.3+i*2)*.5;b.rotation.z=Math.sin(v*.9+i)*.02;});
+ships.forEach((sh,i)=>{sh.position.y=3+Math.sin(v*.85+i*2.1)*1.5;
+sh.rotation.z=Math.sin(v*.6+i*1.7)*.022;sh.rotation.x=Math.cos(v*.5+i)*.014;});
+// banners flutter
+[...roadBanners,...fieldBanners,...dahaBanners].forEach((b,i)=>{
+b.userData.cloth.rotation.y=Math.sin(v*2.6+i*1.3)*.34;
+b.userData.cloth.scale.x=1+Math.sin(v*3.4+i)*.07;});
+// candle flames
+candleFlames.forEach((fl,i)=>{const s=(i%2?95:26)*(1+Math.sin(v*11+i*2.4)*.13);
+fl.scale.set(s,s*.72,1);});
+// people acts
+const cityOn=v<EV.s3||(v>=EV.s4&&v<EV.s5)||(v>=EV.s8&&v<EV.s9)||(v>=EV.s12&&v<EV.s15)||(v>=EV.s19&&v<EV.s20);
+citizens.forEach((g,i)=>{g.visible=cityOn&&!hookGone;if(!g.visible)return;
+if(i%3===2){const f=((v*.016+i*.19)%1);
+place(g,lerp(-340,360,f),Math.abs(Math.sin(v*6+g.userData.ph))*.45,86+(i%4)*9,Math.PI/2);
+walkPose(g,v,.9,.75);}
+else{const spots=[[-260,96],[-120,140],[30,96],[190,130],[300,96],[-40,-120],[220,-110],
+[-300,-60],[90,180],[-160,320],[260,300],[20,-240]];
+const s2=spots[i%spots.length];
+place(g,s2[0]+Math.sin(i*2.1)*14,0,s2[1]+Math.cos(i*1.7)*10,Math.sin(i*2.3)*.9);
+idlePose(g,v);if(i%4===0)g.userData.arms[1].rotation.x=-2.0+Math.sin(v*1.6+i)*.18;}});
+const courtOn=(v>=EV.s7&&v<EV.s9)||(v>=EV.s15&&v<EV.s16);
+courtiers.forEach((g,i)=>{g.visible=courtOn;if(!g.visible)return;
+const x=-52+(i%5)*26,z=-238+Math.floor(i/5)*30;
+place(g,x,0,z,Math.PI+Math.sin(i)*.3);idlePose(g,v,.7);
+if(v>=EV.s15)g.userData.arms[0].rotation.x=-.9;});
+heroKing.visible=v>=EV.s7&&v<EV.s8;
+if(heroKing.visible){place(heroKing,30,0,-248,0);idlePose(heroKing,v,.55);
+heroKing.userData.arms[1].rotation.x=-1.15+Math.sin(v*1.1)*.12;}
+heroMada.visible=v>=EV.s8&&v<EV.s9;
+if(heroMada.visible){place(heroMada,-46,0,42,-.3);idlePose(heroMada,v,.6);
+heroMada.userData.arms[1].rotation.x=-2.45+Math.sin(v*1.3)*.1;
+heroMada.userData.arms[0].rotation.x=-.4;}
+farmers.forEach((g,i)=>{g.visible=v>=EV.s11&&v<EV.s12;if(!g.visible)return;
+place(g,-520+(i%4)*118+Math.sin(v*.5+i)*16,.6,360+Math.floor(i/4)*110,i*1.1);
+idlePose(g,v);g.userData.arms[0].rotation.x=-1.7+Math.sin(v*2.2+i*1.4)*.55;
+g.userData.arms[1].rotation.x=-1.7+Math.cos(v*2.2+i*1.4)*.55;});
+merchants.forEach((g,i)=>{const on=(v>=EV.s5&&v<EV.s6)||(v>=EV.s17&&v<EV.s19)||(v>=EV.s20&&v<EV.s21);
+g.visible=on;if(!g.visible)return;
+const baseX=v>=EV.s20&&v<EV.s21?DAHA:PORT;
+if(i%3===2){const f=((v*.02+i*.23)%1);
+place(g,baseX+lerp(-380,380,f),Math.abs(Math.sin(v*6+g.userData.ph))*.45,v>=EV.s20?70:26+(i%3)*12,Math.PI/2);
+walkPose(g,v,.9,.75);}
+else place(g,baseX-360+(i*57)%720,0,(v>=EV.s20?40:-30)+(i%4)*26,Math.sin(i*1.9)*.9),idlePose(g,v);});
+[soldiersA,soldiersB].forEach((arr,side)=>arr.forEach((g,i)=>{
+g.visible=(v>=EV.s6&&v<EV.s7)||(v>=EV.s16&&v<EV.s17);if(!g.visible)return;
+const x=FIELD+(side?82:-82)+(i%3)*20*(side?1:-1),z=-205+Math.floor(i/3)*128+(i%2)*24;
+place(g,x,Math.abs(Math.sin(v*5.4+g.userData.ph))*.5,z,side?-Math.PI/2:Math.PI/2);
+walkPose(g,v,.7,.55);g.userData.arms[1].rotation.x=-2.2+Math.sin(v*2+i)*.2;}));
+scribe.visible=v>=EV.s9&&v<EV.s11;
+if(scribe.visible){place(scribe,MS+158,0,138,Math.PI+.5);idlePose(scribe,v,.5);
+scribe.userData.arms[1].rotation.x=-1.55+Math.sin(v*3.1)*.22;
+scribe.userData.arms[0].rotation.x=-1.2;}
+visitors.forEach((g,i)=>{g.visible=v>=EV.s22;if(!g.visible)return;
+if(i<5){place(g,-16+i*30,4.6,262+(i%2)*70,Math.sin(i*2)*.8);idlePose(g,v,.8);
+g.userData.arms[1].rotation.x=-1.6+Math.sin(v*1.8+i)*.3;}
+else{const f=((v*.014+i*.17)%1);
+place(g,lerp(-320,340,f),Math.abs(Math.sin(v*6+g.userData.ph))*.45,96+(i%3)*10,Math.PI/2);
+walkPose(g,v,.85,.7);}});
+// smoke: battlefield, burning capital, cooking fires
+smokeSprites.forEach(sp=>{const u=sp.userData;
+let on=false,bx=0,bz=0,by=30;
+if(u.zone===0&&((v>=EV.s6&&v<EV.s7)||(v>=EV.s16&&v<EV.s17))){on=true;bx=FIELD;bz=-40;by=26;}
+if(u.zone===1&&v>=EV.s19&&v<EV.s20){on=true;bx=20;bz=-40;by=44;}
+if(u.zone===2&&cityOn&&!hookGone){on=true;bx=-80;bz=-60;by=34;}
+sp.visible=on;if(!on)return;
+const f=(v*.05+u.ph)%1;
+sp.position.set(bx+u.ox*.7+f*70,by+f*190,bz+u.oz*.7-f*36);
+const s=(70+f*230)*(u.zone===2?.55:1);sp.scale.set(s,s*.66,1);
+sp.material.opacity=(u.zone===2?.16:.42)*(1-f);});
+flameSprites.forEach(sp=>{const u=sp.userData;
+sp.visible=v>=EV.s19&&v<EV.s20;if(!sp.visible)return;
+const flick=1+Math.sin(v*13+u.ph*7)*.3;
+sp.position.set(u.x,38+Math.sin(v*7+u.ph)*5,u.z);
+sp.scale.set(66*flick,96*flick,1);sp.material.opacity=.92;});
+embers.visible=v>=EV.s19&&v<EV.s20;
+if(embers.visible){const pp=embers.geometry.attributes.position;
+for(let i=0;i<300;i++){const hs=houseSpots[i%houseSpots.length]||[0,0];
+const f=(v*.16+(i*.618)%1)%1;
+pp.setXYZ(i,hs[0]+Math.sin(i*2.4+v)*30,26+f*150,hs[1]+Math.cos(i*1.9)*24);}
+pp.needsUpdate=true;}
+// mist (thicker during hook disappearance + memorial)
+const mistBoost=hookGone?2.6:((v>=EV.s14&&v<EV.s16)?1.7:1);
+mistSprites.forEach(sp=>{const u=sp.userData,a=u.a+v*.006;
+const cx=(v>=EV.s5&&v<EV.s6)||(v>=EV.s17&&v<EV.s19)?PORT:
+((v>=EV.s6&&v<EV.s7)||(v>=EV.s16&&v<EV.s17)?FIELD:
+(v>=EV.s20&&v<EV.s21?DAHA:0));
+sp.position.set(cx+Math.cos(a)*u.r,u.h,Math.sin(a)*u.r*.72-40);
+sp.material.opacity=Math.min(.62,u.baseOp*mistBoost*(0.82+.3*Math.sin(v*.4+u.ph)));});
+cloudSprites.forEach(sp=>{sp.position.x=camera.position.x+(((sp.userData.ph*2600+v*sp.userData.sp)%2600)-1300);});
+birds.forEach(b=>{const u=b.userData,a=v*u.sp+u.ph;
+const cx=(v>=EV.s17&&v<EV.s19)?PORT:0;
+b.position.set(cx+Math.cos(a)*u.r,u.h+Math.sin(v*1.7+u.ph)*8,Math.sin(a)*u.r*.8-80);
+b.rotation.y=-a;
+b.children[0].rotation.z=Math.sin(v*10+u.ph)*.72;
+b.children[1].rotation.z=-Math.sin(v*10+u.ph)*.72;});
+{const pp=dust.geometry.attributes.position;
+for(let i=0;i<340;i++){const a=i*2.39996;
+pp.setXYZ(i,camera.position.x+Math.sin(a)*380+Math.sin(v*.5+i)*18,12+((i*41)%170),
+cam.look[2]+Math.cos(a)*330);}
+pp.needsUpdate=true;dust.material.opacity=.26;}
+overlay(v,t);
+renderer.shadowMap.needsUpdate=(_fc++%3===0);
+renderer.render(scene,camera);
+}
+window.renderAt=renderAt;window.ready=Promise.resolve();
+if(Q.get('t'))renderAt(+Q.get('t'));
+</script></body></html>
