@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Cengkih Maluku — Bunga Kecil Direbutkan Dunia · Rekam Jejak IDN</title>
+<style>html,body{margin:0;background:#12303a;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+import * as THREE from 'three';
+const VO_OFFSET=1.0, DURATION=152.6, EV={"s1": 0.0, "s2": 6.816, "s3": 10.601, "s4": 16.348, "s5": 21.336, "s6": 27.461, "s7": 32.935, "s8": 38.26, "s9": 43.899, "s10": 49.261, "s11": 55.844, "s12": 61.286, "s13": 66.862, "s14": 72.685, "s15": 78.431, "s16": 84.215, "s17": 90.321, "s18": 96.64, "s19": 102.379, "s20": 108.509, "s21": 114.173, "s22": 119.972, "s23": 126.066, "s24": 131.855, "s25": 137.89, "s26": 143.079};
+const RAW=`Bagaimana,0.0,0.469|kuncup,0.469,1.089|bunga,1.089,1.409|sekecil,1.409,1.849|ini,1.849,2.169|membuat,2.169,3.009|bangsa,3.009,3.409|Eropa,3.409,3.889|berebut,3.889,4.549|berlayar,4.549,5.189|ke,5.189,5.449|Maluku?,5.449,5.709/Mari,6.816,7.091|kita,7.091,7.331|bahas,7.331,7.831|soal,7.831,8.371|cengkih,8.371,9.051|Maluku.,9.051,9.571/Cengkih,10.601,11.016|adalah,11.016,11.476|kuncup,11.476,12.216|bunga,12.216,12.476|kering,12.476,12.856|dari,12.856,13.516|pohon,13.516,14.056|di,14.056,14.276|tanah,14.276,14.716|vulkanik.,14.716,15.416/Aslinya,16.348,17.102|ia,17.122,17.322|hanya,17.322,17.542|tumbuh,17.542,17.982|di,17.982,18.202|lima,18.202,18.482|pulau,18.482,18.762|kecil,18.762,19.482|Maluku,19.482,19.862|Utara.,19.862,20.322/Ternate,21.336,21.918|Tidore,22.218,22.658|Moti,22.918,23.298|Makian,23.518,23.978|dan,24.078,24.178|Bacan,24.178,24.678|adalah,24.678,25.338|rumah,25.338,25.758|pertamanya.,25.758,26.458/Jauh,27.461,27.939|sebelum,27.939,28.279|Eropa,28.279,28.599|datang,28.599,29.099|pedagang,29.239,29.719|Asia,29.719,29.999|sudah,29.999,30.379|membawanya,30.379,31.219|ke,31.219,31.569|mana-mana.,31.569,31.919/Setiap,32.935,33.436|berpindah,33.436,33.876|tangan,33.876,34.356|harganya,34.356,34.956|naik,34.956,35.456|sampai,35.456,35.976|jadi,35.976,36.416|barang,36.416,36.796|mewah.,36.796,37.296/Sejumlah,38.26,38.724|tulisan,38.724,39.084|menyebut,39.084,39.544|sekilo,39.904,40.264|cengkih,40.264,40.824|pernah,40.824,41.164|setara,41.164,41.804|sekilo,41.804,42.284|emas.,42.284,42.844/Kelangkaan,43.899,44.476|itulah,44.476,44.896|kuncinya,44.896,45.516|karena,45.516,46.016|dunia,46.016,46.816|tidak,46.816,47.176|punya,47.176,47.576|sumber,47.576,47.936|lain.,47.936,48.236/Tahun,49.261,49.627|lima,49.627,49.872|belas,49.872,50.117|dua,50.117,50.362|belas,50.362,50.607|Portugis,51.087,51.707|mencapai,51.707,52.167|Maluku,52.167,52.627|dan,52.627,53.047|bersekutu,53.047,53.907|dengan,53.907,54.107|Ternate.,54.107,54.807/Sembilan,55.844,56.2|tahun,56.2,56.46|kemudian,56.46,57.06|Spanyol,57.3,57.82|tiba,57.82,58.2|di,58.2,58.52|Tidore,58.52,58.84|dan,58.84,59.18|memuat,59.18,59.82|cengkih.,59.82,60.26/Persaingan,61.286,61.83|Ternate,61.83,62.37|dan,62.37,62.59|Tidore,62.59,63.13|membuka,63.13,63.93|celah,63.93,64.47|bagi,64.47,64.83|perebutan,64.83,65.41|Eropa.,65.41,65.97/Benteng,66.862,67.289|dibangun,67.289,67.989|kapal,68.169,68.429|bersenjata,68.429,68.929|berpatroli,68.929,69.709|harga,69.969,70.389|diatur,70.389,70.829|dengan,70.829,71.089|tekanan.,71.089,71.769/Tahun,72.685,73.12|enam,73.12,73.39|belas,73.39,73.66|kosong,73.66,73.93|lima,73.93,74.2|Belanda,74.6,75.32|mengusir,75.32,76.1|Portugis,76.1,76.7|dari,76.7,76.9|Maluku.,76.9,77.42/VOC,78.431,78.946|kemudian,78.946,79.346|memaksa,79.346,80.026|cengkih,80.026,80.726|hanya,80.726,81.106|boleh,81.106,81.406|dijual,81.406,81.966|kepada,81.966,82.226|perusahaan.,82.226,83.286/Pohon,84.215,84.603|di,84.603,84.743|luar,84.743,85.023|wilayah,85.023,85.443|kendalinya,85.443,86.183|dimusnahkan,86.183,87.323|agar,87.323,87.843|pasokan,87.843,88.403|tetap,88.403,88.763|langka.,88.763,89.243/Bagi,90.321,90.639|warga,90.639,90.939|setempat,90.939,91.479|monopoli,91.759,92.299|itu,92.299,92.559|berarti,92.559,93.039|tekanan,93.039,93.919|dan,93.919,94.079|kehilangan,94.079,94.779|penghidupan.,94.779,95.599/Tetapi,96.64,97.034|monopoli,97.034,97.774|seketat,97.774,98.254|itu,98.254,98.554|ternyata,98.554,99.274|bocor,99.274,99.914|oleh,99.914,100.214|bibit,100.214,100.714|selundupan.,100.714,101.414/Sekitar,102.379,102.879|tujuh,102.879,103.184|belas,103.184,103.489|tujuh,103.489,103.794|puluh,103.794,104.099|bibit,104.439,104.959|cengkih,104.959,105.379|dibawa,105.379,105.819|keluar,105.819,106.219|ke,106.219,106.539|Mauritius.,106.539,107.299/Dari,108.509,108.734|sana,108.734,109.034|pohon,109.034,109.694|cengkih,109.694,110.094|menyebar,110.094,110.654|dan,110.654,111.114|monopoli,111.114,112.034|runtuh,112.034,112.534|bertahap.,112.534,113.174/Kini,114.173,114.521|cengkih,114.721,115.101|tumbuh,115.101,115.461|di,115.461,115.561|banyak,115.561,115.961|negara,115.961,116.521|dan,116.521,116.881|terasa,116.881,117.541|seperti,117.541,117.881|bumbu,117.881,118.461|biasa.,118.461,118.901/Jadi,119.972,120.203|yang,120.203,120.403|direbutkan,120.403,120.923|bukan,120.923,121.183|bunganya,121.183,121.823|melainkan,122.083,122.743|kelangkaan,122.743,123.563|yang,123.563,123.703|hanya,123.703,124.123|ada,124.123,124.383|di,124.383,124.563|Maluku.,124.563,124.983/Lima,126.066,126.249|pulau,126.249,126.469|kecil,126.469,127.129|pernah,127.129,127.489|memegang,127.489,128.149|rempah,128.149,129.049|yang,129.049,129.189|dicari,129.189,129.609|seluruh,129.609,130.409|dunia.,130.409,130.869/Mengenang,131.855,132.246|cengkih,132.246,132.726|berarti,132.726,133.266|mengenang,133.266,134.066|keberanian,134.066,134.966|dan,134.966,135.186|luka,135.186,135.726|masyarakat,135.726,136.306|Maluku.,136.306,136.746/Ikuti,137.89,138.265|Rekam,138.265,138.825|Jejak,138.825,139.185|IDN,139.185,139.745|untuk,139.745,140.225|kisah,140.225,140.825|Indonesia,140.825,141.265|berikutnya.,141.265,142.025/Visualisasi,143.079,143.817|ilustratif,143.817,144.697|bukan,144.837,145.137|rekonstruksi,145.137,146.157|berskala.,146.157,146.737`;
+const PHRASES=RAW.split('/').map(p=>{const words=p.split('|').map(x=>{const a=x.split(',');return{w:a[0],s:+a[1],e:+a[2]};});return{words,s:words[0].s,e:words[words.length-1].e};});
+const O=VO_OFFSET,Q=new URLSearchParams(location.search),SCALE=+(Q.get('scale')||1);
+const W=1080,H=1920,RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);
+renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.34;renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0xd8ecd8,0.00038);
+const camera=new THREE.PerspectiveCamera(46,W/H,0.3,9000);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,f)=>a+(b-a)*f;
+const smooth=(a,b,x)=>{const f=clamp((x-a)/(b-a),0,1);return f*f*(3-2*f);};
+const win=(v,a,b,f=.6)=>smooth(a,a+f,v)*(1-smooth(b-f,b,v));
+const ease=f=>f*f*(3-2*f);
+let seed=15121605;const rng=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const C=h=>new THREE.Color(h);
+const sun=new THREE.DirectionalLight(0xffe6b8,3.15);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-280,right:280,top:280,bottom:-280,near:1,far:1900});
+sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-0.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xeaf6e8,0x7a8a58,1.45);scene.add(hemi);
+const fill=new THREE.DirectionalLight(0xcfe8f0,.5);fill.position.set(320,280,520);scene.add(fill);
+const skyU={top:{value:C(0x3f9cc8)},mid:{value:C(0xc8ecf0)},bot:{value:C(0xf8e6ae)},sunDir:{value:new THREE.Vector3(-.72,.38,-.55).normalize()},sunCol:{value:C(0xffd9a0)}};
+const skyDome=new THREE.Mesh(new THREE.SphereGeometry(3200,32,18),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyU,
+vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+fragmentShader:`uniform vec3 top,mid,bot,sunCol;uniform vec3 sunDir;varying vec3 vP;
+void main(){vec3 d=normalize(vP);float h=d.y;
+vec3 c=h>0.04?mix(mid,top,pow(smoothstep(.04,.62,h),.72)):mix(bot,mid,smoothstep(-.18,.04,h));
+float s=max(dot(d,sunDir),0.);
+c+=sunCol*(pow(s,240.)*1.25+pow(s,16.)*.17);
+gl_FragColor=vec4(c,1.);}`}));scene.add(skyDome);
+// ---------- procedural textures ----------
+function tex(w,h,fn,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);
+const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+function speckle(x,w,h,n,cols,s0,s1){for(let i=0;i<n;i++){x.globalAlpha=.12+rng()*.5;x.fillStyle=cols[(rng()*cols.length)|0];
+const s=s0+rng()*(s1-s0);x.beginPath();x.ellipse(rng()*w,rng()*h,s,s*.62,rng()*3,0,7);x.fill();}x.globalAlpha=1;}
+const seaTex=tex(512,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2e9ab8');g.addColorStop(1,'#1e7a9e');
+x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=0;i<260;i++){x.strokeStyle=`rgba(220,248,252,${.10+rng()*.30})`;x.lineWidth=1.5+rng()*2.5;
+const y=rng()*h,x0=rng()*w,l=24+rng()*80;x.beginPath();x.moveTo(x0,y);
+x.quadraticCurveTo(x0+l/2,y-4-rng()*5,x0+l,y);x.stroke();}
+speckle(x,w,h,900,['#57bcd4','#176a8c','#8ad4e4'],1,4);},14,14);
+const grassTex=tex(512,512,(x,w,h)=>{x.fillStyle='#6f9a48';x.fillRect(0,0,w,h);
+speckle(x,w,h,11000,['#59853a','#84ac58','#4a7434','#9abc6c'],1,6);},10,10);
+const sandTex=tex(512,512,(x,w,h)=>{x.fillStyle='#ecd9a4';x.fillRect(0,0,w,h);
+speckle(x,w,h,7000,['#dcc48c','#f6ead0','#cbb078'],1,5);},6,6);
+const dirtTex=tex(512,512,(x,w,h)=>{x.fillStyle='#7a5f40';x.fillRect(0,0,w,h);
+speckle(x,w,h,10000,['#644e34','#907452','#52402c','#a0845c'],1,7);},8,8);
+const woodTex=tex(256,256,(x,w,h)=>{x.fillStyle='#7a5a38';x.fillRect(0,0,w,h);
+for(let i=0;i<8;i++){x.fillStyle=i%2?'#86643e':'#6e4f30';x.fillRect(0,i*h/8,w,h/8-3);
+x.strokeStyle='rgba(52,36,20,.5)';x.lineWidth=2;x.beginPath();x.moveTo(0,i*h/8);x.lineTo(w,i*h/8);x.stroke();}
+speckle(x,w,h,1000,['#543e28','#9a784c'],1,4);},2,2);
+const wovenTex=tex(256,256,(x,w,h)=>{x.fillStyle='#c8a86a';x.fillRect(0,0,w,h);
+for(let r=0;r<16;r++)for(let c=0;c<16;c++){x.fillStyle=(r+c)%2?'#b89458':'#d8ba7c';x.fillRect(c*16,r*16,15,15);}
+speckle(x,w,h,500,['#a88448','#e4cc94'],1,3);},3,3);
+const stoneTex=tex(512,512,(x,w,h)=>{x.fillStyle='#b8ac96';x.fillRect(0,0,w,h);
+for(let r=0;r<8;r++)for(let c=0;c<6;c++){x.fillStyle=['#c2b6a0','#aa9e86','#bcb098','#a2947c'][(r+c)%4];
+x.fillRect(c*86+(r%2)*40-40,r*64,82,60);}
+speckle(x,w,h,2600,['#94876e','#d0c4aa'],1,5);},3,2);
+const wallTex=tex(512,512,(x,w,h)=>{x.fillStyle='#f2e8d2';x.fillRect(0,0,w,h);
+speckle(x,w,h,2400,['#e2d4b8','#faf2e0','#d0be9c'],1,6);
+x.fillStyle='rgba(120,96,64,.5)';x.fillRect(0,h-20,w,20);
+for(let c=0;c<3;c++){const wx=56+c*162;x.fillStyle='#6e5638';x.fillRect(wx-8,110,108,190);
+x.fillStyle='#2e3d42';x.fillRect(wx,118,92,174);
+x.fillStyle='rgba(170,220,235,.55)';x.fillRect(wx+7,126,34,72);x.fillRect(wx+51,126,34,72);
+x.fillStyle='#4a6a4c';x.fillRect(wx-30,118,22,174);x.fillRect(wx+100,118,22,174);}},1,1);
+wallTex.wrapS=wallTex.wrapT=THREE.ClampToEdgeWrapping;
+const thatchTex=tex(512,256,(x,w,h)=>{x.fillStyle='#a88448';x.fillRect(0,0,w,h);
+for(let i=0;i<900;i++){x.strokeStyle=['#8c6c34','#c09c58','#78602c','#d0b070'][(rng()*4)|0];
+x.lineWidth=2;const px=rng()*w,py=rng()*h;x.beginPath();x.moveTo(px,py);x.lineTo(px+(rng()-.5)*10,py+26+rng()*30);x.stroke();}},4,2);
+const roofTex=tex(512,256,(x,w,h)=>{x.fillStyle='#9a4a34';x.fillRect(0,0,w,h);
+for(let r=0;r<8;r++)for(let c=0;c<16;c++){x.fillStyle=['#a8543a','#8c4030','#b45f42','#7e382a'][(r+c)%4];
+x.fillRect(c*32+2,r*32+2,28,28);}speckle(x,w,h,1200,['#6e2f22','#c47a58'],1,4);},4,2);
+function signTex(lines,bg='#17301f',fg='#f2e8ce',aspect=1.8){const H=Math.round(Math.max(150,Math.min(640,768/aspect)));
+const t=tex(768,H,(x,w,h)=>{x.fillStyle=bg;x.fillRect(0,0,w,h);
+x.strokeStyle='#ffd21f';x.lineWidth=10;x.strokeRect(18,18,w-36,h-36);
+x.textAlign='center';x.textBaseline='middle';
+lines.forEach((l,i)=>{x.fillStyle=i===0?'#ffd21f':fg;
+let size=Math.min(i===0?110:64,(h-56)/lines.length*.84);
+x.font=`900 ${size}px system-ui,sans-serif`;
+const wd=x.measureText(l).width;if(wd>w-90){size=Math.floor(size*(w-90)/wd);x.font=`900 ${size}px system-ui,sans-serif`;}
+x.fillText(l,w/2,h*(i+.5)/lines.length+4);});});
+t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;return t;}
+const mapTex=tex(1280,900,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);
+g.addColorStop(0,'#8fd0dc');g.addColorStop(1,'#4aa4c0');x.fillStyle=g;x.fillRect(0,0,w,h);
+for(let i=0;i<160;i++){x.strokeStyle=`rgba(240,252,252,${.14+rng()*.25})`;x.lineWidth=3;
+const y=rng()*h,x0=rng()*w;x.beginPath();x.moveTo(x0,y);x.quadraticCurveTo(x0+40,y-7,x0+84,y);x.stroke();}
+x.strokeStyle='rgba(246,239,226,.5)';x.lineWidth=2;x.setLineDash([10,12]);
+for(let i=1;i<6;i++){x.beginPath();x.moveTo(i*w/6,0);x.lineTo(i*w/6,h);x.stroke();
+x.beginPath();x.moveTo(0,i*h/6);x.lineTo(w,i*h/6);x.stroke();}x.setLineDash([]);
+const isl=(cx,cy,r,name,dx,dy)=>{x.fillStyle='#ecd9a4';x.beginPath();x.ellipse(cx,cy,r*1.35,r*.72,-.2,0,7);x.fill();
+x.fillStyle='#5d8c42';x.beginPath();x.moveTo(cx-r,cy+r*.45);x.lineTo(cx,cy-r*1.25);x.lineTo(cx+r,cy+r*.45);x.closePath();x.fill();
+x.fillStyle='#7a5f40';x.beginPath();x.moveTo(cx-r*.28,cy-r*.82);x.lineTo(cx,cy-r*1.25);x.lineTo(cx+r*.28,cy-r*.82);x.closePath();x.fill();
+x.fillStyle='#c8322a';x.beginPath();x.arc(cx,cy-r*1.05,13,0,7);x.fill();
+x.fillStyle='#f6efe2';x.beginPath();x.arc(cx,cy-r*1.05,5.5,0,7);x.fill();
+x.font='900 52px system-ui,sans-serif';x.textAlign='center';
+x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=8;x.fillStyle='#ffffff';
+x.fillText(name,cx+dx,cy+dy);x.shadowBlur=0;};
+isl(330,330,96,'TERNATE',-40,-150);isl(560,470,88,'TIDORE',30,150);
+isl(790,330,72,'MOTI',10,-128);isl(960,520,80,'MAKIAN',40,142);
+isl(700,700,92,'BACAN',-30,150);
+x.fillStyle='#17301f';x.textAlign='center';x.font='900 62px system-ui,sans-serif';
+x.fillText('MALUKU UTARA',w/2,82);
+x.font='800 38px system-ui,sans-serif';x.fillStyle='#7a2a22';
+x.fillText('lima pulau asal cengkih',w/2,136);
+// compass
+x.save();x.translate(1140,150);x.strokeStyle='#17301f';x.lineWidth=4;
+x.beginPath();x.arc(0,0,58,0,7);x.stroke();
+x.fillStyle='#c8322a';x.beginPath();x.moveTo(0,-54);x.lineTo(13,0);x.lineTo(-13,0);x.closePath();x.fill();
+x.fillStyle='#17301f';x.beginPath();x.moveTo(0,54);x.lineTo(13,0);x.lineTo(-13,0);x.closePath();x.fill();
+x.font='900 36px system-ui,sans-serif';x.fillText('U',0,-72);x.restore();
+x.strokeStyle='#5d4630';x.lineWidth=14;x.strokeRect(8,8,w-16,h-16);});
+mapTex.wrapS=mapTex.wrapT=THREE.ClampToEdgeWrapping;
+const softTex=tex(128,128,(x,w,h)=>{const g=x.createRadialGradient(64,64,2,64,64,62);
+g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');
+x.fillStyle=g;x.fillRect(0,0,w,h);});
+softTex.wrapS=softTex.wrapT=THREE.ClampToEdgeWrapping;
+const std=o=>new THREE.MeshStandardMaterial(o);
+function shadowed(m){m.castShadow=true;m.receiveShadow=true;return m;}
+const matCache={};const M=c=>matCache[c]||(matCache[c]=std({color:c,roughness:.94}));
+const trunkMat=std({color:0x6a4c34,roughness:1});
+const animators=[];const onScene=(sceneNo,fn)=>animators.push({sceneNo,fn});
+const swayCrowns=[];
+// ---------- people: faceless silhouettes, period dress ----------
+const SKINS=[0x8a5f42,0x7a5138,0x9a6c4c,0x6e4830];
+function person(o={}){const g=new THREE.Group();
+const skin=M(o.skin??SKINS[(rng()*4)|0]),top=M(o.top??0xe8e2d4),bot=M(o.bottom??0x3a3430);
+const legs=[];
+for(const sx of[-.52,.52]){const leg=new THREE.Group();leg.position.set(sx,3.35,0);
+const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.44,2.35,3,8),o.sarong?skin:bot);
+limb.position.y=-1.55;limb.castShadow=true;leg.add(limb);
+const foot=new THREE.Mesh(new THREE.BoxGeometry(.72,.34,1.5),o.shoe?M(0x2c2620):skin);
+foot.position.set(0,-3.18,.34);leg.add(foot);g.add(leg);legs.push(leg);}
+if(o.sarong){const skirt=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.18,1.66,2.95,14,1,true),M(o.sarong)));
+skirt.position.y=2.85;g.add(skirt);}
+const torso=shadowed(new THREE.Mesh(new THREE.CapsuleGeometry(1.08,1.7,4,12),top));
+torso.position.y=5.15;torso.scale.set(1.12,1,.82);g.add(torso);
+if(o.sash){const sash=new THREE.Mesh(new THREE.BoxGeometry(.78,3.1,.3),M(o.sash));
+sash.position.set(-.34,5.25,.86);sash.rotation.z=.62;g.add(sash);}
+if(o.belt){const belt=new THREE.Mesh(new THREE.CylinderGeometry(1.24,1.28,.62,14),M(o.belt));
+belt.position.y=3.95;belt.scale.z=.84;g.add(belt);}
+const arms=[];
+for(const sx of[-1.34,1.34]){const arm=new THREE.Group();arm.position.set(sx,6.05,0);
+const limb=new THREE.Mesh(new THREE.CapsuleGeometry(.38,2.05,3,8),o.rolled?skin:top);
+limb.position.y=-1.35;limb.castShadow=true;arm.add(limb);
+const hand=new THREE.Mesh(new THREE.SphereGeometry(.42,9,8),skin);
+hand.position.y=-2.72;arm.add(hand);arm.rotation.z=sx<0?.13:-.13;g.add(arm);arms.push(arm);}
+const head=new THREE.Mesh(new THREE.SphereGeometry(.92,14,12),skin);
+head.position.y=7.55;head.castShadow=true;g.add(head);
+if(o.peci){const cap=new THREE.Mesh(new THREE.CylinderGeometry(.94,.99,.8,14),M(0x1c1a18));
+cap.position.y=8.2;cap.scale.z=.92;g.add(cap);}
+else if(o.turban){const tb=new THREE.Mesh(new THREE.TorusGeometry(.82,.34,8,16),M(o.turban));
+tb.rotation.x=Math.PI/2-.15;tb.position.y=8.05;g.add(tb);
+const dome=new THREE.Mesh(new THREE.SphereGeometry(.86,12,9),M(o.turban));
+dome.position.y=8.15;dome.scale.y=.72;g.add(dome);}
+else if(o.helmet){const helm=new THREE.Mesh(new THREE.SphereGeometry(1.14,16,10,0,Math.PI*2,0,Math.PI*.52),M(o.helmet));
+helm.position.y=7.8;helm.scale.set(1,.84,1.1);g.add(helm);
+const brim=new THREE.Mesh(new THREE.CylinderGeometry(1.34,1.42,.18,16),M(o.helmet));
+brim.position.y=7.88;brim.scale.z=1.12;g.add(brim);
+const crest=new THREE.Mesh(new THREE.BoxGeometry(.24,.72,2.1),M(o.helmet));
+crest.position.y=8.72;g.add(crest);}
+else if(o.hat==='brim'){const brim=new THREE.Mesh(new THREE.CylinderGeometry(2.0,2.0,.18,16),M(o.hatCol??0xd8cbb2));
+brim.position.y=8.12;g.add(brim);
+const crown=new THREE.Mesh(new THREE.CylinderGeometry(.98,1.08,1.05,14),M(o.hatCol??0xd8cbb2));
+crown.position.y=8.62;g.add(crown);}
+else if(o.bun){const hair=new THREE.Mesh(new THREE.SphereGeometry(.97,14,12),M(0x1c1712));
+hair.position.set(0,7.8,-.16);hair.scale.set(1,.88,1);g.add(hair);
+const bun=new THREE.Mesh(new THREE.SphereGeometry(.48,10,8),M(0x1c1712));
+bun.position.set(0,8.15,-.88);g.add(bun);}
+else{const hair=new THREE.Mesh(new THREE.SphereGeometry(.96,14,12),M(o.hair??0x1c1712));
+hair.position.set(0,7.78,-.14);hair.scale.set(1,.86,1);g.add(hair);
+if(o.headband){const band=new THREE.Mesh(new THREE.TorusGeometry(.93,.2,6,18),M(o.headband));
+band.rotation.x=Math.PI/2-.18;band.position.y=7.94;g.add(band);}}
+g.scale.setScalar((o.s??1.5)*1.42);g.userData={legs,arms,ph:rng()*9};
+scene.add(g);g.visible=false;return g;}
+const people=[];
+function addPerson(sceneNo,o,x,y,z,ry,pose='idle'){const g=person(o);
+g.userData.home={x,y,z,ry,pose,sceneNo};people.push(g);return g;}
+function posePerson(g,v){const u=g.userData,h=u.home,f=Math.sin(v*6.2+u.ph);
+g.visible=true;g.position.set(h.x,h.y,h.z);g.rotation.set(0,h.ry,0);
+u.legs[0].rotation.x=0;u.legs[1].rotation.x=0;
+u.arms[0].rotation.x=Math.sin(v*1.4+u.ph)*.12;u.arms[1].rotation.x=Math.cos(v*1.25+u.ph)*.12;
+if(h.pose==='walk'){u.legs[0].rotation.x=f*.8;u.legs[1].rotation.x=-f*.8;
+u.arms[0].rotation.x=-f*.6;u.arms[1].rotation.x=f*.6;
+g.position.y+=Math.abs(Math.sin(v*6.2+u.ph))*.6;g.rotation.x=.06;}
+else if(h.pose==='carry'){u.legs[0].rotation.x=f*.7;u.legs[1].rotation.x=-f*.7;
+u.arms[0].rotation.x=-1.9;u.arms[1].rotation.x=-1.9;
+g.position.y+=Math.abs(Math.sin(v*6.2+u.ph))*.55;}
+else if(h.pose==='point'){u.arms[1].rotation.x=-2.35+Math.sin(v*1.7+u.ph)*.16;}
+else if(h.pose==='reach'){u.arms[0].rotation.x=-2.7+Math.sin(v*2.1+u.ph)*.25;
+u.arms[1].rotation.x=-2.4+Math.cos(v*1.9+u.ph)*.25;}
+else if(h.pose==='bow'){g.rotation.x=.32+Math.sin(v*.9+u.ph)*.04;
+u.arms[0].rotation.x=.25;u.arms[1].rotation.x=.25;}
+else if(h.pose==='cheer'){u.arms[0].rotation.x=-2.9+Math.sin(v*7+u.ph)*.3;
+u.arms[1].rotation.x=-2.9+Math.cos(v*7.4+u.ph)*.3;
+g.position.y+=Math.abs(Math.sin(v*5.2+u.ph))*1.0;}
+else if(h.pose==='sit'){u.legs[0].rotation.x=-1.35;u.legs[1].rotation.x=-1.35;
+g.position.y=h.y-2.2;}}
+// ---------- clove bud: long nail stem + round head + 4 sepals ----------
+function cloveBud(s=1,dried=false){const g=new THREE.Group();
+const stemCol=dried?0x5a3a24:0x8c4a34,headCol=dried?0x6e4630:0xa83c34;
+const stem=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(.34,.16,3.3,10),std({color:stemCol,roughness:.85})));
+stem.position.y=1.65;g.add(stem);
+const collar=new THREE.Mesh(new THREE.CylinderGeometry(.52,.38,.5,10),std({color:dried?0x6e4630:0xb84a3a,roughness:.85}));
+collar.position.y=3.35;g.add(collar);
+for(let i=0;i<4;i++){const a=i/4*Math.PI*2+.4;
+const sep=new THREE.Mesh(new THREE.ConeGeometry(.30,1.15,7),std({color:dried?0x7a5236:0xc05240,roughness:.85}));
+sep.position.set(Math.cos(a)*.52,3.85,Math.sin(a)*.52);
+sep.rotation.z=-Math.cos(a)*.85;sep.rotation.x=Math.sin(a)*.85;g.add(sep);}
+const head=shadowed(new THREE.Mesh(new THREE.SphereGeometry(.62,14,12),
+std({color:dried?0x8a6242:0xe8d9b0,roughness:.7})));
+head.position.y=4.05;head.scale.y=.92;g.add(head);
+const tip=new THREE.Mesh(new THREE.SphereGeometry(.24,9,8),std({color:headCol,roughness:.8}));
+tip.position.y=4.58;g.add(tip);
+g.scale.setScalar(s);return g;}
+function budCluster(parent,x,y,z,s=1,dried=false){const g=new THREE.Group();g.position.set(x,y,z);
+for(let i=0;i<5;i++){const b=cloveBud(s*(.8+rng()*.45),dried);
+b.position.set((rng()-.5)*3.4*s,(rng()-.5)*2.2*s,(rng()-.5)*3.4*s);
+b.rotation.set((rng()-.5)*1.1,rng()*6.3,(rng()-.5)*1.1);g.add(b);}
+parent.add(g);return g;}
+function cloveTree(parent,x,z,s=1,opts={}){const g=new THREE.Group();g.position.set(x,opts.y??0,z);
+const trunk=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.5,2.7,26,9),trunkMat));
+trunk.position.y=13;g.add(trunk);
+for(let i=0;i<6;i++){const a=i/6*Math.PI*2+rng()*.5;
+const br=new THREE.Mesh(new THREE.CylinderGeometry(.55,1.0,17,7),trunkMat);
+br.position.set(Math.cos(a)*5.5,29,Math.sin(a)*5.5);
+br.rotation.z=Math.cos(a)*.72;br.rotation.x=-Math.sin(a)*.72;br.castShadow=true;g.add(br);}
+const crown=new THREE.Group();crown.position.y=34;g.add(crown);
+const leafCols=[0x2e5c34,0x38683c,0x27502e,0x427448,0x316238];
+for(let k=0;k<(opts.canopy??9);k++){const a=k/(opts.canopy??9)*Math.PI*2,rr=k?11+rng()*7:0;
+const can=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(10.5-rng()*2.5,1),
+std({roughness:.92,flatShading:true,color:leafCols[k%5]})));
+can.position.set(Math.cos(a)*rr,(k?rng()*7-2:6),Math.sin(a)*rr);
+can.scale.set(1.15,.78,1.15);crown.add(can);}
+// glossy elliptical leaves on the surface
+for(let i=0;i<(opts.leaves??30);i++){const a=rng()*Math.PI*2,el=rng()*1.1-.25,rr=15+rng()*6;
+const leaf=new THREE.Mesh(new THREE.SphereGeometry(1.9,8,6),
+std({color:leafCols[(rng()*5)|0],roughness:.55}));
+leaf.position.set(Math.cos(a)*rr*Math.cos(el),4+Math.sin(el)*10,Math.sin(a)*rr*Math.cos(el));
+leaf.scale.set(1.9,.32,.75);leaf.rotation.set(rng()*.8,a,rng()*.8);crown.add(leaf);}
+// red bud clusters: the harvest
+if(!opts.bare)for(let i=0;i<(opts.clusters??11);i++){const a=rng()*Math.PI*2,el=rng()*.9-.35,rr=16+rng()*5;
+budCluster(crown,Math.cos(a)*rr*Math.cos(el),3+Math.sin(el)*10,Math.sin(a)*rr*Math.cos(el),.62);}
+g.scale.setScalar(s);parent.add(g);
+swayCrowns.push({crown,ph:rng()*9,parent:g});return g;}
+function genericTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);
+const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.7,17,7),trunkMat);
+trunk.position.y=8.5;trunk.castShadow=true;g.add(trunk);
+const crown=new THREE.Group();crown.position.y=18;g.add(crown);
+for(let k=0;k<4;k++){const can=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(8.5-k*1.2,1),
+std({roughness:1,flatShading:true,color:[0x3d6b38,0x4a7a42,0x356030,0x54854a][k]})));
+can.position.set((rng()-.5)*8,2+k*3.6,(rng()-.5)*8);can.scale.y=.82;crown.add(can);}
+g.scale.setScalar(s);parent.add(g);swayCrowns.push({crown,ph:rng()*9,parent:g});return g;}
+function palmTree(parent,x,z,s=1){const g=new THREE.Group();g.position.set(x,0,z);
+const lean=(rng()-.5)*.22;
+for(let i=0;i<5;i++){const seg=new THREE.Mesh(new THREE.CylinderGeometry(.85-i*.09,1.05-i*.09,7,7),trunkMat);
+seg.position.set(lean*i*i*.55,3.5+i*6.6,0);seg.rotation.z=-lean*1.6;seg.castShadow=true;g.add(seg);}
+const crown=new THREE.Group();crown.position.set(lean*13,34,0);g.add(crown);
+for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
+const frond=new THREE.Mesh(new THREE.ConeGeometry(1.5,19,5),
+std({color:i%2?0x3d7a40:0x4a8a4c,roughness:.9,flatShading:true}));
+frond.position.set(Math.cos(a)*7.5,1.5,Math.sin(a)*7.5);
+frond.rotation.z=Math.cos(a)*1.85;frond.rotation.x=-Math.sin(a)*1.85;
+frond.scale.set(1,1,.32);crown.add(frond);}
+for(let i=0;i<5;i++){const nut=new THREE.Mesh(new THREE.SphereGeometry(1.15,9,8),M(0x7a8a3c));
+nut.position.set((rng()-.5)*3.4,-1.6,(rng()-.5)*3.4);crown.add(nut);}
+g.scale.setScalar(s);parent.add(g);swayCrowns.push({crown,ph:rng()*9,parent:g});return g;}
+function roofPrism(w,h,d,mat){const shape=new THREE.Shape();
+shape.moveTo(-w/2,0);shape.lineTo(w/2,0);shape.lineTo(0,h);shape.closePath();
+const geo=new THREE.ExtrudeGeometry(shape,{depth:d,bevelEnabled:false});geo.translate(0,0,-d/2);
+return shadowed(new THREE.Mesh(geo,mat));}
+function stiltHouse(parent,x,z,s=1,ry=0,wall=0xe8dcc0){const g=new THREE.Group();
+g.position.set(x,0,z);g.rotation.y=ry;
+for(const sx of[-9,9])for(const sz of[-7,7]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.7,.9,9,7),trunkMat);
+post.position.set(sx,4.5,sz);g.add(post);}
+const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(24,15,18),
+[std({map:wovenTex,roughness:.95,color:wall}),std({map:wovenTex,roughness:.95,color:wall}),
+M(0x8a7a5c),M(0x6e5f46),std({map:wovenTex,roughness:.95,color:wall}),std({map:wovenTex,roughness:.95,color:wall})]));
+body.position.y=16.5;g.add(body);
+const winM=std({color:0xffd98a,emissive:0xc98a2a,emissiveIntensity:.35,roughness:.4});
+for(const sx of[-6.5,6.5]){const wn=new THREE.Mesh(new THREE.BoxGeometry(5,6.5,.6),winM);
+wn.position.set(sx,17.5,9.2);g.add(wn);
+const fr=new THREE.Mesh(new THREE.BoxGeometry(6,7.5,.4),M(0x5d4630));
+fr.position.set(sx,17.5,9.0);g.add(fr);}
+const door=new THREE.Mesh(new THREE.BoxGeometry(5.5,10,.6),M(0x5d4630));
+door.position.set(0,14,9.2);g.add(door);
+const roof=roofPrism(32,13,25,std({map:thatchTex,roughness:1,color:0xd8c090}));
+roof.position.y=24;g.add(roof);
+const deck=shadowed(new THREE.Mesh(new THREE.BoxGeometry(28,1.2,6),std({map:woodTex,roughness:.95})));
+deck.position.set(0,9.4,11.5);g.add(deck);
+g.scale.setScalar(s);parent.add(g);return g;}
+function sack(parent,x,y,z,s=1,open=true){const g=new THREE.Group();g.position.set(x,y,z);
+const body=shadowed(new THREE.Mesh(new THREE.SphereGeometry(6.4,13,11),
+std({map:wovenTex,roughness:1,color:0xcbb088})));
+body.position.y=5.4;body.scale.set(1,1.06,.92);g.add(body);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(3.4,4.6,3.4,11),std({map:wovenTex,roughness:1,color:0xb89c72}));
+neck.position.y=11.6;g.add(neck);
+if(open){const fill=new THREE.Mesh(new THREE.SphereGeometry(3.7,11,8),std({color:0x5a3a24,roughness:1}));
+fill.position.y=13.1;fill.scale.y=.45;g.add(fill);
+budCluster(g,0,14.2,0,.85,true);}
+else{const tie=new THREE.Mesh(new THREE.TorusGeometry(2.6,.55,7,14),M(0x7a5a34));
+tie.rotation.x=Math.PI/2;tie.position.y=12.8;g.add(tie);
+const knot=new THREE.Mesh(new THREE.SphereGeometry(2.5,9,8),std({map:wovenTex,roughness:1,color:0xb89c72}));
+knot.position.y=14.4;knot.scale.y=.8;g.add(knot);}
+g.scale.setScalar(s);parent.add(g);return g;}
+function crate(parent,x,y,z,s=1,ry=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;
+const box=shadowed(new THREE.Mesh(new THREE.BoxGeometry(15,11,15),std({map:woodTex,roughness:.95})));
+box.position.y=5.5;g.add(box);
+for(const ey of[1.2,9.8]){const band=new THREE.Mesh(new THREE.BoxGeometry(15.7,1.7,15.7),M(0x5d4630));
+band.position.y=ey;g.add(band);}
+g.scale.setScalar(s);parent.add(g);return g;}
+function barrel(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+const body=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(5.2,5.2,13,13),std({map:woodTex,roughness:.95})));
+body.position.y=6.5;body.scale.set(1,1,1);g.add(body);
+const bulge=new THREE.Mesh(new THREE.CylinderGeometry(5.9,5.9,5,13),std({map:woodTex,roughness:.95}));
+bulge.position.y=6.5;g.add(bulge);
+for(const ey of[2,11]){const hoop=new THREE.Mesh(new THREE.TorusGeometry(5.45,.42,7,18),M(0x3a3430));
+hoop.rotation.x=Math.PI/2;hoop.position.y=ey;g.add(hoop);}
+g.scale.setScalar(s);parent.add(g);return g;}
+function signBoard(lines,parent,x,y,z,w,h,bg='#17301f',ry=0){const g=new THREE.Group();
+g.position.set(x,y,z);g.rotation.y=ry;
+const frame=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w+4,h+4,1.4),M(0x4a3a28)));
+frame.position.z=-1.2;g.add(frame);
+const board=shadowed(new THREE.Mesh(new THREE.BoxGeometry(w,h,2.2),
+std({map:signTex(lines,bg,'#f2e8ce',w/h),roughness:.9})));
+g.add(board);parent.add(g);return g;}
+function flagMesh(cols,w=30,h=19){const geo=new THREE.PlaneGeometry(w,h,12,5);geo.translate(w/2,0,0);
+const t=tex(256,170,(x,cw,ch)=>{if(cols[0]==='#2e7a4c'){x.fillStyle=cols[0];x.fillRect(0,0,cw*.4,ch);
+x.fillStyle=cols[2];x.fillRect(cw*.4,0,cw*.6,ch);x.fillStyle='#f2c832';
+x.beginPath();x.arc(cw*.4,ch/2,26,0,7);x.fill();}
+else cols.forEach((c,i)=>{x.fillStyle=c;
+x.fillRect(0,i*ch/cols.length,cw,ch/cols.length+1);});
+const g=x.createLinearGradient(0,0,cw,0);g.addColorStop(0,'rgba(0,0,0,.22)');
+g.addColorStop(.5,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.16)');
+x.fillStyle=g;x.fillRect(0,0,cw,ch);});
+const m=new THREE.Mesh(geo,std({map:t,side:THREE.DoubleSide,roughness:.9}));
+m.castShadow=true;m.userData={base:geo.attributes.position.array.slice(),ph:rng()*9,w};
+flags.push(m);return m;}
+const flags=[];
+function waveFlags(v){for(const f of flags){let vis=f.visible,p=f.parent;
+while(vis&&p){vis=p.visible;p=p.parent;}if(!vis)continue;
+const pos=f.geometry.attributes.position,base=f.userData.base;
+for(let i=0;i<pos.count;i++){const bx=base[i*3],by=base[i*3+1],k=bx/f.userData.w;
+pos.setZ(i,Math.sin(v*5.4+f.userData.ph-bx*.17)*2.4*k);
+pos.setY(i,by+Math.sin(v*4.2+f.userData.ph-bx*.12)*.75*k);}
+pos.needsUpdate=true;f.geometry.computeVertexNormals();}}
+function ship(parent,x,z,ry,o={}){const g=new THREE.Group();g.position.set(x,o.y??0,z);g.rotation.y=ry;
+const s=o.s??1,hullCol=o.hull??0x6e4a2e;
+// hull: tapered box + bow/stern wedges
+const hull=shadowed(new THREE.Mesh(new THREE.BoxGeometry(19,11,64),std({map:woodTex,roughness:.92,color:hullCol})));
+hull.position.y=7;g.add(hull);
+const keel=new THREE.Mesh(new THREE.BoxGeometry(13,6,56),M(0x4a3220));
+keel.position.y=1.6;g.add(keel);
+const bow=shadowed(new THREE.Mesh(new THREE.ConeGeometry(9.5,26,4),std({map:woodTex,roughness:.92,color:hullCol})));
+bow.rotation.x=Math.PI/2;bow.rotation.y=Math.PI/4;bow.position.set(0,7,43);bow.scale.set(1,1,.62);g.add(bow);
+const stern=shadowed(new THREE.Mesh(new THREE.BoxGeometry(18,17,15),std({map:woodTex,roughness:.92,color:hullCol})));
+stern.position.set(0,13,-31);g.add(stern);
+const sternWin=new THREE.Mesh(new THREE.BoxGeometry(13,5,.7),
+std({color:0xffd98a,emissive:0xc98a2a,emissiveIntensity:.5}));
+sternWin.position.set(0,16,-38.8);g.add(sternWin);
+const stripe=new THREE.Mesh(new THREE.BoxGeometry(19.5,2.6,64.5),M(o.stripe??0xc8a84a));
+stripe.position.y=11.6;g.add(stripe);
+const deck=new THREE.Mesh(new THREE.BoxGeometry(17.5,1.4,62),std({map:woodTex,roughness:.95,color:0xd8bc8c}));
+deck.position.y=12.9;g.add(deck);
+const bowsprit=new THREE.Mesh(new THREE.CylinderGeometry(.5,.8,30,7),trunkMat);
+bowsprit.rotation.x=Math.PI/2.5;bowsprit.position.set(0,17,52);g.add(bowsprit);
+const masts=o.asian?[8,-16]:[16,-4,-24];
+masts.forEach((mz,mi)=>{const mh=(o.asian?46:56)-mi*6;
+const mast=new THREE.Mesh(new THREE.CylinderGeometry(.65,1.0,mh,8),trunkMat);
+mast.position.set(0,13+mh/2,mz);mast.castShadow=true;g.add(mast);
+const yard=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,o.asian?34:30-mi*3,7),trunkMat);
+yard.rotation.z=Math.PI/2;yard.position.set(0,13+mh-4,mz);g.add(yard);
+const sw=o.asian?32:28-mi*3,sh=mh*.58;
+const sailGeo=new THREE.PlaneGeometry(sw,sh,10,7);
+const sp=sailGeo.attributes.position;
+for(let i=0;i<sp.count;i++){const px=sp.getX(i),py=sp.getY(i);
+sp.setZ(i,Math.sin((px/sw+.5)*Math.PI)*Math.sin((py/sh+.5)*Math.PI)*(o.asian?2.2:4.2));}
+sailGeo.computeVertexNormals();
+const sail=new THREE.Mesh(sailGeo,std({color:o.sail??0xf6efe0,side:THREE.DoubleSide,roughness:.92,
+emissive:o.sailGlow??0x000000,emissiveIntensity:.18}));
+sail.position.set(0,13+mh-4-sh/2,mz+1.2);sail.castShadow=true;g.add(sail);
+if(o.emblem&&mi===0){const emMat=std({color:o.emblem,side:THREE.DoubleSide,roughness:.85});
+const emV=new THREE.Mesh(new THREE.PlaneGeometry(4.6,17),emMat);
+emV.position.set(0,sail.position.y,mz+5.6);g.add(emV);
+const emH=new THREE.Mesh(new THREE.PlaneGeometry(13,4.6),emMat);
+emH.position.set(0,sail.position.y+2.4,mz+5.7);g.add(emH);}
+if(o.asian){for(let r=0;r<4;r++){const batten=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,sw+2,6),trunkMat);
+batten.rotation.z=Math.PI/2;batten.position.set(0,sail.position.y-sh/2+3+r*(sh-6)/3,mz+3.4);g.add(batten);}}
+// rigging
+const rigMat=new THREE.LineBasicMaterial({color:0x3a2e20,transparent:true,opacity:.75});
+for(const sx of[-1,1]){const pts=[new THREE.Vector3(0,13+mh-2,mz),
+new THREE.Vector3(sx*8.6,13,mz+(sx>0?17:-17))];
+g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),rigMat));}});
+const fl=flagMesh(o.flag??['#c0272d','#f6f2e8'],o.asian?20:26,o.asian?13:16);
+fl.position.set(.5,(o.asian?57:66),masts[0]);g.add(fl);
+if(o.cannons)for(let i=0;i<4;i++)for(const sx of[-1,1]){
+const cn=new THREE.Mesh(new THREE.CylinderGeometry(.85,1.1,8,8),M(0x2e3438));
+cn.rotation.z=Math.PI/2;cn.position.set(sx*11,9.5,18-i*13);g.add(cn);}
+if(o.cargo){sack(g,-4.5,13.4,4,.82);sack(g,4.5,13.4,-2,.82,false);crate(g,0,13.4,12,.8,.3);barrel(g,5,13.4,16,.8);}
+g.scale.setScalar(s);parent.add(g);
+g.userData.baseY=o.y??0;g.userData.ph=rng()*9;ships.push(g);return g;}
+const ships=[];
+function island(parent,x,z,r,h,o={}){const g=new THREE.Group();g.position.set(x,0,z);
+const beach=new THREE.Mesh(new THREE.CircleGeometry(r*1.28,30),std({map:sandTex,roughness:1}));
+beach.rotation.x=-Math.PI/2;beach.position.y=1.1;beach.receiveShadow=true;g.add(beach);
+const shallow=new THREE.Mesh(new THREE.RingGeometry(r*1.24,r*1.62,30),
+std({color:0x8ad8e0,transparent:true,opacity:.55,roughness:.4}));
+shallow.rotation.x=-Math.PI/2;shallow.position.y=.7;g.add(shallow);
+const geo=new THREE.ConeGeometry(r,h,26,6);const p=geo.attributes.position;
+for(let i=0;i<p.count;i++){const px=p.getX(i),py=p.getY(i),pz=p.getZ(i);
+const a=Math.atan2(pz,px),n=1+.13*Math.sin(a*4+py*.02+x)+.07*Math.cos(a*7-py*.015);
+p.setX(i,px*n);p.setZ(i,pz*n);}
+geo.computeVertexNormals();
+const cone=shadowed(new THREE.Mesh(geo,std({map:grassTex,roughness:1,flatShading:true,
+color:o.tint??0xaac488})));
+cone.position.y=h/2;cone.scale.z=.8;g.add(cone);
+const crater=new THREE.Mesh(new THREE.CylinderGeometry(r*.17,r*.30,h*.16,16),
+std({color:0x8a6a4c,roughness:1,flatShading:true}));
+crater.position.y=h*.97;g.add(crater);
+const glowRing=new THREE.Mesh(new THREE.TorusGeometry(r*1.34,1.15,8,44),
+new THREE.MeshBasicMaterial({color:0xffd21f,transparent:true,opacity:0,depthWrite:false}));
+glowRing.rotation.x=Math.PI/2;glowRing.position.y=2.2;g.add(glowRing);
+const nT=o.trees??7;
+for(let i=0;i<nT;i++){const a=rng()*Math.PI*2,rr=r*(.42+rng()*.42);
+const tx=Math.cos(a)*rr,tz=Math.sin(a)*rr*.8;
+const ty=h*(1-rr/r)*.92;
+if(i%3===2)palmTree(g,tx,tz,.62+rng()*.3).position.y=Math.max(0,ty-2);
+else cloveTree(g,tx,tz,.5+rng()*.28,{y:Math.max(0,ty-2),canopy:6,leaves:10,clusters:5});}
+if(o.houses)for(let i=0;i<o.houses;i++){const a=(i/o.houses)*Math.PI*1.2+.5;
+stiltHouse(g,Math.cos(a)*r*.86,Math.sin(a)*r*.68,.72,-a+Math.PI/2);}
+parent.add(g);g.userData={glowRing};return g;}
+function seaPlane(parent,w=2600,d=2600){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+std({map:seaTex,roughness:.42,metalness:.05}));
+m.rotation.x=-Math.PI/2;m.position.y=0;m.receiveShadow=true;parent.add(m);return m;}
+function landPlane(parent,w=2600,d=2600,mat){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
+mat??std({map:grassTex,roughness:1}));
+m.rotation.x=-Math.PI/2;m.position.y=-.5;m.receiveShadow=true;parent.add(m);return m;}
+function clouds(parent,n=7,spread=520,y=190){for(let i=0;i<n;i++){const g=new THREE.Group();
+g.position.set((rng()-.5)*spread,y+rng()*70,-260-rng()*420);
+for(let k=0;k<5;k++){const puff=new THREE.Mesh(new THREE.SphereGeometry(17+rng()*15,12,9),
+std({color:0xffffff,roughness:1,transparent:true,opacity:.92}));
+puff.position.set((k-2)*19,(rng()-.5)*8,(rng()-.5)*12);puff.scale.y=.52;g.add(puff);}
+parent.add(g);cloudList.push({g,ph:rng()*9,x:g.position.x});}}
+const cloudList=[];
+function fort(parent,x,z,s=1,flagCols=['#2e7a4c','#f6f2e8','#c0272d']){const g=new THREE.Group();
+g.position.set(x,0,z);
+const wallMat=std({map:stoneTex,roughness:1});
+const wall=shadowed(new THREE.Mesh(new THREE.BoxGeometry(150,44,16),wallMat));
+wall.position.set(0,22,-34);g.add(wall);
+for(const sx of[-72,72]){const side=shadowed(new THREE.Mesh(new THREE.BoxGeometry(16,44,84),wallMat));
+side.position.set(sx,22,0);g.add(side);}
+for(let i=0;i<11;i++){const mer=new THREE.Mesh(new THREE.BoxGeometry(8,8,10),wallMat);
+mer.position.set(-66+i*13.2,48,-34);g.add(mer);}
+for(const sx of[-72,72]){const tower=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(15,17,72,12),wallMat));
+tower.position.set(sx,36,-34);g.add(tower);
+const cap=new THREE.Mesh(new THREE.ConeGeometry(18,16,12),std({map:roofTex,roughness:1}));
+cap.position.set(sx,80,-34);g.add(cap);
+const slit=new THREE.Mesh(new THREE.BoxGeometry(3.4,11,1),M(0x2c2620));
+slit.position.set(sx,52,-18.6);g.add(slit);}
+const gate=new THREE.Mesh(new THREE.BoxGeometry(26,32,3),M(0x3a2a1a));
+gate.position.set(0,16,-25.4);g.add(gate);
+const arch=new THREE.Mesh(new THREE.TorusGeometry(13,2.6,8,18,Math.PI),wallMat);
+arch.position.set(0,32,-25.2);g.add(arch);
+for(let i=0;i<5;i++){const cn=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.7,17,9),M(0x2e3438));
+cn.rotation.x=Math.PI/2.25;cn.position.set(-52+i*26,47,-22);g.add(cn);}
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.55,.8,64,8),M(0x8a9298));
+pole.position.set(0,76,-34);g.add(pole);
+const fl=flagMesh(flagCols,34,21);fl.position.set(.6,100,-34);g.add(fl);
+g.scale.setScalar(s);parent.add(g);g.userData={flag:fl,pole};return g;}
+function marketStall(parent,x,z,ry,awning){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;
+const counter=shadowed(new THREE.Mesh(new THREE.BoxGeometry(42,13,20),std({map:woodTex,roughness:.95})));
+counter.position.y=6.5;g.add(counter);
+sack(g,-13,12.6,0,.78);sack(g,2,12.6,2,.72,false);crate(g,15,12.6,-1,.72,.2);
+budCluster(g,-13,26,0,.9,true);
+const awn=shadowed(new THREE.Mesh(new THREE.BoxGeometry(50,1.6,30),M(awning)));
+awn.position.y=36;awn.rotation.x=.2;g.add(awn);
+for(const sx of[-22,22]){const post=new THREE.Mesh(new THREE.CylinderGeometry(.7,.9,36,7),trunkMat);
+post.position.set(sx,18,11);g.add(post);}
+parent.add(g);return g;}
+function seedling(parent,x,y,z,s=1){const g=new THREE.Group();g.position.set(x,y,z);
+const soil=new THREE.Mesh(new THREE.SphereGeometry(7,12,8),std({map:dirtTex,roughness:1}));
+soil.scale.y=.42;soil.position.y=1;g.add(soil);
+const stem=new THREE.Mesh(new THREE.CylinderGeometry(.42,.62,15,7),M(0x4a7a3c));
+stem.position.y=8.5;g.add(stem);
+for(let i=0;i<8;i++){const a=i/8*Math.PI*2;
+const leaf=new THREE.Mesh(new THREE.SphereGeometry(2.6,9,7),std({color:i%2?0x3d7a40:0x4c8c4a,roughness:.6}));
+leaf.position.set(Math.cos(a)*4.6,13+(i%3)*2.6,Math.sin(a)*4.6);
+leaf.scale.set(1.9,.34,.78);leaf.rotation.set(0,-a,.5);g.add(leaf);}
+budCluster(g,0,18.5,0,.55);
+g.scale.setScalar(s);parent.add(g);return g;}
+function smokePuffs(parent,x,y,z,n=8,col=0xe8e2d4,op=.34){const list=[];
+for(let i=0;i<n;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:col,
+transparent:true,opacity:op,depthWrite:false}));
+sp.position.set(x,y,z);sp.scale.set(26,26,1);parent.add(sp);
+list.push({sp,x,y,z,ph:i/n});}
+return list;}
+function animateSmoke(list,v,rise=64,drift=16){for(const o of list){
+const f=((v*.09+o.ph)%1+1)%1;
+o.sp.position.set(o.x+Math.sin(v*.6+o.ph*9)*4+f*drift,o.y+f*rise,o.z);
+const sc=20+f*44;o.sp.scale.set(sc,sc,1);
+o.sp.material.opacity=.36*(1-f)*Math.min(1,f*6);}}
+// ================= SCENES (one set per sentence, x offset) =================
+const G=[];for(let i=1;i<=26;i++){const g=new THREE.Group();
+g.position.x=(i-1)*2400;scene.add(g);G[i]=g;}
+const X=n=>(n-1)*2400;
+const localPeople=(n,specs)=>specs.forEach(([o,x,y,z,ry,pose])=>
+addPerson(n,o,X(n)+x,y,z,ry,pose));
+const villager=(top,sarong)=>({top,sarong:sarong??0x7a4a3a,headband:0xc8322a,s:1.55});
+const trader=(top)=>({top,bottom:0x4a3a2c,turban:0xf2e8ce,belt:0x8a6a34,s:1.55});
+const sailor=(top)=>({top,bottom:0x3a4048,hat:'brim',hatCol:0xe8dcc0,s:1.55});
+const soldierE=(top,helmet)=>({top,bottom:0x4a4238,helmet,shoe:true,s:1.58});
+
+// s1 HOOK: giant clove bud on an open palm, European ships circling
+{const g=G[1];seaPlane(g);clouds(g,6);
+island(g,-150,-330,95,86,{trees:6});island(g,165,-390,110,102,{trees:7});
+const shipA=ship(g,-104,-150,.65,{s:1.05,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+const shipB=ship(g,112,-175,-.7,{s:1.0,flag:['#c0272d','#f2c832','#c0272d'],emblem:0xf2c832,cannons:true});
+const shipC=ship(g,8,-300,.12,{s:.82,flag:['#ae1c28','#f6f2e8','#21468b'],cannons:true});
+// open palm (silhouette hand) foreground
+const hand=new THREE.Group();hand.position.set(0,8,86);g.add(hand);
+const skinMat=std({color:0x8a5f42,roughness:.82});
+const palm=shadowed(new THREE.Mesh(new THREE.SphereGeometry(30,20,15),skinMat));
+palm.scale.set(1.28,.42,1.05);palm.position.y=8;hand.add(palm);
+for(let i=0;i<4;i++){const fx=-27+i*18;
+const finger=new THREE.Mesh(new THREE.CapsuleGeometry(6.4,26-i*2.4,5,11),skinMat);
+finger.position.set(fx,13,-34);finger.rotation.x=Math.PI/2.25;finger.rotation.z=(i-1.5)*.09;
+finger.castShadow=true;hand.add(finger);
+const tipF=new THREE.Mesh(new THREE.CapsuleGeometry(5.6,13,5,10),skinMat);
+tipF.position.set(fx*1.06,20,-52);tipF.rotation.x=Math.PI/1.65;hand.add(tipF);}
+const thumb=new THREE.Mesh(new THREE.CapsuleGeometry(7,24,5,11),skinMat);
+thumb.position.set(40,14,-8);thumb.rotation.z=1.05;thumb.rotation.x=.5;hand.add(thumb);
+const wrist=new THREE.Mesh(new THREE.CapsuleGeometry(17,44,6,13),skinMat);
+wrist.position.set(6,-4,44);wrist.rotation.x=Math.PI/2.35;hand.add(wrist);
+const sleeve=new THREE.Mesh(new THREE.CylinderGeometry(15,18,24,14),M(0x7a2a22));
+sleeve.position.set(10,-22,72);sleeve.rotation.x=Math.PI/2.35;hand.add(sleeve);
+const heroBud=cloveBud(10);heroBud.position.set(0,26,72);heroBud.rotation.z=.07;g.add(heroBud);
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd98a,
+transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+glow.position.set(0,68,60);glow.scale.set(160,160,1);g.add(glow);
+budCluster(g,-52,26,96,2.6,true);budCluster(g,54,24,100,2.3);
+onScene(1,(v,f)=>{heroBud.rotation.y=v*.34;heroBud.position.y=26+Math.sin(v*1.5)*2.2;
+glow.material.opacity=.42+.14*Math.sin(v*2.1);
+shipA.position.x=-104+Math.sin(v*.32)*9;shipB.position.x=112-Math.sin(v*.28+2)*9;
+shipC.position.z=-300+Math.sin(v*.22)*12;});}
+
+// s2 BRIDGE: pull back over volcanic Maluku island, village + grove
+{const g=G[2];seaPlane(g);clouds(g,7);
+island(g,0,-150,168,150,{trees:11,houses:5});
+island(g,-300,-430,105,92,{trees:6});island(g,320,-470,120,104,{trees:6});
+const bt=ship(g,-128,-38,.8,{s:.8,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+localPeople(2,[[villager(0xe8e2d4),-58,2,44,Math.PI,'point'],
+[villager(0xc8d8c0,0x4a6a8c),-34,2,58,Math.PI,'idle'],
+[trader(0xf2e2c2),52,2,50,Math.PI,'carry'],
+[villager(0xe8c8a8),76,2,36,-2.4,'walk']]);
+sack(g,30,0,66,1.05);crate(g,-82,0,60,.95,.3);barrel(g,96,0,58,.9);
+onScene(2,(v,f)=>{bt.position.x=-128+Math.sin(v*.3)*7;});}
+
+// s3 clove tree on volcanic slope + drying mat of buds, farmer
+{const g=G[3];landPlane(g);
+const slope=new THREE.Mesh(new THREE.ConeGeometry(430,215,28,6),
+std({map:grassTex,roughness:1,flatShading:true,color:0x9ab878}));
+slope.position.set(-60,96,-360);slope.scale.z=.72;slope.castShadow=true;g.add(slope);
+const crater=new THREE.Mesh(new THREE.CylinderGeometry(52,88,34,18),
+std({color:0x8a6a4c,roughness:1,flatShading:true}));
+crater.position.set(-60,205,-360);g.add(crater);
+const smoke=smokePuffs(g,-60,228,-360,7,0xf2ece0,.26);
+clouds(g,5);
+cloveTree(g,-38,-96,2.15);cloveTree(g,86,-128,1.7);cloveTree(g,-128,-118,1.45);
+genericTree(g,138,-60,1.2);palmTree(g,-152,-30,1.05);
+// drying mat foreground
+const mat=new THREE.Mesh(new THREE.BoxGeometry(118,2.4,66),std({map:wovenTex,roughness:1,color:0xe0c48c}));
+mat.position.set(6,1.2,58);mat.receiveShadow=true;g.add(mat);
+for(let i=0;i<20;i++){const bc=budCluster(g,-42+rng()*96,4.2,34+rng()*48,1.35,true);bc.rotation.x=1.25;}
+sack(g,-78,0,66,1.1);sack(g,88,0,70,1.0,false);crate(g,112,0,30,.9,-.25);
+localPeople(3,[[villager(0xe8e2d4),-58,0,88,2.5,'reach'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.65},48,0,92,Math.PI,'bow'],
+[villager(0xc8d8c0,0x4a6a8c),96,0,44,-2.2,'carry']]);
+onScene(3,(v,f)=>animateSmoke(smoke,v,72,20));}
+
+// s4 five small islands light up one by one
+{const g=G[4];seaPlane(g);clouds(g,6);
+const spots=[[-148,-96,52,54],[-76,-196,58,66],[0,-84,50,50],[78,-200,60,70],[152,-100,54,58]];
+const isles=spots.map(([x,z,r,h])=>island(g,x,z,r,h,{trees:5,houses:2}));
+localPeople(4,[[villager(0xe8e2d4),-36,2,66,Math.PI,'point'],
+[villager(0xe8c8a8,0x4a6a8c),30,2,74,Math.PI,'idle']]);
+const boat=ship(g,0,6,.25,{s:.66,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+onScene(4,(v,f)=>{isles.forEach((isle,i)=>{
+const on=smooth(i*.16,i*.16+.14,f);
+isle.userData.glowRing.material.opacity=on*(.55+.3*Math.sin(v*3+i));});
+boat.position.x=Math.sin(v*.4)*8;});}
+
+// s5 ONLY map shot: labelled five islands board, traders pointing
+{const g=G[5];landPlane(g,2400,2400,std({map:sandTex,roughness:1}));
+clouds(g,4);palmTree(g,-128,-40,1.15);palmTree(g,132,-52,1.25);
+genericTree(g,-152,-120,1.1);genericTree(g,156,-128,1.15);
+const boardG=new THREE.Group();boardG.position.set(0,0,-64);g.add(boardG);
+for(const sx of[-66,66]){const post=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,104,9),trunkMat);
+post.position.set(sx,52,-4);boardG.add(post);}
+const frame=shadowed(new THREE.Mesh(new THREE.BoxGeometry(164,118,4),M(0x5d4630)));
+frame.position.y=94;boardG.add(frame);
+const board=new THREE.Mesh(new THREE.PlaneGeometry(156,110),std({map:mapTex,roughness:.88}));
+board.position.set(0,94,2.4);boardG.add(board);
+sack(g,-84,0,26,1.05);sack(g,86,0,30,1.0,false);crate(g,112,0,-6,.9,.3);
+localPeople(5,[[trader(0xf2e2c2),-44,0,34,Math.PI,'point'],
+[villager(0xe8e2d4),8,0,44,Math.PI,'idle'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},52,0,36,Math.PI,'point']]);}
+
+// s6 Asian trade boats loading sacks, traders
+{const g=G[6];seaPlane(g);clouds(g,6);
+island(g,-190,-330,105,92,{trees:7,houses:3});island(g,210,-380,118,100,{trees:7});
+const dock=new THREE.Mesh(new THREE.BoxGeometry(230,5,44),std({map:woodTex,roughness:.95}));
+dock.position.set(0,3.4,52);dock.receiveShadow=true;g.add(dock);
+for(let i=0;i<8;i++){const pile=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.2,16,8),trunkMat);
+pile.position.set(-102+i*29,-3,68);g.add(pile);}
+const b1=ship(g,-58,-58,.5,{s:.95,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+const b2=ship(g,70,-100,-.55,{s:.85,asian:true,flag:['#3a7ab0','#f6f2e8'],sail:0xf0e2c0,cargo:true});
+const b3=ship(g,4,-262,.1,{s:.7,asian:true,flag:['#c8322a','#e8b13a'],sail:0xe8d9ae});
+sack(g,-96,5.8,52,1.05);sack(g,-70,5.8,58,.95,false);sack(g,64,5.8,50,1.05);
+crate(g,96,5.8,58,.95,.2);barrel(g,-116,5.8,44,.9);
+localPeople(6,[[trader(0xf2e2c2),-38,5.8,44,2.7,'carry'],
+[trader(0xd8e4ee),6,5.8,58,-2.6,'carry'],
+[villager(0xe8e2d4),42,5.8,42,Math.PI,'point'],
+[trader(0xe8d0b0),-84,5.8,62,.6,'idle'],
+[villager(0xc8d8c0,0x4a6a8c),84,5.8,64,-.7,'walk']]);
+onScene(6,(v,f)=>{b1.position.x=-58+Math.sin(v*.3)*6;b2.position.x=70-Math.sin(v*.26+1)*6;
+b3.position.z=-262+Math.sin(v*.2)*10;});}
+
+// s7 sacks change hands port to port, price tags rise
+{const g=G[7];landPlane(g,2400,2400,std({map:sandTex,roughness:1}));clouds(g,5);
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(2400,900),std({map:seaTex,roughness:.42}));
+sea.rotation.x=-Math.PI/2;sea.position.set(0,.2,-520);g.add(sea);
+island(g,-230,-430,92,80,{trees:6});island(g,245,-460,100,88,{trees:6});
+const stalls=[marketStall(g,-68,-28,.22,0xc8322a),marketStall(g,0,-54,0,0xe0b13a),
+marketStall(g,68,-28,-.22,0x3a7ab0)];
+const arrows=[];
+[-68,0,68].forEach((x,i)=>{const ag=new THREE.Group();ag.position.set(x,58,-26);g.add(ag);
+const shaft=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,26+i*9,8),
+std({color:0xffd21f,emissive:0xc98a10,emissiveIntensity:.55}));
+shaft.position.y=(26+i*9)/2;ag.add(shaft);
+const head=new THREE.Mesh(new THREE.ConeGeometry(6,13,10),
+std({color:0xffd21f,emissive:0xc98a10,emissiveIntensity:.55}));
+head.position.y=26+i*9+6;ag.add(head);
+signBoard([['Rp','Rp Rp','Rp Rp Rp'][i]],ag,0,-8,4,30+i*7,15,'#7a2a22');
+arrows.push({ag,y:58+i*4,ph:i});});
+sack(g,-52,0,44,1.05);sack(g,54,0,48,1.0,false);crate(g,0,0,62,.95,.15);
+localPeople(7,[[trader(0xf2e2c2),-64,0,16,2.6,'carry'],
+[trader(0xd8e4ee),-18,0,30,-2.4,'carry'],
+[trader(0xe8d0b0),30,0,18,2.8,'idle'],
+[villager(0xe8e2d4),74,0,34,-2.2,'point'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},-108,0,38,.8,'idle']]);
+onScene(7,(v,f)=>arrows.forEach(a=>{a.ag.position.y=a.y+Math.sin(v*2.2+a.ph*2)*3.2;}));}
+
+// s8 balance: cloves vs gold, qualified claim card
+{const g=G[8];landPlane(g);clouds(g,5);
+genericTree(g,-140,-90,1.25);genericTree(g,144,-96,1.3);palmTree(g,-164,-20,1.0);
+const platform=new THREE.Mesh(new THREE.CylinderGeometry(96,104,7,26),
+std({map:stoneTex,roughness:1}));
+platform.position.set(0,3.5,-30);platform.receiveShadow=true;g.add(platform);
+const balance=new THREE.Group();balance.position.set(0,7,-34);g.add(balance);
+const post=new THREE.Mesh(new THREE.CylinderGeometry(3.2,4.6,96,11),M(0x5d4630));
+post.position.y=48;post.castShadow=true;balance.add(post);
+const baseB=new THREE.Mesh(new THREE.CylinderGeometry(17,21,8,14),M(0x7a5a34));
+baseB.position.y=4;balance.add(baseB);
+const finial=new THREE.Mesh(new THREE.SphereGeometry(5.4,13,11),
+std({color:0xf2c832,roughness:.32,metalness:.55,emissive:0x8a6a10,emissiveIntensity:.25}));
+finial.position.y=101;balance.add(finial);
+const beam=new THREE.Group();beam.position.y=94;balance.add(beam);
+const beamBar=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,148,9),M(0x7a5a34));
+beamBar.rotation.z=Math.PI/2;beam.add(beamBar);
+const pans=[];
+for(const sx of[-66,66]){const panG=new THREE.Group();panG.position.set(sx,0,0);beam.add(panG);
+for(let i=0;i<3;i++){const a=i/3*Math.PI*2;
+const chain=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,34,6),M(0x3a3430));
+chain.position.set(Math.cos(a)*8,-17,Math.sin(a)*8);
+chain.rotation.z=Math.cos(a)*.46;chain.rotation.x=-Math.sin(a)*.46;panG.add(chain);}
+const pan=new THREE.Mesh(new THREE.CylinderGeometry(21,13,6,18),
+std({color:0xc8a84a,roughness:.38,metalness:.5}));
+pan.position.y=-36;pan.castShadow=true;panG.add(pan);pans.push(panG);}
+budCluster(pans[0],0,-31,0,2.5,true);budCluster(pans[0],-8,-33,4,1.8,true);
+for(let i=0;i<7;i++){const bar=shadowed(new THREE.Mesh(new THREE.BoxGeometry(13,4.6,7),
+std({color:0xf2c832,roughness:.3,metalness:.6,emissive:0x8a6a10,emissiveIntensity:.22})));
+bar.position.set((i%3-1)*9,-31+Math.floor(i/3)*4.8,(i%2)*7-3.5);
+bar.rotation.y=(i%3)*.35;pans[1].add(bar);}
+for(let i=0;i<12;i++){const coin=new THREE.Mesh(new THREE.CylinderGeometry(2.7,2.7,.9,14),
+std({color:0xffd94a,roughness:.3,metalness:.6}));
+coin.position.set((rng()-.5)*24,-27.5,(rng()-.5)*16);pans[1].add(coin);}
+sack(g,-88,0,44,1.05);crate(g,92,0,40,.95,-.2);
+localPeople(8,[[trader(0xf2e2c2),-56,0,52,Math.PI,'point'],
+[trader(0xd8e4ee),58,0,54,Math.PI,'idle'],
+[villager(0xe8e2d4),0,0,72,Math.PI,'bow']]);
+onScene(8,(v,f)=>{beam.rotation.z=Math.sin(v*1.15)*.055;
+pans.forEach(p=>p.rotation.z=-beam.rotation.z);});}
+
+// s9 one glowing source island, distant ships converge
+{const g=G[9];seaPlane(g);clouds(g,5);
+const main=island(g,0,-170,132,124,{trees:10,houses:4});
+main.userData.glowRing.material.opacity=.8;
+const beamLight=new THREE.Mesh(new THREE.ConeGeometry(52,240,22,1,true),
+new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:.16,
+depthWrite:false,side:THREE.DoubleSide}));
+beamLight.position.set(0,210,-170);g.add(beamLight);
+const heroBud9=cloveBud(13);heroBud9.position.set(0,118,-170);g.add(heroBud9);
+const sA=ship(g,-150,-60,.9,{s:.78,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+const sB=ship(g,152,-74,-.9,{s:.78,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+const sC=ship(g,-96,-330,.55,{s:.66,flag:['#c0272d','#f2c832','#c0272d'],emblem:0xf2c832});
+const sD=ship(g,104,-345,-.55,{s:.66,asian:true,flag:['#3a7ab0','#f6f2e8'],sail:0xf0e2c0});
+localPeople(9,[[villager(0xe8e2d4),-34,2,52,Math.PI,'point'],
+[trader(0xf2e2c2),36,2,58,Math.PI,'idle']]);
+sack(g,0,0,72,1.0);
+onScene(9,(v,f)=>{heroBud9.rotation.y=v*.4;
+heroBud9.position.y=118+Math.sin(v*1.6)*3;
+beamLight.material.opacity=.13+.05*Math.sin(v*2.2);
+main.userData.glowRing.material.opacity=.62+.3*Math.sin(v*2.8);
+sA.position.x=-150+Math.sin(v*.3)*8;sB.position.x=152-Math.sin(v*.27+1)*8;});}
+
+// s10 Portuguese arrive 1512, alliance with Ternate
+{const g=G[10];seaPlane(g);clouds(g,6);
+island(g,86,-300,150,138,{trees:10,houses:5});
+const shipP=ship(g,-78,-92,.62,{s:1.08,flag:['#2e7a4c','#f6f2e8','#c0272d'],
+emblem:0xc0272d,cannons:true,cargo:true});
+const dock=new THREE.Mesh(new THREE.BoxGeometry(210,5,42),std({map:woodTex,roughness:.95}));
+dock.position.set(10,3.4,48);dock.receiveShadow=true;g.add(dock);
+for(let i=0;i<7;i++){const pile=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.2,16,8),trunkMat);
+pile.position.set(-84+i*31,-3,64);g.add(pile);}
+sack(g,74,5.8,46,1.05);crate(g,-64,5.8,54,.95,.25);barrel(g,98,5.8,56,.9);
+localPeople(10,[
+[{top:0x7a2a3a,bottom:0x3a3430,helmet:0xb8bcc2,shoe:true,s:1.62},-30,5.8,36,Math.PI/2,'point'],
+[sailor(0xe8e2d4),-56,5.8,52,Math.PI/2,'carry'],
+[{top:0x2c2620,sarong:0xc8a84a,turban:0xf2e8ce,sash:0xc8a84a,s:1.66},34,5.8,34,-Math.PI/2,'point'],
+[villager(0xe8e2d4),62,5.8,52,-Math.PI/2,'bow'],
+[villager(0xc8d8c0,0x4a6a8c),88,5.8,38,-2.4,'idle']]);
+onScene(10,(v,f)=>{shipP.position.x=-78+Math.sin(v*.28)*6;});}
+
+// s11 Spanish at Tidore 1521 loading cloves
+{const g=G[11];seaPlane(g);clouds(g,6);
+island(g,-96,-310,142,130,{trees:10,houses:5});
+const shipS=ship(g,66,-86,-.58,{s:1.08,flag:['#c0272d','#f2c832','#c0272d'],
+emblem:0xf2c832,cannons:true,cargo:true});
+const dock=new THREE.Mesh(new THREE.BoxGeometry(210,5,42),std({map:woodTex,roughness:.95}));
+dock.position.set(-8,3.4,48);dock.receiveShadow=true;g.add(dock);
+for(let i=0;i<7;i++){const pile=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.2,16,8),trunkMat);
+pile.position.set(-100+i*31,-3,64);g.add(pile);}
+sack(g,-78,5.8,46,1.08);sack(g,-48,5.8,56,.98,false);crate(g,22,5.8,54,.95,-.2);
+localPeople(11,[
+[villager(0xe8e2d4),-24,5.8,38,Math.PI/2,'carry'],
+[villager(0xe8c8a8,0x4a6a8c),4,5.8,56,Math.PI/2,'carry'],
+[soldierE(0x8c6a34,0xb8bcc2),44,5.8,36,-Math.PI/2,'point'],
+[sailor(0xd8e4ee),70,5.8,54,-2.5,'idle'],
+[{top:0x3a2a4a,sarong:0x8c6ab0,turban:0xf2e8ce,sash:0xc8a84a,s:1.64},-66,5.8,34,Math.PI/2,'idle']]);
+onScene(11,(v,f)=>{shipS.position.x=66-Math.sin(v*.28+1)*6;});}
+
+// s12 Ternate vs Tidore face off, European ships in the gap
+{const g=G[12];seaPlane(g);clouds(g,6);
+const islL=island(g,-118,-210,100,110,{trees:8,houses:4});
+const islR=island(g,118,-210,100,110,{trees:8,houses:4});
+signBoard(['TERNATE'],g,-104,66,-104,70,23,'#17301f');
+signBoard(['TIDORE'],g,104,66,-104,70,23,'#3a2a4a');
+const gapA=ship(g,-34,-128,.35,{s:.8,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+const gapB=ship(g,38,-150,-.35,{s:.8,flag:['#c0272d','#f2c832','#c0272d'],emblem:0xf2c832,cannons:true});
+localPeople(12,[[villager(0xe8e2d4),-72,2,42,Math.PI,'point'],
+[villager(0xe8c8a8,0x6a4a7a),72,2,42,Math.PI,'point'],
+[trader(0xf2e2c2),0,2,60,Math.PI,'bow']]);
+onScene(12,(v,f)=>{gapA.position.x=-34+Math.sin(v*.34)*7;
+gapB.position.x=38-Math.sin(v*.3+2)*7;
+islL.userData.glowRing.material.opacity=.3+.25*Math.sin(v*2.6);
+islR.userData.glowRing.material.opacity=.3+.25*Math.sin(v*2.6+Math.PI);});}
+
+// s13 fort + armed patrol ships + pressured market
+{const g=G[13];seaPlane(g);clouds(g,5);
+const shore=new THREE.Mesh(new THREE.CylinderGeometry(190,215,9,26),std({map:sandTex,roughness:1}));
+shore.position.set(0,2,-150);shore.receiveShadow=true;g.add(shore);
+fort(g,0,-168,1.12,['#2e7a4c','#f6f2e8','#c0272d']);
+cloveTree(g,-138,-96,1.15);palmTree(g,142,-92,1.05);
+const patrolA=ship(g,-118,-6,.85,{s:.82,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+const patrolB=ship(g,124,-26,-.85,{s:.82,flag:['#c0272d','#f2c832','#c0272d'],emblem:0xf2c832,cannons:true});
+marketStall(g,-44,24,.3,0xc8322a);marketStall(g,46,24,-.3,0x3a7ab0);
+localPeople(13,[[villager(0xe8e2d4),-30,0,74,Math.PI,'bow'],
+[villager(0xc8d8c0,0x4a6a8c),6,0,82,Math.PI,'bow'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},38,0,72,Math.PI,'idle'],
+[soldierE(0x7a2a3a,0xb8bcc2),-88,0,64,2.6,'point'],
+[soldierE(0x8c6a34,0xb8bcc2),90,0,64,-2.6,'idle']]);
+onScene(13,(v,f)=>{patrolA.position.x=-118+Math.sin(v*.36)*10;
+patrolB.position.x=124-Math.sin(v*.32+1.4)*10;});}
+// s14 Dutch expel Portuguese 1605: flag changes over fort
+{const g=G[14];seaPlane(g);clouds(g,6);
+const shore=new THREE.Mesh(new THREE.CylinderGeometry(195,220,9,26),std({map:sandTex,roughness:1}));
+shore.position.set(0,2,-150);shore.receiveShadow=true;g.add(shore);
+const ft=fort(g,0,-168,1.12,['#ae1c28','#f6f2e8','#21468b']);
+const oldFlag=flagMesh(['#2e7a4c','#f6f2e8','#c0272d'],30,19);
+oldFlag.position.set(-52,86,-202);g.add(oldFlag);
+const oldPole=new THREE.Mesh(new THREE.CylinderGeometry(.5,.7,52,8),M(0x8a9298));
+oldPole.position.set(-52,60,-202);g.add(oldPole);
+const shipD=ship(g,-104,-14,.72,{s:.95,flag:['#ae1c28','#f6f2e8','#21468b'],cannons:true,cargo:true});
+const shipOut=ship(g,132,-58,-.95,{s:.8,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+cloveTree(g,140,-100,1.1);palmTree(g,-146,-96,1.0);
+localPeople(14,[[soldierE(0x3a4a6a,0x8a9298),-40,0,62,Math.PI,'point'],
+[sailor(0xe8e2d4),-8,0,74,Math.PI,'cheer'],
+[villager(0xe8e2d4),34,0,66,Math.PI,'idle'],
+[villager(0xc8d8c0,0x4a6a8c),66,0,76,Math.PI,'bow']]);
+onScene(14,(v,f)=>{oldFlag.position.y=86-f*38;oldFlag.scale.setScalar(1-f*.25);
+ft.userData.flag.position.y=66+f*34;
+shipD.position.x=-104+Math.sin(v*.3)*7;
+shipOut.position.x=132+f*46;shipOut.position.z=-58-f*40;});}
+
+// s15 VOC warehouse: farmers queue to ONE door
+{const g=G[15];landPlane(g,2400,2400,std({map:dirtTex,roughness:1,color:0xc8b090}));
+clouds(g,5);genericTree(g,-152,-80,1.2);palmTree(g,156,-70,1.1);
+const wh=new THREE.Group();wh.position.set(0,0,-108);g.add(wh);
+const body=shadowed(new THREE.Mesh(new THREE.BoxGeometry(196,86,78),
+[std({map:wallTex,roughness:.95}),std({map:wallTex,roughness:.95}),M(0x8a7a5c),M(0x6e5f46),
+std({map:wallTex,roughness:.95}),std({map:wallTex,roughness:.95})]));
+body.position.y=43;wh.add(body);
+const roof=roofPrism(214,44,92,std({map:roofTex,roughness:1}));
+roof.position.y=86;wh.add(roof);
+signBoard(['VOC'],wh,0,74,41,64,30,'#7a2a22');
+const door=new THREE.Mesh(new THREE.BoxGeometry(30,52,3),M(0x2c1e12));
+door.position.set(0,26,40);wh.add(door);
+const doorFrame=new THREE.Mesh(new THREE.BoxGeometry(38,58,2),M(0x5d4630));
+doorFrame.position.set(0,29,39.2);wh.add(doorFrame);
+const glowDoor=new THREE.Mesh(new THREE.PlaneGeometry(26,48),
+std({color:0xffd98a,emissive:0xc98a2a,emissiveIntensity:.55}));
+glowDoor.position.set(0,25,41.8);wh.add(glowDoor);
+for(const sx of[-72,72]){const barred=new THREE.Mesh(new THREE.BoxGeometry(22,26,2),M(0x2e3d42));
+barred.position.set(sx,52,39.6);wh.add(barred);
+for(let i=0;i<4;i++){const bar=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,26,6),M(0x8a9298));
+bar.position.set(sx-7.5+i*5,52,41);wh.add(bar);}}
+sack(g,-92,0,-28,1.1);sack(g,94,0,-24,1.05,false);crate(g,-118,0,8,.95,.3);barrel(g,120,0,4,.95);
+const queue=[];
+for(let i=0;i<6;i++){const qx=(i%2?13:-13),qz=26+i*23;
+const p=addPerson(15,villager([0xe8e2d4,0xc8d8c0,0xe8c8a8][i%3],
+[0x7a4a3a,0x4a6a8c,0x6a4a7a][i%3]),X(15)+qx,0,qz,Math.PI,'carry');
+queue.push({p,qz});}
+localPeople(15,[[soldierE(0x3a4a6a,0x8a9298),-34,0,-18,2.8,'point'],
+[soldierE(0x3a4a6a,0x8a9298),34,0,-18,-2.8,'idle'],
+[trader(0xf2e2c2),76,0,44,-2.4,'idle']]);
+onScene(15,(v,f)=>queue.forEach((q,i)=>{
+q.p.userData.home.z=q.qz-((v*3.2+i*4)%14);}));}
+
+// s16 extirpatie: felled clove trees from afar, thin smoke, stumps
+{const g=G[16];landPlane(g);clouds(g,4);
+const slope=new THREE.Mesh(new THREE.ConeGeometry(440,205,28,6),
+std({map:grassTex,roughness:1,flatShading:true,color:0x8aa870}));
+slope.position.set(40,90,-380);slope.scale.z=.72;g.add(slope);
+cloveTree(g,-118,-128,1.55);cloveTree(g,132,-140,1.4);
+const smokeA=smokePuffs(g,-34,26,-96,8,0xd8d2c4,.3);
+const smokeB=smokePuffs(g,58,20,-132,7,0xcfc8b8,.28);
+// felled trees: trunk lying, crown on ground
+for(const[fx,fz,ry]of[[-52,-6,.7],[30,-34,-.5],[92,6,1.1]]){
+const felled=new THREE.Group();felled.position.set(fx,0,fz);felled.rotation.y=ry;felled.scale.setScalar(1.35);g.add(felled);
+const trunkF=shadowed(new THREE.Mesh(new THREE.CylinderGeometry(1.7,2.6,44,9),trunkMat));
+trunkF.rotation.z=Math.PI/2.12;trunkF.position.set(0,5,0);felled.add(trunkF);
+const crownF=new THREE.Group();crownF.position.set(26,7,0);felled.add(crownF);
+for(let k=0;k<5;k++){const can=shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(10-k,1),
+std({roughness:1,flatShading:true,color:[0x4a6a3e,0x557548,0x3e5e36][k%3]})));
+can.position.set((rng()-.5)*12,rng()*5,(rng()-.5)*12);can.scale.y=.62;crownF.add(can);}
+budCluster(crownF,4,8,2,.8);}
+for(const[sx,sz]of[[-78,-16],[-6,-30],[66,-8],[118,-58],[-116,-64]]){
+const stump=new THREE.Mesh(new THREE.CylinderGeometry(3.6,4.6,7,11),trunkMat);
+stump.position.set(sx,3.5,sz);stump.castShadow=true;g.add(stump);
+const rings=new THREE.Mesh(new THREE.CylinderGeometry(3.3,3.3,.8,11),M(0xd8bc8c));
+rings.position.set(sx,7.2,sz);g.add(rings);}
+localPeople(16,[[villager(0xe8e2d4),-58,0,44,Math.PI,'bow'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},-24,0,58,Math.PI,'bow'],
+[soldierE(0x3a4a6a,0x8a9298),84,0,36,-2.5,'idle']]);
+onScene(16,(v,f)=>{animateSmoke(smokeA,v,78,22);animateSmoke(smokeB,v,66,18);});}
+
+// s17 family in an empty garden, light softens
+{const g=G[17];landPlane(g,2400,2400,std({map:dirtTex,roughness:1,color:0xb8a888}));
+clouds(g,4);
+stiltHouse(g,-96,-96,1.12,.3);stiltHouse(g,112,-120,.95,-.35);
+for(const[sx,sz]of[[-44,-30],[8,-52],[58,-24],[-88,6],[96,2]]){
+const stump=new THREE.Mesh(new THREE.CylinderGeometry(3.4,4.4,6.5,11),trunkMat);
+stump.position.set(sx,3.2,sz);g.add(stump);
+const rings=new THREE.Mesh(new THREE.CylinderGeometry(3.1,3.1,.8,11),M(0xd8bc8c));
+rings.position.set(sx,6.8,sz);g.add(rings);}
+const bare=cloveTree(g,44,-96,1.35,{bare:true});
+const emptyBasket=new THREE.Mesh(new THREE.CylinderGeometry(11,8,13,13,1,true),
+std({map:wovenTex,roughness:1,side:THREE.DoubleSide,color:0xc8a86a}));
+emptyBasket.position.set(-18,4.2,52);emptyBasket.rotation.z=.42;g.add(emptyBasket);
+localPeople(17,[[villager(0xe8e2d4),-34,0,34,Math.PI,'bow'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},2,0,42,Math.PI,'bow'],
+[{top:0xe8c8a8,sarong:0x4a6a8c,headband:0xe0b13a,s:1.05},34,0,36,Math.PI,'idle'],
+[villager(0xc8d8c0,0x7a4a3a),72,0,52,Math.PI,'sit']]);
+onScene(17,(v,f)=>{bare.rotation.z=Math.sin(v*.8)*.012;});}
+
+// s18 seedling smuggled in a chest aboard ship at night
+{const g=G[18];seaPlane(g);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(26,20,16),
+std({color:0xf6f0dc,emissive:0xe8dcb0,emissiveIntensity:.9}));
+moon.position.set(-118,232,-520);g.add(moon);
+const moonGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xf2e6c0,
+transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending}));
+moonGlow.position.copy(moon.position);moonGlow.scale.set(190,190,1);g.add(moonGlow);
+for(let i=0;i<70;i++){const star=new THREE.Mesh(new THREE.SphereGeometry(1.1+rng()*1.3,6,5),
+new THREE.MeshBasicMaterial({color:0xffffff}));
+star.position.set((rng()-.5)*900,190+rng()*260,-560-rng()*200);g.add(star);}
+island(g,210,-420,110,96,{trees:6});
+const shipN=ship(g,-80,-138,.55,{s:1.02,flag:['#ae1c28','#f6f2e8','#21468b'],cannons:true,cargo:true});
+// foreground dock + open chest with seedling
+const dock=new THREE.Mesh(new THREE.BoxGeometry(230,5,52),std({map:woodTex,roughness:.95}));
+dock.position.set(0,3.4,58);dock.receiveShadow=true;g.add(dock);
+for(let i=0;i<8;i++){const pile=new THREE.Mesh(new THREE.CylinderGeometry(1.8,2.2,16,8),trunkMat);
+pile.position.set(-102+i*29,-3,76);g.add(pile);}
+const chest=new THREE.Group();chest.position.set(0,5.8,34);g.add(chest);
+const chestBody=shadowed(new THREE.Mesh(new THREE.BoxGeometry(58,30,38),std({map:woodTex,roughness:.92,color:0xc09a68})));
+chestBody.position.y=15;chest.add(chestBody);
+for(const bx of[-20,0,20]){const band=new THREE.Mesh(new THREE.BoxGeometry(5,31,39),M(0x3a3430));
+band.position.set(bx,15,0);chest.add(band);}
+const lid=new THREE.Group();lid.position.set(0,30,-19);chest.add(lid);
+const lidMesh=shadowed(new THREE.Mesh(new THREE.BoxGeometry(58,7,38),std({map:woodTex,roughness:.92,color:0xcaa878})));
+lidMesh.position.set(0,3.5,19);lid.add(lidMesh);
+const seed=seedling(chest,0,29,0,1.55);
+const lampGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffc36a,
+transparent:true,opacity:.65,depthWrite:false,blending:THREE.AdditiveBlending}));
+lampGlow.position.set(52,44,44);lampGlow.scale.set(86,86,1);g.add(lampGlow);
+const lantern=new THREE.Mesh(new THREE.CylinderGeometry(4.4,5.2,10,9),
+std({color:0xffd98a,emissive:0xffa83a,emissiveIntensity:1.15,transparent:true,opacity:.92}));
+lantern.position.set(52,40,44);g.add(lantern);
+sack(g,-84,5.8,52,1.0,false);crate(g,92,5.8,48,.92,-.25);barrel(g,-112,5.8,38,.88);
+localPeople(18,[[sailor(0x8c9ab0),-52,5.8,44,2.4,'carry'],
+[sailor(0xe8e2d4),66,5.8,58,-2.3,'idle'],
+[trader(0xd8c8a8),-88,5.8,66,.9,'bow']]);
+onScene(18,(v,f)=>{lid.rotation.x=-.5-smooth(.15,.75,f)*.85;
+seed.position.y=29+smooth(.3,.9,f)*7;
+lampGlow.material.opacity=.55+.16*Math.sin(v*9);
+shipN.position.x=-80+Math.sin(v*.26)*6;});}
+
+// s19 ship sails far, seedling planted in new soil (Mauritius)
+{const g=G[19];seaPlane(g);clouds(g,7);
+const shipFar=ship(g,-118,-210,.85,{s:.92,flag:['#ae1c28','#f6f2e8','#21468b'],cargo:true});
+island(g,96,-250,150,118,{trees:9,houses:3});
+const shore=new THREE.Mesh(new THREE.CylinderGeometry(150,172,8,26),std({map:sandTex,roughness:1}));
+shore.position.set(24,1.6,-44);shore.receiveShadow=true;g.add(shore);
+const mound=new THREE.Mesh(new THREE.SphereGeometry(30,16,11),std({map:dirtTex,roughness:1}));
+mound.scale.set(1.25,.34,1);mound.position.set(24,5,18);g.add(mound);
+const seed19=seedling(g,24,10,18,2.5);
+palmTree(g,-88,-30,1.05);palmTree(g,138,-44,1.12);
+signBoard(['MAURITIUS'],g,62,38,34,68,23,'#17301f',-.3);
+localPeople(19,[[villager(0xe8e2d4),-30,4,44,2.3,'bow'],
+[sailor(0xe8e2d4),78,4,52,-2.4,'point'],
+[trader(0xf2e2c2),-70,4,62,.8,'idle']]);
+onScene(19,(v,f)=>{shipFar.position.x=-118+f*58;shipFar.position.z=-210-f*36;
+seed19.scale.setScalar(2.5*(.82+f*.3));});}
+
+// s20 clove trees spread to other islands, monopoly chain breaks
+{const g=G[20];seaPlane(g);clouds(g,7);
+const isles20=[island(g,-150,-130,66,62,{trees:6}),island(g,0,-235,84,80,{trees:8,houses:2}),
+island(g,152,-130,66,62,{trees:6}),island(g,-82,-350,58,54,{trees:5}),
+island(g,88,-355,60,56,{trees:5})];
+const bA=ship(g,-92,-30,.7,{s:.72,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+const bB=ship(g,98,-38,-.7,{s:.72,flag:['#ae1c28','#f6f2e8','#21468b'],cargo:true});
+// broken chain foreground
+const chainL=new THREE.Group();chainL.position.set(-48,74,36);chainL.scale.setScalar(.68);g.add(chainL);
+const chainR=new THREE.Group();chainR.position.set(48,74,36);chainR.scale.setScalar(.68);g.add(chainR);
+for(let i=0;i<6;i++){for(const[grp,dir]of[[chainL,1],[chainR,-1]]){
+const link=new THREE.Mesh(new THREE.TorusGeometry(7.5,1.7,8,16),std({color:0x8a949e,roughness:.45,metalness:.5}));
+link.position.set(dir*i*11.5,Math.sin(i*1.4)*2.4,0);
+link.rotation.y=i%2?Math.PI/2:0;link.castShadow=true;grp.add(link);}}
+localPeople(20,[[villager(0xe8e2d4),-40,2,58,Math.PI,'cheer'],
+[villager(0xc8d8c0,0x4a6a8c),42,2,60,Math.PI,'cheer'],
+[trader(0xf2e2c2),0,2,78,Math.PI,'point']]);
+onScene(20,(v,f)=>{const br=smooth(.25,.7,f);
+chainL.position.x=-48-br*26;chainL.rotation.z=br*.5;chainL.position.y=74-br*14;
+chainR.position.x=48+br*26;chainR.rotation.z=-br*.5;chainR.position.y=74-br*14;
+isles20.forEach((isle,i)=>isle.userData.glowRing.material.opacity=
+smooth(i*.13,i*.13+.16,f)*(.5+.28*Math.sin(v*2.8+i)));
+bA.position.x=-92+Math.sin(v*.3)*7;bB.position.x=98-Math.sin(v*.27+1)*7;});}
+
+// s21 present-day kitchen, clove jar among spices
+{const g=G[21];landPlane(g,2400,2400,std({map:woodTex,roughness:1,color:0xc8a878}));
+const wall=new THREE.Mesh(new THREE.BoxGeometry(300,210,10),std({map:wallTex,roughness:.95,color:0xf8ecd4}));
+wall.position.set(0,105,-96);wall.receiveShadow=true;g.add(wall);
+const winGlow=new THREE.Mesh(new THREE.PlaneGeometry(64,84),
+std({color:0xcfeef8,emissive:0x9fd4e8,emissiveIntensity:.65}));
+winGlow.position.set(-96,132,-90);g.add(winGlow);
+const winFrame=new THREE.Mesh(new THREE.BoxGeometry(72,92,4),M(0x7a5a34));
+winFrame.position.set(-96,132,-92);g.add(winFrame);
+const counter=shadowed(new THREE.Mesh(new THREE.BoxGeometry(238,44,58),std({map:woodTex,roughness:.92,color:0xb08c5c})));
+counter.position.set(0,22,-38);g.add(counter);
+const counterTop=new THREE.Mesh(new THREE.BoxGeometry(246,5,64),M(0xe8dcc0));
+counterTop.position.set(0,46.5,-38);g.add(counterTop);
+// spice jars row
+const jarCols=[0xc8322a,0xe0a83a,0x5a3a24,0x7ab648,0xe8d9b0];
+const jars=[];
+jarCols.forEach((col,i)=>{const jx=-66+i*33;
+const jar=new THREE.Group();jar.position.set(jx,49,-52);g.add(jar);
+const contents=new THREE.Mesh(new THREE.CylinderGeometry(11.5,11.5,24,15),std({color:col,roughness:.9}));
+contents.position.y=12;jar.add(contents);
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(13,13,30,17,1,true),
+std({color:0xd8f0f4,transparent:true,opacity:.34,roughness:.15,side:THREE.DoubleSide}));
+glass.position.y=15;jar.add(glass);
+const lidJ=new THREE.Mesh(new THREE.CylinderGeometry(13.6,13.6,4.4,17),M(0x8c4a34));
+lidJ.position.y=32;jar.add(lidJ);
+if(i===2)budCluster(jar,0,35,0,1.15,true);
+jars.push(jar);});
+signBoard(['CENGKIH'],g,0,104,-84,72,24,'#7a2a22');
+// stove + pot + steam
+const stove=new THREE.Mesh(new THREE.BoxGeometry(52,26,44),M(0x3a4048));
+stove.position.set(84,13,28);g.add(stove);
+const pot=new THREE.Mesh(new THREE.CylinderGeometry(21,17,20,17),
+std({color:0xb8bcc2,roughness:.35,metalness:.55}));
+pot.position.set(84,36,28);pot.castShadow=true;g.add(pot);
+const soup=new THREE.Mesh(new THREE.CircleGeometry(19.5,17),std({color:0xc86a34,roughness:.5}));
+soup.rotation.x=-Math.PI/2;soup.position.set(84,45.4,28);g.add(soup);
+budCluster(g,84,47,28,.9,true);
+const steam=smokePuffs(g,84,52,28,6,0xffffff,.3);
+// hanging dried buds + shelf bowls
+for(let i=0;i<3;i++){const hx=62+i*34;
+const string=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,34,6),M(0x8a7a5c));
+string.position.set(hx,168,-84);g.add(string);
+budCluster(g,hx,146,-84,1.25,true);}
+localPeople(21,[[{top:0x3a7ab0,sarong:0x4a6a8c,bun:true,s:1.9},-42,0,58,2.7,'reach'],
+[{top:0xe8b13a,bottom:0x4a3a2c,headband:0xc8322a,s:1.8},36,0,66,-2.6,'idle']]);
+onScene(21,(v,f)=>{animateSmoke(steam,v,52,8);
+jars[2].position.y=49+Math.max(0,Math.sin(v*2.4))*1.6;});}
+
+// s22 payoff: small bud + five glowing islands (echo hook)
+{const g=G[22];seaPlane(g);clouds(g,6);
+const spots22=[[-152,-150,54,56],[-78,-252,60,68],[0,-140,52,52],[80,-256,62,72],[154,-152,56,60]];
+const isles22=spots22.map(([x,z,r,h])=>island(g,x,z,r,h,{trees:5,houses:2}));
+const hero22=cloveBud(7.6);hero22.position.set(0,16,54);g.add(hero22);
+const glow22=new THREE.Sprite(new THREE.SpriteMaterial({map:softTex,color:0xffd98a,
+transparent:true,opacity:.5,depthWrite:false,blending:THREE.AdditiveBlending}));
+glow22.position.set(0,48,42);glow22.scale.set(140,140,1);g.add(glow22);
+const sA22=ship(g,-116,-44,.8,{s:.72,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true});
+const sB22=ship(g,120,-52,-.8,{s:.72,flag:['#ae1c28','#f6f2e8','#21468b'],cannons:true});
+localPeople(22,[[villager(0xe8e2d4),-58,2,66,Math.PI,'point'],
+[villager(0xc8d8c0,0x4a6a8c),60,2,68,Math.PI,'idle']]);
+onScene(22,(v,f)=>{hero22.rotation.y=v*.36;hero22.position.y=16+Math.sin(v*1.5)*2.4;
+isles22.forEach((isle,i)=>isle.userData.glowRing.material.opacity=.55+.32*Math.sin(v*2.7+i*1.2));
+sA22.position.x=-116+Math.sin(v*.3)*7;sB22.position.x=120-Math.sin(v*.27+1)*7;});}
+
+// s23 five islands from above-ish, world ships converge
+{const g=G[23];seaPlane(g);clouds(g,7,640,230);
+const spots23=[[-150,-120,58,60],[-72,-268,64,74],[6,-116,56,56],[84,-272,66,76],[156,-124,60,64]];
+const isles23=spots23.map(([x,z,r,h])=>island(g,x,z,r,h,{trees:6,houses:2}));
+const ships23=[
+ship(g,-196,16,2.6,{s:.68,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true}),
+ship(g,200,10,-2.6,{s:.68,flag:['#2e7a4c','#f6f2e8','#c0272d'],emblem:0xc0272d,cannons:true}),
+ship(g,-120,-408,.5,{s:.6,flag:['#c0272d','#f2c832','#c0272d'],emblem:0xf2c832}),
+ship(g,128,-414,-.5,{s:.6,flag:['#ae1c28','#f6f2e8','#21468b'],cannons:true}),
+ship(g,0,86,Math.PI,{s:.62,asian:true,flag:['#3a7ab0','#f6f2e8'],sail:0xf0e2c0,cargo:true})];
+localPeople(23,[[villager(0xe8e2d4),-30,2,64,Math.PI,'point'],
+[trader(0xf2e2c2),34,2,70,Math.PI,'idle']]);
+onScene(23,(v,f)=>{isles23.forEach((isle,i)=>
+isle.userData.glowRing.material.opacity=.5+.3*Math.sin(v*2.6+i));
+ships23.forEach((sh,i)=>{sh.position.y=Math.sin(v*1.4+i*1.7)*1.1;});});}
+
+// s24 Maluku farmers harvest at morning light
+{const g=G[24];landPlane(g);clouds(g,5);
+const slope24=new THREE.Mesh(new THREE.ConeGeometry(430,200,28,6),
+std({map:grassTex,roughness:1,flatShading:true,color:0xa8c080}));
+slope24.position.set(70,88,-380);slope24.scale.z=.72;g.add(slope24);
+cloveTree(g,-18,-78,2.2);cloveTree(g,104,-130,1.65);cloveTree(g,-136,-122,1.4);
+palmTree(g,152,-40,1.05);
+// ladder against hero tree
+const ladder=new THREE.Group();ladder.position.set(16,0,-24);ladder.rotation.z=-.24;g.add(ladder);
+for(const sx of[-5,5]){const rail=new THREE.Mesh(new THREE.CylinderGeometry(.85,1.05,74,8),trunkMat);
+rail.position.set(sx,37,0);ladder.add(rail);}
+for(let i=0;i<9;i++){const rung=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,11,7),trunkMat);
+rung.rotation.z=Math.PI/2;rung.position.y=7+i*7.6;ladder.add(rung);}
+const basket=new THREE.Mesh(new THREE.CylinderGeometry(14,10,16,14,1,true),
+std({map:wovenTex,roughness:1,side:THREE.DoubleSide,color:0xd0aa6c}));
+basket.position.set(-62,8,48);g.add(basket);
+budCluster(g,-62,17,48,1.5);
+sack(g,66,0,58,1.08);sack(g,96,0,44,.98,false);
+const mat24=new THREE.Mesh(new THREE.BoxGeometry(96,2.4,54),std({map:wovenTex,roughness:1,color:0xe0c48c}));
+mat24.position.set(8,1.2,74);g.add(mat24);
+for(let i=0;i<14;i++){const bc=budCluster(g,-30+rng()*78,4.2,56+rng()*38,1.25,true);bc.rotation.x=1.25;}
+localPeople(24,[[villager(0xe8e2d4),24,34,-20,Math.PI,'reach'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.58},-88,0,36,2.5,'carry'],
+[villager(0xc8d8c0,0x4a6a8c),52,0,34,-2.4,'reach'],
+[{top:0xe8c8a8,sarong:0x7a4a3a,headband:0xe0b13a,s:1.15},-34,0,84,Math.PI,'idle']]);}
+
+// s25 CTA pull-back over archipelago
+{const g=G[25];seaPlane(g);clouds(g,8,680,220);
+island(g,0,-210,150,136,{trees:10,houses:5});
+island(g,-262,-380,102,90,{trees:6});island(g,272,-400,112,98,{trees:6});
+island(g,-168,-540,84,74,{trees:5});island(g,182,-556,88,78,{trees:5});
+const ctaShip=ship(g,-96,-36,.65,{s:.85,asian:true,flag:['#e8b13a','#c8322a'],sail:0xe8d9ae,cargo:true});
+const hero25=cloveBud(6.5);hero25.position.set(64,18,30);g.add(hero25);
+localPeople(25,[[villager(0xe8e2d4),-36,2,58,Math.PI,'cheer'],
+[villager(0xc8d8c0,0x4a6a8c),0,2,70,Math.PI,'point'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},38,2,58,Math.PI,'cheer']]);
+onScene(25,(v,f)=>{hero25.rotation.y=v*.38;hero25.position.y=18+Math.sin(v*1.6)*2.4;
+ctaShip.position.x=-96+Math.sin(v*.3)*8;});}
+
+// s26 endcard: sunset sea, islands, bud silhouette
+{const g=G[26];seaPlane(g);clouds(g,5,560,205);
+island(g,-150,-330,112,98,{trees:7});island(g,158,-370,122,106,{trees:7});
+island(g,0,-520,140,118,{trees:8});
+const endShip=ship(g,-72,-120,.55,{s:.85,asian:true,flag:['#e8b13a','#c8322a'],sail:0xf0dcb0,cargo:true});
+const hero26=cloveBud(8.5,true);hero26.position.set(64,14,-6);g.add(hero26);
+localPeople(26,[[villager(0xe8e2d4),-28,2,58,Math.PI,'idle'],
+[{top:0xd8b8c8,sarong:0x6a4a7a,bun:true,s:1.5},6,2,66,Math.PI,'idle']]);
+onScene(26,(v,f)=>{hero26.rotation.y=v*.3;
+endShip.position.x=-72+Math.sin(v*.26)*7;});}
+
+// atmosphere: birds + dust/pollen particles + light rays
+const birds=[];
+for(let i=0;i<9;i++){const b=new THREE.Group();
+const bodyB=new THREE.Mesh(new THREE.ConeGeometry(.95,4.6,7),M(0x5a6e78));
+bodyB.rotation.x=Math.PI/2;b.add(bodyB);
+for(const sx of[-1,1]){const wing=new THREE.Mesh(new THREE.BoxGeometry(7,.4,2.4),M(0x6a7e88));
+wing.position.x=sx*3.6;b.add(wing);}
+b.userData={r:190+rng()*220,h:150+rng()*70,sp:.024+rng()*.028,ph:rng()*9};
+scene.add(b);birds.push(b);}
+function pointsCloud(n,size,color,opacity){const geo=new THREE.BufferGeometry();
+geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));
+const p=new THREE.Points(geo,new THREE.PointsMaterial({size,map:softTex,transparent:true,
+opacity,color,depthWrite:false}));
+p.frustumCulled=false;scene.add(p);return p;}
+const dust=pointsCloud(380,3.2,0xfff2c8,.3);
+const rays=new THREE.Group();scene.add(rays);
+for(let i=0;i<5;i++){const ray=new THREE.Mesh(new THREE.PlaneGeometry(27,400),
+new THREE.MeshBasicMaterial({color:0xffe2a8,transparent:true,opacity:.055,
+depthWrite:false,side:THREE.DoubleSide}));
+ray.rotation.z=.5;ray.position.y=160;rays.add(ray);}
+// ---------- overlay ----------
+const oc=document.getElementById('o');oc.width=1080;oc.height=1920;
+const x2=oc.getContext('2d');
+function txt(s,x,y,size,color='#f6efe2',align='center',weight=800,alpha=1){
+x2.save();x2.globalAlpha=alpha;x2.font=`${weight} ${size}px system-ui,sans-serif`;
+x2.textAlign=align;x2.textBaseline='middle';x2.shadowColor='rgba(0,0,0,.62)';x2.shadowBlur=12;
+x2.fillStyle=color;x2.fillText(s,x,y);x2.restore();}
+function card(lines,y,alpha){if(alpha<=0)return;const h=lines.length*88+58;
+x2.save();x2.globalAlpha=alpha;x2.fillStyle='rgba(10,26,20,.84)';
+x2.beginPath();x2.roundRect(90,y-h/2,900,h,28);x2.fill();
+x2.strokeStyle='rgba(255,210,31,.9)';x2.lineWidth=3;x2.stroke();x2.restore();
+lines.forEach((l,i)=>{let size=l[1]||58;
+x2.font=`900 ${size}px system-ui,sans-serif`;
+const wdt=x2.measureText(l[0]).width;
+if(wdt>816)size=Math.floor(size*816/wdt);
+txt(l[0],540,y-h/2+72+i*88,size,l[2]||'#f6efe2','center',900,alpha);});}
+const KEY=new Set(['kuncup','bunga','kecil','bangsa','eropa','berebut','berlayar','maluku',
+'cengkih','kering','pohon','vulkanik','hanya','lima','pulau','utara','ternate','tidore',
+'moti','makian','bacan','rumah','pertamanya','sebelum','pedagang','asia','berpindah',
+'tangan','harganya','naik','mewah','sejumlah','tulisan','menyebut','sekilo','setara','emas',
+'kelangkaan','kuncinya','dunia','sumber','lain','portugis','mencapai','bersekutu','sembilan',
+'spanyol','tiba','memuat','persaingan','celah','perebutan','benteng','kapal','bersenjata',
+'berpatroli','harga','tekanan','belanda','mengusir','voc','memaksa','dijual','perusahaan',
+'wilayah','kendalinya','dimusnahkan','pasokan','langka','warga','setempat','monopoli',
+'kehilangan','penghidupan','bocor','bibit','selundupan','mauritius','menyebar','runtuh',
+'bertahap','kini','negara','bumbu','biasa','direbutkan','melainkan','memegang','rempah',
+'dicari','seluruh','mengenang','keberanian','luka','masyarakat']);
+function subtitle(v){
+let ph=null;for(const p of PHRASES){if(v>=p.s-.05&&v<=p.e+.35)ph=p;}
+if(!ph)return;
+let wi=ph.words.findIndex(w=>v<w.e);if(wi<0)wi=ph.words.length-1;
+const ci=Math.floor(wi/3),chunk=ph.words.slice(ci*3,ci*3+3);
+const words=chunk.map(w=>w.w.replace(/[.,?:]$/,''));
+x2.font='800 46px system-ui,sans-serif';
+const widths=words.map(w=>x2.measureText(w).width),gap=16;
+const total=widths.reduce((a,b)=>a+b,0)+gap*(words.length-1);
+x2.save();x2.fillStyle='rgba(10,26,20,.7)';x2.beginPath();
+x2.roundRect(540-total/2-30,1568,total+60,86,20);x2.fill();x2.restore();
+let cx=540-total/2;
+words.forEach((w,i)=>{const active=chunk[i]===ph.words[wi];
+const key=KEY.has(w.toLowerCase());
+txt(w,cx+widths[i]/2,1612,46,active?'#ffd21f':(key?'#ffe98a':'#f6efe2'),'center',800);
+cx+=widths[i]+gap;});}
+const CUTS=[EV.s2,EV.s3,EV.s4,EV.s5,EV.s6,EV.s7,EV.s8,EV.s9,EV.s10,EV.s11,EV.s12,EV.s13,EV.s14,EV.s15,EV.s16,EV.s17,EV.s18,EV.s19,EV.s20,EV.s21,EV.s22,EV.s23,EV.s24,EV.s25,EV.s26];
+function overlay(v,t){
+x2.clearRect(0,0,1080,1920);
+if(v<EV.s2){const a=smooth(-1.3,-1.0,v)*(1-smooth(EV.s2-.15,EV.s2+.55,v));
+const g=x2.createLinearGradient(0,0,0,940);g.addColorStop(0,`rgba(8,24,28,${.62*a})`);g.addColorStop(1,'rgba(8,24,28,0)');
+x2.fillStyle=g;x2.fillRect(0,0,1080,940);
+txt('BUNGA KECIL',540,262,118,'#f6efe2','center',900,a);
+txt('DIREBUTKAN DUNIA?',540,398,86,'#ffd21f','center',900,a);
+txt('CENGKIH · MALUKU',540,516,52,'#f2e2c2','center',800,a);
+card([['SATU KUNCUP BUNGA',72,'#ffd21f'],['bangsa Eropa berebut berlayar ke Maluku',40,'#f2e2c2']],1408,a);}
+card([['CENGKIH MALUKU',92,'#ffd21f'],['rempah dari pulau vulkanik',44,'#f2e2c2']],430,win(v,EV.s2+.25,EV.s3));
+card([['KUNCUP BUNGA KERING',78,'#ffd21f'],['dari pohon di tanah vulkanik',44,'#f2e2c2']],430,win(v,EV.s3+.4,EV.s4));
+card([['HANYA 5 PULAU',104,'#ffd21f'],['asal asli cengkih di Maluku Utara',42,'#f2e2c2']],430,win(v,EV.s4+.4,EV.s5));
+card([['LIMA RUMAH PERTAMA',80,'#ffd21f'],['Ternate · Tidore · Moti · Makian · Bacan',40,'#f2e2c2']],430,win(v,EV.s5+.4,EV.s6));
+card([['PEDAGANG ASIA',92,'#ffd21f'],['sudah membawanya jauh sebelum Eropa',42,'#f2e2c2']],430,win(v,EV.s6+.4,EV.s7));
+card([['HARGA TERUS NAIK',88,'#ffd21f'],['setiap berpindah tangan jadi barang mewah',40,'#f2e2c2']],430,win(v,EV.s7+.4,EV.s8));
+card([['KLAIM: SETARA EMAS',84,'#ffd21f'],['sejumlah tulisan menyebut sekilo = sekilo emas',38,'#f2e2c2']],430,win(v,EV.s8+.4,EV.s9));
+card([['SATU SUMBER DUNIA',86,'#ffd21f'],['dunia tidak punya sumber lain',44,'#f2e2c2']],430,win(v,EV.s9+.4,EV.s10));
+card([['1512',118,'#ffd21f'],['Portugis mencapai Maluku, sekutu Ternate',42,'#f2e2c2']],430,win(v,EV.s10+.4,EV.s11));
+card([['1521',118,'#ffd21f'],['Spanyol tiba di Tidore, memuat cengkih',42,'#f2e2c2']],430,win(v,EV.s11+.4,EV.s12));
+card([['TERNATE × TIDORE',88,'#ffd21f'],['persaingan membuka celah perebutan',42,'#f2e2c2']],430,win(v,EV.s12+.4,EV.s13));
+card([['BENTENG & PATROLI',86,'#ffd21f'],['harga diatur dengan tekanan',44,'#f2e2c2']],430,win(v,EV.s13+.4,EV.s14));
+card([['1605',118,'#ffd21f'],['Belanda mengusir Portugis dari Maluku',42,'#f2e2c2']],430,win(v,EV.s14+.4,EV.s15));
+card([['MONOPOLI VOC',96,'#ffd21f'],['hanya boleh dijual kepada perusahaan',42,'#f2e2c2']],430,win(v,EV.s15+.4,EV.s16));
+card([['EXTIRPATIE',96,'#ff9a6a'],['pohon di luar kendali dimusnahkan',42,'#f2e2c2']],430,win(v,EV.s16+.4,EV.s17));
+card([['WARGA TERTEKAN',92,'#ff9a6a'],['tekanan dan kehilangan penghidupan',42,'#f2e2c2']],430,win(v,EV.s17+.4,EV.s18));
+card([['BIBIT SELUNDUPAN',88,'#ffd21f'],['monopoli seketat itu ternyata bocor',42,'#f2e2c2']],430,win(v,EV.s18+.4,EV.s19));
+card([['±1770',110,'#ffd21f'],['bibit cengkih dibawa keluar ke Mauritius',40,'#f2e2c2']],430,win(v,EV.s19+.4,EV.s20));
+card([['MONOPOLI RUNTUH',90,'#ffd21f'],['pohon cengkih menyebar bertahap',44,'#f2e2c2']],430,win(v,EV.s20+.4,EV.s21));
+card([['KINI DI MANA-MANA',84,'#ffd21f'],['terasa seperti bumbu biasa',44,'#f2e2c2']],430,win(v,EV.s21+.4,EV.s22));
+card([['KELANGKAAN MALUKU',84,'#ffd21f'],['itulah yang sebenarnya direbutkan',42,'#f2e2c2']],430,win(v,EV.s22+.4,EV.s23));
+card([['5 PULAU KECIL',96,'#ffd21f'],['pernah memegang rempah dicari dunia',42,'#f2e2c2']],430,win(v,EV.s23+.4,EV.s24));
+card([['MASYARAKAT MALUKU',84,'#ffd21f'],['keberanian dan luka yang dikenang',42,'#f2e2c2']],430,win(v,EV.s24+.4,EV.s25));
+card([['CENGKIH MALUKU',88,'#ffd21f'],['bunga kecil direbutkan dunia',44,'#f2e2c2']],430,win(v,EV.s25+.4,EV.s26));
+if(v>=EV.s3&&v<EV.s26)txt('ILUSTRASI 3D · SUMBER: KEMENDIKBUD · JURNAL HUMANITAS',540,104,29,'rgba(246,239,226,.88)','center',600,.9);
+subtitle(v);
+if(v>=EV.s26){const a=smooth(EV.s26,EV.s26+1.1,v);
+x2.save();x2.fillStyle=`rgba(8,20,24,${.52*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
+txt('CENGKIH MALUKU',540,596,94,'#f6efe2','center',900,a);
+txt('BUNGA KECIL DIREBUTKAN DUNIA',540,714,52,'#ffd21f','center',800,a);
+txt('Visualisasi ilustratif,',540,878,50,'#ffd21f','center',600,a);
+txt('bukan rekonstruksi berskala.',540,954,50,'#ffd21f','center',600,a);
+txt('Ikuti Rekam Jejak IDN',540,1104,42,'#f6efe2','center',800,a);
+txt('untuk kisah Indonesia berikutnya',540,1168,36,'#f2e2c2','center',600,a);
+txt('Sumber: Kemendikbud · Jurnal Humanitas',540,1298,31,'#d8cbb2','center',500,a);}
+const marks=[['5 PULAU',130,EV.s4],['1512',380,EV.s10],['1605',630,EV.s14],['±1770',880,EV.s19]];
+x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
+x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
+marks.forEach(([d,mx,vt])=>{x2.fillStyle=v>=vt?'#ffd21f':'rgba(246,239,226,.55)';
+x2.beginPath();x2.arc(mx,1821,9,0,7);x2.fill();
+txt(d,mx,1774,27,v>=vt?'#ffd21f':'#e2d8c2','center',800,.95);});
+let fade=0;for(const c of CUTS){const d=Math.abs(v-c);if(d<.26)fade=Math.max(fade,1-d/.26);}
+if(fade>0){x2.fillStyle=`rgba(6,16,18,${fade*.92})`;x2.fillRect(0,0,1080,1920);}
+}
+// ---------- camera shots per sentence [pos0,pos1,look0,look1] local ----------
+const CAM=[
+[[30,58,392],[20,50,322],[0,52,-30],[0,50,-30]],          // s1 hook
+[[-24,120,540],[-48,158,660],[0,44,-150],[0,44,-150]],     // s2 bridge
+[[36,52,356],[24,44,292],[-8,52,-40],[-8,50,-40]],         // s3 tree
+[[0,150,560],[-26,128,486],[0,30,-150],[0,30,-150]],       // s4 five islands
+[[22,86,392],[12,78,332],[0,84,-64],[0,84,-64]],           // s5 map
+[[34,54,384],[22,46,318],[0,36,-60],[0,36,-60]],           // s6 boats
+[[0,66,404],[-22,56,340],[0,40,-40],[0,40,-40]],           // s7 market
+[[30,72,396],[18,64,330],[0,62,-34],[0,62,-34]],           // s8 balance
+[[26,84,470],[14,72,398],[0,58,-170],[0,58,-170]],         // s9 source
+[[36,56,392],[24,48,326],[0,42,-90],[0,42,-90]],           // s10 portuguese
+[[-36,56,392],[-24,48,326],[0,42,-90],[0,42,-90]],         // s11 spanish
+[[0,116,540],[-24,100,468],[0,44,-200],[0,44,-200]],       // s12 faceoff
+[[30,74,452],[18,64,384],[0,52,-140],[0,52,-140]],         // s13 fort
+[[-30,76,456],[-18,66,388],[0,54,-140],[0,54,-140]],       // s14 dutch
+[[28,64,430],[16,56,364],[0,58,-80],[0,58,-80]],           // s15 warehouse
+[[32,58,398],[20,50,332],[0,36,-70],[0,36,-70]],           // s16 felled
+[[26,50,372],[16,44,312],[0,34,-50],[0,34,-50]],           // s17 family
+[[30,62,392],[18,54,326],[0,46,-30],[0,46,-30]],           // s18 chest night
+[[34,70,452],[22,60,386],[10,44,-120],[10,44,-120]],       // s19 mauritius
+[[0,128,540],[-26,110,466],[0,36,-180],[0,36,-180]],       // s20 spread
+[[26,74,386],[16,66,324],[0,66,-50],[0,66,-50]],           // s21 kitchen
+[[24,72,452],[14,62,386],[0,46,-120],[0,46,-120]],         // s22 payoff
+[[0,196,620],[-30,168,536],[0,30,-190],[0,30,-190]],       // s23 aerial
+[[34,54,372],[22,47,310],[-6,50,-44],[-6,48,-44]],         // s24 harvest
+[[-28,128,560],[-54,166,680],[0,46,-210],[0,46,-210]],     // s25 cta
+[[-40,96,520],[-64,126,620],[0,44,-260],[0,44,-260]],      // s26 end
+];
+const EVLIST=[EV.s1,EV.s2,EV.s3,EV.s4,EV.s5,EV.s6,EV.s7,EV.s8,EV.s9,EV.s10,EV.s11,EV.s12,EV.s13,EV.s14,EV.s15,EV.s16,EV.s17,EV.s18,EV.s19,EV.s20,EV.s21,EV.s22,EV.s23,EV.s24,EV.s25,EV.s26];
+function sceneAt(v){let n=1;for(let i=0;i<26;i++)if(v>=EVLIST[i])n=i+1;return n;}
+function shotAt(v){const n=sceneAt(v);
+const a=n===1?-1:EVLIST[n-1],b=n<26?EVLIST[n]:EV.s26+9;
+const f=ease(clamp((v-a)/(b-a),0,1)),c=CAM[n-1];
+const zoom=n===4?1.04:[2,8,12,20,21,23,25,26].includes(n)?.95:.82;
+const pos=c[0].map((p,i)=>lerp(p,c[1][i],f));
+const look=c[2].map((p,i)=>lerp(p,c[3][i],f));
+pos[2]=look[2]+(pos[2]-look[2])*zoom;
+pos[1]=look[1]+(pos[1]-look[1])*.92;
+return{n,f,pos:pos.map((p,i)=>p+X(n)*(i===0?1:0)),
+look:look.map((p,i)=>p+X(n)*(i===0?1:0))};}
+const DAY_L=[0x3f9cc8,0xc8ecf0,0xf8e6ae,0xd8ecd8,3.15,0xffe6b8,1.45,1.34];
+const DAWN_L=[0x4a7ab8,0xd8d8e4,0xf8c48e,0xece0c2,2.8,0xffc07c,1.3,1.32];
+const SOMBER_L=[0x5a7aa8,0xc4d4e2,0xf0d8ae,0xe2d6c0,2.65,0xffd9ae,1.28,1.3];
+const NIGHT_L=[0x14264a,0x2a3c66,0x4a4460,0x24344a,1.15,0xb8c8e8,.62,1.24];
+const DUSK_L=[0x46588a,0xb08a94,0xf8b878,0xe2d0ac,2.5,0xffb878,1.3,1.32];
+const LIGHT=[[-1,...DAWN_L],[EV.s3,...DAY_L],[EV.s12,...DAY_L],[EV.s16,...SOMBER_L],
+[EV.s18-0.01,...SOMBER_L],[EV.s18,...NIGHT_L],[EV.s19-0.01,...NIGHT_L],[EV.s19,...DAY_L],
+[EV.s24,...DAWN_L],[EV.s25,...DAY_L],[EV.s26,...DUSK_L]];
+function lightAt(v){let a=LIGHT[0],b=LIGHT[LIGHT.length-1];
+for(let i=0;i<LIGHT.length-1;i++)if(v>=LIGHT[i][0]&&v<=LIGHT[i+1][0]){a=LIGHT[i];b=LIGHT[i+1];break;}
+const f=smooth(a[0],b[0],v);
+const mixC=i=>C(a[i]).lerp(C(b[i]),f);
+skyU.top.value.copy(mixC(1));skyU.mid.value.copy(mixC(2));skyU.bot.value.copy(mixC(3));
+scene.fog.color.copy(mixC(4));sun.intensity=lerp(a[5],b[5],f);sun.color.copy(mixC(6));
+hemi.intensity=lerp(a[7],b[7],f);renderer.toneMappingExposure=lerp(a[8],b[8],f);}
+let _fc=0;
+function renderAt(t){const v=t-O;
+const cam=shotAt(v);lightAt(v);
+camera.position.set(cam.pos[0]+Math.sin(v*.4)*1.4,cam.pos[1]+Math.sin(v*.31)*1.0,cam.pos[2]);
+camera.lookAt(cam.look[0],cam.look[1],cam.look[2]);
+skyDome.position.set(camera.position.x,0,camera.position.z);
+sun.position.set(cam.look[0]-440,560,cam.look[2]-300);
+sun.target.position.set(cam.look[0],0,cam.look[2]);
+fill.position.set(cam.look[0]+320,280,cam.look[2]+420);
+for(let i=1;i<=26;i++)G[i].visible=(i===cam.n);
+for(const p of people){if(p.userData.home.sceneNo===cam.n)posePerson(p,v);else p.visible=false;}
+for(const a of animators)if(a.sceneNo===cam.n)a.fn(v,cam.f);
+waveFlags(v);
+for(const sh of ships){let vis=sh.visible,p=sh.parent;
+while(vis&&p){vis=p.visible;p=p.parent;}if(!vis)continue;
+sh.position.y=sh.userData.baseY+Math.sin(v*1.35+sh.userData.ph)*1.15;
+sh.rotation.z=Math.sin(v*.95+sh.userData.ph)*.016;}
+for(const tr of swayCrowns){let vis=true,p=tr.parent;
+while(vis&&p){vis=p.visible;p=p.parent;}if(!vis)continue;
+tr.crown.rotation.z=Math.sin(v*1.2+tr.ph)*.03;
+tr.crown.rotation.x=Math.cos(v*1.02+tr.ph)*.022;}
+for(const cl of cloudList){let vis=true,p=cl.g.parent;
+while(vis&&p){vis=p.visible;p=p.parent;}if(!vis)continue;
+cl.g.position.x=cl.x+Math.sin(v*.05+cl.ph)*26;}
+birds.forEach(b=>{const u=b.userData,a=v*u.sp+u.ph;
+b.position.set(cam.look[0]+Math.cos(a)*u.r,u.h+Math.sin(v*1.7+u.ph)*7,cam.look[2]+Math.sin(a)*u.r*.8-60);
+b.rotation.y=-a;
+b.children[1].rotation.z=Math.sin(v*10+u.ph)*.7;
+b.children[2].rotation.z=-Math.sin(v*10+u.ph)*.7;});
+{const pp=dust.geometry.attributes.position;
+for(let i=0;i<380;i++){const a=i*2.39996;
+pp.setXYZ(i,cam.look[0]+Math.sin(a)*175+Math.sin(v*.45+i)*15,
+3+((i*43)%85)+Math.sin(v*.65+i)*2.6,cam.look[2]+Math.cos(a)*155);}
+pp.needsUpdate=true;dust.material.opacity=cam.n===18?.12:.3;}
+rays.children.forEach((r,i)=>{r.position.x=cam.look[0]-175+i*84;
+r.position.z=cam.look[2]-80;
+r.material.opacity=(cam.n===18?.012:.05)+.02*Math.sin(v*.7+i*1.7);});
+seaTex.offset.set((v*.006)%1,(v*.004)%1);
+overlay(v,t);
+renderer.shadowMap.needsUpdate=(_fc++%3===0);
+renderer.render(scene,camera);
+}
+window.renderAt=renderAt;window.ready=Promise.resolve();
+if(Q.get('t'))renderAt(+Q.get('t'));
+</script></body></html>
