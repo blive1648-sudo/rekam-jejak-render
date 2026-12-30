@@ -619,13 +619,14 @@ if(v>=E.s3&&v<E.s26)txt('ILUSTRASI 3D · SUMBER: BANDUNG.GO.ID',540,104,29,'rgba
 subtitle(v);
 if(v>=E.s26){const a=smooth(E.s26,E.s26+1.1,v);
 x2.save();x2.fillStyle=`rgba(10,14,8,${.48*a})`;x2.fillRect(0,0,1080,1920);x2.restore();
-txt('KONFERENSI ASIA AFRIKA',540,590,76,'#f6efe2','center',900,a);
-txt('BANDUNG · 1955',540,692,56,'#ffd21f','center',800,a);
-txt('Visualisasi ilustratif,',540,872,50,'#ffd21f','center',600,a);
-txt('bukan rekonstruksi berskala.',540,948,50,'#ffd21f','center',600,a);
+txt('KONFERENSI',540,300,84,'#f6efe2','center',900,a);
+txt('ASIA AFRIKA',540,408,84,'#f6efe2','center',900,a);
+txt('BANDUNG · 1955',540,510,52,'#ffd21f','center',800,a);
 txt('Ikuti Rekam Jejak IDN',540,1096,42,'#f6efe2','center',800,a);
 txt('untuk kisah Indonesia berikutnya',540,1160,36,'#f2e2c2','center',600,a);
-txt('Sumber: Museum KAA / bandung.go.id',540,1290,31,'#d8cbb2','center',500,a);}
+txt('Visualisasi ilustratif,',540,1360,48,'#ffd21f','center',600,a);
+txt('bukan rekonstruksi berskala.',540,1436,48,'#ffd21f','center',600,a);
+txt('Sumber: Museum KAA / bandung.go.id',540,1510,31,'#d8cbb2','center',500,a);}
 const marks=[['1955',150,E.s9],['29 NEGARA',520,E.s11],['DASASILA',920,E.s18]];
 x2.fillStyle='rgba(246,239,226,.28)';x2.fillRect(70,1818,940,6);
 x2.fillStyle='#ffd21f';x2.fillRect(70,1818,940*clamp(t/DURATION,0,1),6);
